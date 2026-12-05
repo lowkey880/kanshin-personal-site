@@ -1,0 +1,34 @@
+%% Use-case diagram (Mermaid has no native UML use-case type; actors = stadium nodes,
+%% use cases = rounded nodes inside the system boundary).
+flowchart LR
+  visitor([Visitor / Teacher])
+  viewer([Invited viewer])
+  owner([Owner])
+  cf[(Codeforces API)]
+
+  subgraph System["Personal website (InfinityFree)"]
+    uc1(Read pages in kk / ru / en)
+    uc2(Switch language)
+    uc3(Toggle theme)
+    uc4(Send contact message)
+    uc5(View Codeforces rating)
+    uc6(Log in / log out)
+    uc7(View private gallery)
+    uc8(Read contact messages)
+    uc9(Edit content JSON and deploy)
+  end
+
+  visitor --- uc1
+  visitor --- uc2
+  visitor --- uc3
+  visitor --- uc4
+  visitor --- uc5
+  uc5 --- cf
+  viewer --- uc6
+  viewer --- uc7
+  owner --- uc6
+  owner --- uc7
+  owner --- uc8
+  owner --- uc9
+  uc7 -. includes .-> uc6
+  uc8 -. includes .-> uc6

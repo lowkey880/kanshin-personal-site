@@ -1,0 +1,48 @@
+sequenceDiagram
+  autonumber
+  actor U as Viewer (browser)
+  participant L as login.php
+  participant A as lib/auth.php
+  participant D as MySQL (PDO)
+  participant P as private.php
+  participant G as gallery.php
+  participant F as private_store/ (deny all)
+
+  U->>L: GET /login.php
+  L->>A: csrf_token()
+  L-->>U: form + hidden CSRF token
+  U->>L: POST username, password, csrf
+  L->>A: csrf_check(token)
+  alt invalid token
+    L-->>U: 400 generic error
+  end
+  L->>A: attempt(username, password, ipHash)
+  A->>D: SELECT COUNT failures (ip, user, last 15 min)
+  alt locked out
+    A-->>L: false
+    L-->>U: generic "invalid or locked" message
+  else not locked
+    A->>D: SELECT id, hash, role FROM users WHERE username = ?
+    A->>A: password_verify (dummy hash if no user)
+    A->>D: INSERT login_attempts(success)
+    alt success
+      A->>A: session_regenerate_id(true)
+      L-->>U: 303 redirect /private.php (Set-Cookie HttpOnly Secure SameSite=Strict)
+    else failure
+      L-->>U: generic error
+    end
+  end
+  U->>P: GET /private.php
+  P->>A: require_login()
+  P-->>U: polaroid grid with <img src="gallery.php?id=…&w=960">
+  U->>G: GET /gallery.php?id=big-almaty-peak-3680&w=960&f=webp
+  G->>A: is_logged_in()?
+  alt no session
+    G-->>U: 403
+  else session ok
+    G->>G: id in photos.json AND visibility=private, w/f whitelisted
+    G->>F: readfile(resolved path)
+    G-->>U: 200 image/webp, Cache-Control: private, no-store
+  end
+  U->>F: GET /private_store/x.jpg (direct)
+  F-->>U: 403 (Require all denied)
