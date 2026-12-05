@@ -43,6 +43,8 @@ mb_internal_encoding('UTF-8');
 require ROOT . '/lib/security.php';
 require ROOT . '/lib/i18n.php';
 require ROOT . '/lib/content.php';
+require ROOT . '/lib/db.php';
+require ROOT . '/lib/auth.php';
 
 /**
  * Prepare a page: resolve language, send headers. $page is the page id used for

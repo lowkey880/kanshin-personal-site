@@ -6,8 +6,6 @@ declare(strict_types=1);
  * Direct requests to /private_store/* are blocked by that folder's "Require all denied".
  */
 require __DIR__ . '/lib/bootstrap.php';
-require ROOT . '/lib/db.php';
-require ROOT . '/lib/auth.php';
 
 if (!is_logged_in()) {
     http_response_code(403);

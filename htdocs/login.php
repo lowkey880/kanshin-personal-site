@@ -1,7 +1,5 @@
 <?php
 require __DIR__ . '/lib/bootstrap.php';
-require ROOT . '/lib/db.php';
-require ROOT . '/lib/auth.php';
 require ROOT . '/partials/components.php';
 page_start('login');
 session_boot();
