@@ -9,10 +9,10 @@ the contact form. No build step, no third-party scripts or fonts.
 
 ## Run locally
 ```bash
-brew install php                          # once (macOS)
 cp htdocs/config.example.php htdocs/config.php
 # edit config.php: env 'dev', db dsn 'sqlite:' . __DIR__ . '/../.local/site.sqlite'  (mkdir .local), pepper
-php -S localhost:8000 -t htdocs
+# (brew could not build PHP on this Mac — Homebrew Tier 3 — so Docker is used)
+./tools/serve.sh     # local PHP if installed, otherwise Docker image php:8.3-cli; mirrors .htaccess rules
 ```
 Open http://localhost:8000 (`?lang=kk|ru|en`). In `env=dev`, items with TODO_FILL are shown with a dashed outline.
 
