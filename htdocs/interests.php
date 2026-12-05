@@ -7,7 +7,6 @@ $movies = items('movies');
 $skills = array_values(array_filter(content('skills')['items'] ?? [], 'publishable'));
 $week = content('week')['items'] ?? [];
 $run = content('running');
-$cf = content('codeforces');
 $tabs = ['sport', 'code', 'mountains', 'movies'];
 include ROOT . '/partials/head.php';
 ?>
@@ -45,22 +44,12 @@ include ROOT . '/partials/head.php';
     </div>
 
     <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" class="tab-panel" hidden>
-      <div class="split">
-        <div>
-          <ul class="list-rows">
-            <?php foreach ($in['code'] as $it): if (!publishable($it)) continue; ?>
-            <li><h3><?= e(L($it['label'])) ?></h3><p><?= e(L($it['text'])) ?></p></li>
-            <?php endforeach; ?>
-          </ul>
-          <p style="margin-top:24px"><a class="btn" href="<?= e($cf['profile']) ?>" rel="noopener" target="_blank"><?= e(t('interests.cf_profile')) ?> ↗</a></p>
-        </div>
-        <figure class="chart cf-box" hidden data-cf="<?= e($cf['handle']) ?>" data-fallback="<?= e(json_encode($cf['points'] ?? [])) ?>" data-label="<?= e(t('interests.cf_chart_title')) ?>">
-          <div class="cf-svg"></div>
-          <figcaption><strong><?= e(t('interests.cf_chart_title')) ?></strong> — <?= e(t('interests.cf_chart_desc')) ?><br>
-            <span class="mono"><span data-cf-n></span> <?= e(t('interests.cf_contests')) ?> · <?= e(t('interests.cf_last')) ?>: <span data-cf-last></span> · <?= e(t('interests.cf_max')) ?>: <span data-cf-max></span></span></figcaption>
-        </figure>
-      </div>
-      <div class="split" style="margin-top:56px">
+      <ul class="list-rows">
+        <?php foreach ($in['code'] as $it): if (!publishable($it)) continue; ?>
+        <li><h3><?= e(L($it['label'])) ?></h3><p><?= e(L($it['text'])) ?></p></li>
+        <?php endforeach; ?>
+      </ul>
+      <div class="split" style="margin-top:48px">
         <figure class="chart" data-reveal>
           <figcaption style="margin:0 0 12px"><strong><?= e(t('interests.skills_title')) ?></strong> — <?= e(t('ui.self_assessment')) ?> (<?= e(t('ui.draft')) ?>)</figcaption>
           <?= radar_chart($skills) ?>

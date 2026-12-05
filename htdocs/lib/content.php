@@ -71,10 +71,17 @@ function todo_class($item): string
     return has_todo($item) ? ' is-todo' : '';
 }
 
-/** Find a photo in the manifest by id. */
+/** Public manifest (in git) + private manifest (inside the denied, git-ignored private_store/). */
+function all_photos(): array
+{
+    $private = load_json(rtrim((string) cfg('private_dir', ROOT . '/private_store'), '/') . '/photos.private.json')['photos'] ?? [];
+    return array_merge(content('photos')['photos'] ?? [], $private);
+}
+
+/** Find a photo in the manifests by id. */
 function photo(string $id): ?array
 {
-    foreach (content('photos')['photos'] ?? [] as $p) {
+    foreach (all_photos() as $p) {
         if (($p['id'] ?? '') === $id) {
             return $p;
         }

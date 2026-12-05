@@ -75,7 +75,7 @@ command-palette button) and footer (contact link, privacy note, login link).
 ```
 
 Interests (desktop): tab bar with a sliding indicator `Sport | Code | Mountains | Movies`,
-one panel visible; Code panel contains the Codeforces rating line; Sport panel the
+one panel visible; Code panel contains a text note about problem solving plus the skills radar and weekly donut; Sport panel the
 cycling counter (and later the running chart). Journey: vertical line on the left that
 draws as you scroll; nodes light up. Private: polaroid grid → lightbox.
 
@@ -162,17 +162,13 @@ partials).**
   if a CDN is blocked.
 - *Against:* we must ship the font files and update them manually.
 
-**D-04 — Inline SVG charts rendered by PHP (radar, donut) + small JS for the Codeforces
-line.**
+**D-04 — Inline SVG charts rendered by PHP (radar, donut, mountain illustration), no JS chart code.**
 - *For:* no chart library (Chart.js ≈ 200 KB); charts visible without JS; accessible
   `<title>`/`<desc>` and a data table fallback.
 - *Against:* custom code for each chart type; fewer interactive features.
 
-**D-05 — Codeforces: client-side live fetch with local JSON fallback, hidden on failure.**
-- *For:* fresh data without server outbound requests (may be blocked on free hosting);
-  no fake numbers (R-P03).
-- *Against:* depends on Codeforces availability/CORS; fallback must be refreshed manually
-  (`tools/update_codeforces.py`).
+**D-05 (withdrawn 2026-12-05) — Codeforces live rating chart.** Owner chose not to publish the handle or any
+rating numbers; the site makes no external API calls, which also lets the CSP use `connect-src 'self'`.
 
 **D-06 — Contact messages stored in MySQL instead of e-mail.**
 - *For:* InfinityFree free plan disables `mail()`; no third-party mail API keys needed.

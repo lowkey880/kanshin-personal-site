@@ -23,7 +23,7 @@ function send_security_headers(): void
     // properties (stagger index, chart sizes); no inline <script> is allowed.
     header("Content-Security-Policy: default-src 'self'; script-src 'self'; "
         . "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
-        . "connect-src 'self' https://codeforces.com; form-action 'self'; "
+        . "connect-src 'self'; form-action 'self'; "
         . "frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');

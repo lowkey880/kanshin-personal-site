@@ -24,7 +24,7 @@
         "KNN"
       ],
       "_metrics": "TODO_VERIFY exact metrics — intentionally not published",
-      "_image_pending": "project-ml-student-success.jpg — illustration source/licence TODO_FILL; teammates' names removed"
+      "image": "project-ml-student-success"
     },
     {
       "id": "premiumdrive",
@@ -49,8 +49,8 @@
         "CSS",
         "JavaScript"
       ],
-      "_link": "TODO_FILL only if safe to publish",
-      "_image_pending": "project-premiumdrive.jpg — owner's own screenshot, not yet provided"
+      "image": "project-premiumdrive",
+      "link": "https://github.com/lowkey880/premiumdrive"
     },
     {
       "id": "this-site",

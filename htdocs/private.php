@@ -7,7 +7,7 @@ page_start('private');
 require_login();
 header('Cache-Control: private, no-store');
 $user = current_user();
-$photos = array_values(array_filter(content('photos')['photos'] ?? [],
+$photos = array_values(array_filter(all_photos(),
     fn($p) => ($p['visibility'] ?? '') === 'private' && !empty($p['widths']) && !has_todo($p['caption'] ?? '')));
 $messages = [];
 if (is_owner() && ($pdo = db())) {

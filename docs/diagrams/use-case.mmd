@@ -4,14 +4,13 @@ flowchart LR
   visitor([Visitor / Teacher])
   viewer([Invited viewer])
   owner([Owner])
-  cf[(Codeforces API)]
 
   subgraph System["Personal website (InfinityFree)"]
     uc1(Read pages in kk / ru / en)
     uc2(Switch language)
     uc3(Toggle theme)
     uc4(Send contact message)
-    uc5(View Codeforces rating)
+    uc5(View skills and weekly charts)
     uc6(Log in / log out)
     uc7(View private gallery)
     uc8(Read contact messages)
@@ -23,7 +22,6 @@ flowchart LR
   visitor --- uc3
   visitor --- uc4
   visitor --- uc5
-  uc5 --- cf
   viewer --- uc6
   viewer --- uc7
   owner --- uc6

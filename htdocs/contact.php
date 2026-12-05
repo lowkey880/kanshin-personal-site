@@ -95,17 +95,13 @@ $old = $result && !$result[0] ? $_POST : [];
       </form>
     </div>
     <aside class="col-side">
-      <div class="card" style="margin-bottom:24px">
+      <div class="card">
         <h2 style="font-size:1.1rem"><?= e(t('contact.email_title')) ?></h2>
         <div class="email-box"><?= email_markup() ?></div>
         <p class="btn-row" style="margin-top:14px">
           <button class="btn small ghost" type="button" data-copy-email><?= e(t('ui.copy_email')) ?></button>
           <a class="btn small ghost" href="contact.php" data-mailto>mailto</a>
         </p>
-      </div>
-      <div class="card">
-        <h2 style="font-size:1.1rem"><?= e(t('contact.links_title')) ?></h2>
-        <p><a href="<?= e(content('codeforces')['profile']) ?>" rel="noopener" target="_blank"><?= e(t('contact.codeforces')) ?> ↗</a></p>
       </div>
     </aside>
   </div>

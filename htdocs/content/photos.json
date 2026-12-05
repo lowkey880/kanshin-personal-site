@@ -5,8 +5,8 @@
       "id": "portrait-main",
       "visibility": "public",
       "file": "portrait-main",
-      "width": 1542,
-      "height": 2091,
+      "width": 1180,
+      "height": 1600,
       "caption": {
         "en": "Studio portrait from my school years",
         "ru": "Студийный портрет школьных лет",
@@ -19,6 +19,53 @@
       },
       "author": "TODO_FILL",
       "permission_note": "TODO_FILL — obtain photographer's permission before launch",
+      "widths": [
+        480,
+        960
+      ]
+    },
+    {
+      "id": "project-ml-student-success",
+      "visibility": "public",
+      "file": "project-ml-student-success",
+      "width": 1600,
+      "height": 1103,
+      "caption": {
+        "en": "Title slide of our Machine Learning project",
+        "ru": "Титульный слайд нашего проекта по машинному обучению",
+        "kk": "Машиналық оқыту жобамыздың титулдық слайды"
+      },
+      "alt": {
+        "en": "Slide titled 'Can we predict which students might fail?' with a cartoon student worried over a failed test",
+        "ru": "Слайд «Can we predict which students might fail?» с рисунком обеспокоенного студента над проваленным тестом",
+        "kk": "«Can we predict which students might fail?» атты слайд: сынақтан құлаған студент туралы мультфильм суреті"
+      },
+      "author": "Project team slide (names removed); illustration source TODO_FILL",
+      "permission_note": "TODO_FILL — confirm illustration licence",
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    {
+      "id": "project-premiumdrive",
+      "visibility": "public",
+      "file": "project-premiumdrive",
+      "width": 1280,
+      "height": 800,
+      "caption": {
+        "en": "PremiumDrive home page (my screenshot)",
+        "ru": "Главная страница PremiumDrive (мой скриншот)",
+        "kk": "PremiumDrive басты беті (менің скриншотым)"
+      },
+      "alt": {
+        "en": "Dark and gold home page of PremiumDrive offering premium test drives, with buttons for cars and motorcycles",
+        "ru": "Тёмная страница PremiumDrive с золотыми акцентами и призывом записаться на премиальный тест-драйв, кнопки «автомобили» и «мотоциклы»",
+        "kk": "PremiumDrive сайтының қара-алтын түсті басты беті: премиум тест-драйвқа шақыру, көліктер мен мотоциклдер батырмалары"
+      },
+      "author": "Arseniy Kanshin",
+      "permission_note": "Own screenshot",
       "widths": [
         480,
         960

@@ -31,7 +31,6 @@ flowchart TB
   end
 
   MySQL[(MySQL: users, login_attempts, messages)]
-  CF[(Codeforces API user.rating)]
 
   HTML --> CSS
   HTML --> JS
@@ -49,5 +48,3 @@ flowchart TB
   Pages -- contact form --> DB
   Gallery --> Auth
   Gallery --> Store
-  JS -- fetch --> CF
-  JS -- fallback --> Data

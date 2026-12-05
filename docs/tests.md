@@ -19,7 +19,7 @@ Automated = script in `tools/`; Manual = performed in a browser; Deployed = on t
 | T-12 | Manual | Auth: login/logout + lockout | Right login; logout; 5 wrong attempts then right password | Session ID changes; after logout gate closes; lockout refuses with generic message | AC-10, AC-11, AC-12 | PENDING | |
 | T-13 | Manual | Accessibility | Keyboard-only tour; skip link; tabs with arrow keys; Lighthouse a11y | Visible focus, skip link first, tabs work, Lighthouse ≥ 95 | AC-13, NFR-03 | PENDING | |
 | T-14 | Manual | Reduced motion | Enable OS "reduce motion"; reload | No reveal/marquee/tilt; all content visible | AC-14 | PENDING | |
-| T-15 | Manual | Codeforces chart | Open Interests → Code online; then block codeforces.com | Chart from API; hidden when blocked (no fake data) | AC-15 | PENDING | |
+| T-15 | Manual | No external requests | Open Interests → Code with devtools Network tab | No request leaves the site origin; Codeforces only mentioned in text, no link | NFR-04 | PENDING | |
 | T-16 | Manual | Content from JSON | Add test item to `activities.json`; item with TODO_FILL | Test item shown; TODO item hidden in production | AC-16 | PENDING | |
 | T-17 | Manual | Error handling | Break DB credentials in config temporarily; submit contact, open login | Friendly message, no stack trace | NFR-09 | PENDING | |
 | T-18 | Manual | Browser compatibility | Chrome, Firefox, Safari (desktop), iOS Safari or Android Chrome | Layout, theme toggle, language switch work | NFR-08 | PENDING | |
@@ -30,7 +30,7 @@ Automated = script in `tools/`; Manual = performed in a browser; Deployed = on t
 ## Manual user testing with another person (required)
 | Tester (initials only) | Date | Device/browser | Tasks given | Observations / defects | Fixed? |
 |---|---|---|---|---|---|
-| TODO_FILL | | | 1) find the education page in Russian, 2) switch to Kazakh, 3) send a message, 4) find the Codeforces link | | |
+| TODO_FILL | | | 1) find the education page in Russian, 2) switch to Kazakh, 3) send a message, 4) find the PremiumDrive project link | | |
 
 ## Defect log
 | ID | Found by (test) | Description | Severity | Fix (commit) | Re-test |

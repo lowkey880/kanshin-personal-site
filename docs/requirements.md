@@ -24,7 +24,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | R-03 | Private photos leak (direct URL, public repo) | Low | High | Deny-all `.htaccess`, session-checked `gallery.php`, `.gitignore`. |
 | R-04 | InfinityFree limits (no mail, anti-bot page, downtime) | High | Medium | Contact messages stored in MySQL; manual deployed checks in a real browser; source backed up in git. |
 | R-05 | AI-generated fabricated claims | Medium | High | Content only from owner's answers; unknowns stay `TODO_FILL` and are hidden. |
-| R-06 | Codeforces API unavailable / CORS | Medium | Low | Local JSON fallback; chart hidden when no data. |
+| R-06 | (withdrawn) Codeforces API dependency | – | – | Removed by owner decision; no external API calls remain (CSP `connect-src 'self'`). |
 
 ## 3. Functional requirements
 
@@ -34,7 +34,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | FR-02 | Every page offers switching between Kazakh, Russian and English; the switch keeps the current page and scroll position and the choice is remembered (cookie + localStorage; `?lang=`; browser default on first visit). | Must |
 | FR-03 | Journey page presents education as a timeline: Gymnasium No. 73 (Almaty, 2013–2024) → KBTU, Computing and Software Engineering, 3rd year → plans. | Must |
 | FR-04 | Subjects page lists favourite completed/ongoing KBTU subjects with an honest 1–2 line description each. | Must |
-| FR-05 | Interests page groups hobbies in tabs (Sport / Code / Mountains / Movies), including the Codeforces profile link and a rating chart loaded from the public API with a local JSON fallback. | Must |
+| FR-05 | Interests page groups hobbies in tabs (Sport / Code / Mountains / Movies); the Code tab states that the owner solves problems on Codeforces (no link, no rating, no numbers) and shows self-assessed skills and weekly-time charts labelled as drafts. | Must |
 | FR-06 | Projects page lists projects with description, course context and links only when safe to publish. | Must |
 | FR-07 | Activities page lists achievements and extracurricular activities (olympiads, cycling, hackathons, mountaineering) without grades or diplomas. | Must |
 | FR-08 | Plans page describes future study and career plans. | Must |
@@ -87,8 +87,8 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 - **AC-13** Given any page, when I press Tab once, then a visible "Skip to content" link receives focus; all interactive elements show a visible focus ring; the Interests tabs work with arrow keys.
 - **AC-14** Given my OS has "reduce motion" enabled, when I load any page, then no reveal, parallax, marquee or tilt animation runs and all content is visible immediately.
 
-**US-07** — As a visitor interested in competitive programming, I want to see the student's Codeforces activity, so that I can judge practice consistency.
-- **AC-15** Given the Codeforces API responds, when I open Interests → Code, then a rating line chart is drawn from real contest data; given the API fails and the local fallback is empty, then the chart is hidden and only the profile link is shown — never placeholder numbers.
+**US-07 (withdrawn 2026-12-05)** — Codeforces rating chart. Owner decision: no Codeforces handle, link, API call or numbers are published; the site only says that the owner solves problems on Codeforces. ID kept for traceability.
+- ~~AC-15~~ withdrawn together with US-07.
 
 **US-08** — As the owner, I want to add or change content without touching code, so that the site grows with me.
 - **AC-16** Given I add an item with `en`, `ru` and `kk` texts to a `content/*.json` file, when I reload the page, then it appears; given an item contains `TODO_FILL`, then it is not rendered on the live site.
@@ -105,7 +105,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | B-05 | Contact form + DB storage | FR-09, US-03 | Must | I3 |
 | B-06 | Auth, private page, gallery endpoint | FR-10, FR-11, US-04, US-05 | Should | I3 |
 | B-07 | Animations (reveal, timeline, tabs, preloader, ornament) | NFR-03 (reduced motion) | Should | I2 |
-| B-08 | SVG charts (radar, donut, Codeforces) | FR-05, US-07 | Should | I2 |
+| B-08 | SVG charts (radar, donut, mountain illustration); Codeforces chart withdrawn | FR-05 | Should | I2 |
 | B-09 | Command palette, easter egg, tilt/magnetic effects | FR-13 | Could | I2 |
 | B-10 | Tests, traceability, agentic review, fixes | NFR-all | Must | I4 |
 | B-11 | Deploy to InfinityFree, deployed checks, tag v1.0 | NFR-05, NFR-09 | Must | I5 |
@@ -119,7 +119,7 @@ Record here what the teacher said and what changed. Do not invent feedback.
 
 | Checkpoint | Date | Teacher feedback | Changes made |
 |---|---|---|---|
-| CP-01 Requirements approval | TODO_FILL | TODO_FILL | Owner decisions 2026-12-05: running chart postponed to last iteration (B-12) until real data exists; gym chart removed (no data); teammates' names omitted from the ML project; hackathon names pending. |
+| CP-01 Requirements approval | TODO_FILL | TODO_FILL | Owner decisions 2026-12-05: Codeforces handle/link/chart dropped (US-07/AC-15 withdrawn); PremiumDrive link published; film years confirmed; running chart postponed to last iteration (B-12) until real data exists; gym chart removed (no data); teammates' names omitted from the ML project; hackathon names pending. |
 | CP-02 Design approval | TODO_FILL | TODO_FILL | Owner decision 2026-12-05: PHP includes for shared header/footer and server-side language rendering (instead of JS-injected partials) — see `docs/design.md` D-01. |
 | CP-03 Prototype review | TODO_FILL | TODO_FILL | TODO_FILL |
 | CP-04 Quality review | TODO_FILL | TODO_FILL | TODO_FILL |

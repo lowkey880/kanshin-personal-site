@@ -10,7 +10,8 @@ Output (480 / 960 / 1600 px wide, never upscaled):
     private → htdocs/private_store/<id>-<w>.webp|jpg   (git-ignored, served by gallery.php)
 
 Re-encoding drops EXIF/GPS (Pillow does not copy metadata unless asked). If the id is
-not yet in htdocs/content/photos.json a manifest entry with TODO_FILL captions is added.
+not yet in the manifest (public: htdocs/content/photos.json,
+private: htdocs/private_store/photos.private.json, git-ignored so private captions never reach the repo) a manifest entry with TODO_FILL captions is added.
 Requires Pillow:  pip install pillow
 """
 import json
@@ -21,7 +22,8 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = (480, 960, 1600)
-MANIFEST = ROOT / "htdocs" / "content" / "photos.json"
+PUBLIC_MANIFEST = ROOT / "htdocs" / "content" / "photos.json"
+PRIVATE_MANIFEST = ROOT / "htdocs" / "private_store" / "photos.private.json"  # git-ignored, denied by .htaccess
 
 
 def main() -> int:
@@ -46,7 +48,8 @@ def main() -> int:
         made.append(w)
     print(f"{pid}: {w0}x{h0} → widths {made} in {out_dir.relative_to(ROOT)}")
 
-    data = json.loads(MANIFEST.read_text("utf-8"))
+    MANIFEST = PUBLIC_MANIFEST if vis == "public" else PRIVATE_MANIFEST
+    data = json.loads(MANIFEST.read_text("utf-8")) if MANIFEST.exists() else {"photos": []}
     entry = next((p for p in data["photos"] if p["id"] == pid), None)
     todo = {"en": "TODO_FILL", "ru": "TODO_FILL", "kk": "TODO_FILL"}
     if entry is None:
@@ -55,7 +58,7 @@ def main() -> int:
             "caption": dict(todo), "alt": dict(todo),
             "author": "TODO_FILL", "permission_note": "TODO_FILL",
         })
-        print("  manifest entry added — fill caption/alt/author in htdocs/content/photos.json")
+        print("  manifest entry added — fill caption/alt/author in " + str(MANIFEST.relative_to(ROOT)) + "")
     else:
         entry.update({"visibility": vis, "width": w0, "height": h0, "widths": made})
     for p in data["photos"]:

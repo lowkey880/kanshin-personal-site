@@ -1,7 +1,7 @@
 # Content inventory, privacy and ethics review
 
 All content comes from the owner's own answers (2026-12-05). Nothing was added by the AI
-beyond translation. Unknown facts are `TODO_FILL` / `TODO_VERIFY` and are **hidden on the
+beyond translation. Unknown facts are `TODO_FILL` and are **hidden on the
 live site** (`lib/content.php → publishable()`).
 
 ## 1. Content inventory (kk / ru / en)
@@ -16,22 +16,21 @@ and marked `"kk_review": true` in content files.
 | Intro, about text | `i18n/*.json` (`home.*`, `about.*`) | ✔ | ✔ | ✔ (review) | Owner | Public |
 | Education timeline | `content/timeline.json` | ✔ | ✔ | ✔ | Owner | Public |
 | Favourite subjects (6) | `content/subjects.json` | ✔ | ✔ | ✔ (review) | Owner | Public; ICPC course name TODO_FILL |
-| Interests (sport, code, mountains, movies) | `content/interests.json`, `content/movies.json` | ✔ | ✔ | ✔ (review) | Owner | Public; film years TODO_VERIFY |
-| Projects (3) | `content/projects.json` | ✔ | ✔ | ✔ (review) | Owner | Public; ML metrics TODO_VERIFY (not shown), PremiumDrive link TODO_FILL (not shown) |
+| Interests (sport, code, mountains, movies) | `content/interests.json`, `content/movies.json` | ✔ | ✔ | ✔ (review) | Owner | Public; film years confirmed by owner |
+| Projects (3) | `content/projects.json` | ✔ | ✔ | ✔ (review) | Owner | Public; ML metrics not published (TODO_VERIFY, not shown); PremiumDrive links to the owner's public GitHub repository |
 | Activities | `content/activities.json` | ✔ | ✔ | ✔ | Owner | Public; hackathon names TODO_FILL (hidden) |
 | Plans, "Now" widget | `content/plans.json`, `content/now.json` | ✔ | ✔ | ✔ (review) | Owner | Public |
 | Skills radar (self-assessment, draft) | `content/skills.json` | ✔ | ✔ | ✔ | Owner | Public; English level TODO_FILL (axis hidden) |
 | Week donut (draft) | `content/week.json` | ✔ | ✔ | ✔ | Owner | Public |
-| Codeforces rating | API `user.rating` + `content/codeforces.json` | n/a | n/a | n/a | Public Codeforces data of handle `lowkey880` | Public |
 | Running chart | `content/running.json` (empty) | – | – | – | Owner (later) | Hidden until data |
 
 ## 2. Media and external items
 
 | Item | File | Source / author | Licence / permission | Visibility |
 |---|---|---|---|---|
-| Hero portrait (studio, navy pinstripe suit, school years) | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
-| ML project title slide | `project-ml-student-success.jpg` (pending) | Owner's team slide, names removed; illustration source **TODO_FILL** | Licence of illustration **TODO_FILL** — hidden until known | Public (when cleared) |
-| PremiumDrive screenshot | `project-premiumdrive.jpg` (pending) | Owner's own screenshot | Owner | Public |
+| Hero portrait (studio, navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
+| ML project title slide | `project-ml-student-success-*.{webp,jpg}` | Owner's team slide; teammates' names removed (checked visually); cartoon illustration source **TODO_FILL** | Illustration licence **TODO_FILL** — published by owner's decision; **open item**, replace the image if the licence cannot be confirmed | Public |
+| PremiumDrive screenshot | `project-premiumdrive-*.{webp,jpg}` | Owner's own screenshot | Owner | Public |
 | Big Almaty Peak summit | private | Photographer **TODO_FILL** | Owner | **Private** |
 | San Francisco — Golden Gate | private | **TODO_FILL** | Owner | **Private** |
 | San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
@@ -40,7 +39,6 @@ and marked `"kk_review": true` in content files.
 | Kazakh ornament (koshkar-muyiz inspired) | `assets/svg/ornament.svg` + inline | Drawn for this site (original SVG paths) | Project licence | Public |
 | Icons | inline SVG | Drawn for this site | Project licence | Public |
 | Fonts: Manrope, Inter, JetBrains Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
-| Codeforces name and link | text link | codeforces.com | Factual reference, no logo used | Public |
 
 No posters, logos or third-party photos are used. Film cards are text only.
 
@@ -57,7 +55,7 @@ No posters, logos or third-party photos are used. Film cards are text only.
 | Email (arseniykanshin@gmail.com) | Public (obfuscated) | Assembled by JS; scrapers see no plain address |
 | Phone, home address, ID numbers, documents | Omitted | |
 | GitHub, Telegram, LinkedIn | Omitted (for now) | Owner's decision |
-| Codeforces handle `lowkey880` | Public | |
+| Codeforces handle, rating, link | Omitted | Owner decision 2026-12-05; text only says the owner solves problems on Codeforces |
 | Teammates' names (ML project) | Omitted | No consent requested |
 | Hero portrait | Public | |
 | Travel / mountain photos | Private | Behind authentication |
@@ -79,5 +77,19 @@ No posters, logos or third-party photos are used. Film cards are text only.
 ## 5. Contact method
 
 Contact form (stored in the site's database, read only by the owner) + obfuscated email
-with a copy button and `mailto:` fallback + Codeforces profile link. No phone, no address,
+with a copy button and `mailto:` fallback. No phone, no address,
 no messenger IDs.
+
+## 6. Open items before launch
+| # | Item | Owner action |
+|---|---|---|
+| O-1 | Portrait photographer name and permission to publish | Fill `author`/`permission_note` in `htdocs/content/photos.json` |
+| O-2 | Licence/source of the cartoon illustration on the ML title slide | Confirm or replace the image |
+| O-3 | Photographer of the 5 private photos; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) |
+| O-4 | ML project metrics | Publish only after the owner verifies exact values |
+| O-5 | Hackathon names | Optional; participation is already stated |
+| O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |
+
+## 7. Where private data lives
+Private photos and their manifest (captions, alt text, authors) are stored only in `htdocs/private_store/`
+(`Require all denied`, git-ignored) and are uploaded to the host by hand; they never enter the repository.

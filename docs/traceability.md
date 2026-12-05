@@ -19,7 +19,7 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | FR-10, US-05 | AC-12 | sequence diagram | `logout.php` | T-12 | PENDING |
 | NFR-03, US-06 | AC-13 | §5 visual system | `head.php`, `base.css`, `tabs.js` | T-13 | PENDING |
 | NFR-03, US-06 | AC-14 | §5 motion | `motion.css`, `fx.js` | T-14 | PENDING |
-| FR-05, US-07 | AC-15 | D-05 | `charts.js`, `interests.php` | T-15 | PENDING |
+| NFR-04 | (AC-15 withdrawn) | D-05 withdrawn | `security.php` CSP `connect-src 'self'` | T-15 | PENDING |
 | FR-14, US-08 | AC-16 | §3 storage | `lib/content.php` | T-16 | PENDING |
 | NFR-07, US-08 | AC-17 | §3 | `tools/check_i18n.py` | T-01 | PENDING |
 | NFR-06 | – | D-02, D-03 | all assets | T-19 | PENDING |
