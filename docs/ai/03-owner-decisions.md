@@ -11,3 +11,14 @@
 5. Film years confirmed: 2006, 2008, 2019 (TODO_VERIFY removed).
 6. PremiumDrive link: https://github.com/lowkey880/premiumdrive. Manual tester and InfinityFree subdomain: owner
    will do them (TODO). GitHub: owner is installing gh.
+
+# Owner decisions (2026-12-05), after the first local preview
+
+7. Design: strict monochrome "white-gray" theme — remove the orange accent #FF5A1F everywhere (language pill,
+   section numbers, nav dot, focus states, glow). Accent = #111 (light) / near-white (dark). Only neutral grays
+   #FFFFFF, #F5F5F4, #E7E7E5, #A3A3A0, #525250, #111. Keep WCAG AA and visible black/white focus rings.
+8. Photos are grayscale by default and turn to colour on hover/focus (desktop) or when scrolled into view
+   (mobile); respect prefers-reduced-motion.
+9. san-francisco-golden-gate becomes PUBLIC and is the Home hero photo; the suit portrait stays on About.
+   (Supersedes the PRIVATE classification of this one photo in decision 4.)
+

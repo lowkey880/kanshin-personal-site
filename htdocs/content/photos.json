@@ -25,6 +25,31 @@
       ]
     },
     {
+      "id": "san-francisco-golden-gate",
+      "visibility": "public",
+      "file": "san-francisco-golden-gate",
+      "width": 1600,
+      "height": 1200,
+      "caption": {
+        "en": "San Francisco, Golden Gate Bridge behind me",
+        "ru": "Сан-Франциско, позади мост Золотые Ворота",
+        "kk": "Сан-Франциско, артымда Алтын қақпа көпірі"
+      },
+      "alt": {
+        "en": "Arseniy Kanshin in a white jacket on a hill, with the Golden Gate Bridge and the bay behind him",
+        "ru": "Арсений Каньшин в белой куртке на холме, позади мост Золотые Ворота и залив",
+        "kk": "Арсений Каньшин ақ күртке киіп төбеде тұр, артында Алтын қақпа көпірі мен шығанақ"
+      },
+      "author": "TODO_FILL",
+      "permission_note": "Owner is the subject; photographer TODO_FILL",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "privacy_note": "Reclassified private → public by owner decision 2026-12-05 (hero photo on Home). EXIF/GPS stripped. Only distant, unidentifiable people in the background."
+    },
+    {
       "id": "project-ml-student-success",
       "visibility": "public",
       "file": "project-ml-student-success",

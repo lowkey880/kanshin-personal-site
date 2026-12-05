@@ -26,3 +26,12 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | NFR-08 | – | – | all | T-18 | PENDING |
 | NFR-09 | – | – | `bootstrap.php` | T-17 | PENDING |
 | FR-01, FR-04…FR-08, FR-12, FR-13 | (covered by T-03, T-06, T-20 smoke checks) | §1 sitemap | pages, `palette.js`, `ui.js` | T-03, T-20 | PENDING |
+
+## Change notes
+
+| Date | Change | Requirements affected | Design | Code | Tests |
+|---|---|---|---|---|---|
+| 2026-12-05 | Monochrome theme (accent `#FF5A1F` → `#111` / `#F5F5F4`), focus ring black/white with halo, red/green states replaced by weight/borders | NFR-03 (contrast, visible focus) | D-07, §5 | `assets/css/tokens.css`, `base.css`, `components.css`, `motion.css`, `assets/svg/favicon.svg`, `partials/components.php` (donut series `--c1..--c4`) | T-13 (re-run contrast check) |
+| 2026-12-05 | Grayscale photos → colour on hover/focus or in view; instant under reduced motion | NFR-03 | D-07, §5 | `components.css`, `assets/js/reveal.js` | T-14 |
+| 2026-12-05 | Golden Gate photo reclassified private → public, used as Home hero; portrait stays on About | FR-01, NFR-05 (privacy), NFR-06 (srcset/WebP) | D-07; `content-privacy.md` §3a | `index.php`, `content/photos.json`, `private_store/photos.private.json` (git-ignored), `assets/img/public/san-francisco-golden-gate-*` | T-10/T-11 (remaining private photos still 403), T-19 |
+

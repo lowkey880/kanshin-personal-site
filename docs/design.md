@@ -176,12 +176,18 @@ rating numbers; the site makes no external API calls, which also lets the CSP us
 
 ## 5. Visual system ("Quiet Gallery")
 
-Tokens in `assets/css/tokens.css`: background `#F6F6F4`, surface `#FFFFFF`, lines
-`#E7E7E4`, muted text `#6B6B66` (darkened from `#9A9A95`, which fails AA on off-white for
-body text — `#9A9A95` is kept only for decorative lines), secondary text `#4A4A47`, text
-`#111111`, accent `#FF5A1F` (focus rings, active tab, highlights; text-on-accent uses
-`#111`). Dark: background `#0F0F10`, surface `#17171A`, text `#EDEDEA`.
-Type: Manrope (headings), Inter (body), JetBrains Mono (labels/numbers) — all with
+Strict monochrome "white-gray" palette (owner decision 2026-12-05, D-07, replaces the
+earlier orange accent `#FF5A1F`). Only neutral grays: `#FFFFFF` surface, `#F5F5F4`
+background, `#E7E7E5` lines, `#A3A3A0` borders/decoration (never body text), `#525250`
+secondary and muted text (≈7.3:1 on `#F5F5F4`), `#111111` text. Accent = near-black `#111`
+(active language pill, section numbers, nav dot, active tab, buttons on hover); focus ring
+= 3 px solid `#111` outline with a white halo. Dark theme: background `#111`, text and
+accent near-white `#F5F5F4`, muted `#A3A3A0` (≈7.6:1), focus ring white with a black halo.
+Errors and notices use weight, thicker or dashed borders and text instead of red/green.
+Photos are grayscale by default (CSS `filter`) and fade to colour (700 ms) on hover/focus
+on pointer devices, or while ≥ 50 % in view on touch devices (`reveal.js`
+IntersectionObserver); under `prefers-reduced-motion` the change is instant.
+Type: Onest (headings), Inter (body), IBM Plex Mono (labels/numbers) — all with
 `cyrillic-ext` subsets covering Kazakh letters ә ғ қ ң ө ұ ү һ і. Motion: one dominant
 animation per viewport, 200–700 ms, `cubic-bezier(.2,.7,.2,1)`; disabled under
 `prefers-reduced-motion`.
@@ -195,3 +201,10 @@ animation per viewport, 200–700 ms, `cubic-bezier(.2,.7,.2,1)`; disabled under
 | JetBrains Mono | Fontsource latest (2026-12) | SIL OFL 1.1 | Labels, numbers |
 
 No JavaScript or CSS libraries are used. Full list: `docs/third-party.md`.
+
+### D-07 Monochrome theme and Golden Gate hero (2026-12-05)
+Owner decision after the first visual review: drop the orange accent for a strict
+white-gray palette (§5), show photos in grayscale until hover/view, and use the
+Golden Gate photo (reclassified public, see `content-privacy.md` §3a) as the landscape
+4:3 Home hero; the studio portrait stays on About. Trade-off: less colour signal for
+states, compensated by weight, borders, the black pill and the text of messages.

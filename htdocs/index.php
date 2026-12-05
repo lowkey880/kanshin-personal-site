@@ -27,7 +27,7 @@ include ROOT . '/partials/head.php';
       </div>
     </div>
     <div class="hero-photo" data-reveal>
-      <div class="portrait"><?= picture('portrait-main', '(max-width: 900px) 340px, 400px', true) ?></div>
+      <div class="portrait landscape"><?= picture('san-francisco-golden-gate', '(max-width: 900px) 92vw, 600px', true) ?></div>
     </div>
   </div>
 </section>

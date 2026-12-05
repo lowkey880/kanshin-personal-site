@@ -113,7 +113,7 @@ function donut_chart(array $items): string
     if ($sum <= 0) {
         return '';
     }
-    $colors = ['var(--accent)', 'var(--ink)', 'var(--deco)', 'var(--line-strong)'];
+    $colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
     $r = 70; $c = 2 * M_PI * $r; $off = 0.0;
     $svg = '<svg viewBox="0 0 200 200" role="img" aria-labelledby="donut-t"><title id="donut-t">' . e(t('interests.week_title')) . '</title><g transform="rotate(-90 100 100)">';
     $legend = '<ul class="legend">';

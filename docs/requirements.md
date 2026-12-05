@@ -30,7 +30,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-01 | Home page shows a short introduction, the hero portrait, a clearly visible language selector and a preview of interests. | Must |
+| FR-01 | Home page shows a short introduction, the hero photo (Golden Gate, owner decision 2026-12-05), a clearly visible language selector and a preview of interests. | Must |
 | FR-02 | Every page offers switching between Kazakh, Russian and English; the switch keeps the current page and scroll position and the choice is remembered (cookie + localStorage; `?lang=`; browser default on first visit). | Must |
 | FR-03 | Journey page presents education as a timeline: Gymnasium No. 73 (Almaty, 2013–2024) → KBTU, Computing and Software Engineering, 3rd year → plans. | Must |
 | FR-04 | Subjects page lists favourite completed/ongoing KBTU subjects with an honest 1–2 line description each. | Must |
@@ -121,6 +121,6 @@ Record here what the teacher said and what changed. Do not invent feedback.
 |---|---|---|---|
 | CP-01 Requirements approval | TODO_FILL | TODO_FILL | Owner decisions 2026-12-05: Codeforces handle/link/chart dropped (US-07/AC-15 withdrawn); PremiumDrive link published; film years confirmed; running chart postponed to last iteration (B-12) until real data exists; gym chart removed (no data); teammates' names omitted from the ML project; hackathon names pending. |
 | CP-02 Design approval | TODO_FILL | TODO_FILL | Owner decision 2026-12-05: PHP includes for shared header/footer and server-side language rendering (instead of JS-injected partials) — see `docs/design.md` D-01. |
-| CP-03 Prototype review | TODO_FILL | TODO_FILL | TODO_FILL |
+| CP-03 Prototype review | TODO_FILL | TODO_FILL | Owner decision 2026-12-05 after the first local preview: strict monochrome theme (orange accent removed), grayscale photos with colour on hover/in view, Golden Gate photo reclassified public and used as the Home hero (FR-01 wording updated); see `docs/design.md` D-07 and `docs/content-privacy.md` §3a. |
 | CP-04 Quality review | TODO_FILL | TODO_FILL | TODO_FILL |
 | CP-05 Launch review | TODO_FILL | TODO_FILL | TODO_FILL |

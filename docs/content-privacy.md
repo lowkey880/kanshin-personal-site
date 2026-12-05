@@ -28,17 +28,17 @@ and marked `"kk_review": true` in content files.
 
 | Item | File | Source / author | Licence / permission | Visibility |
 |---|---|---|---|---|
-| Hero portrait (studio, navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
+| Studio portrait on About (navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
 | ML project title slide | `project-ml-student-success-*.{webp,jpg}` | Owner's team slide; teammates' names removed (checked visually); cartoon illustration source **TODO_FILL** | Illustration licence **TODO_FILL** — published by owner's decision; **open item**, replace the image if the licence cannot be confirmed | Public |
 | PremiumDrive screenshot | `project-premiumdrive-*.{webp,jpg}` | Owner's own screenshot | Owner | Public |
 | Big Almaty Peak summit | private | Photographer **TODO_FILL** | Owner | **Private** |
-| San Francisco — Golden Gate | private | **TODO_FILL** | Owner | **Private** |
+| San Francisco — Golden Gate (**Home hero**) — reclassified private → public, see §3a | `assets/img/public/san-francisco-golden-gate-*.{webp,jpg}` (480/960/1600) | Photographer **TODO_FILL** | Owner is the subject; EXIF/GPS stripped; only distant, unidentifiable people in the background | **Public** |
 | San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
 | Mirror-ball sculpture in the mountains (place TODO_FILL) | private | **TODO_FILL** | Owner | **Private** |
 | Istanbul — Blue Mosque | private | **TODO_FILL** | Owner; **contains bystanders** (see R-P05) | **Private** |
 | Kazakh ornament (koshkar-muyiz inspired) | `assets/svg/ornament.svg` + inline | Drawn for this site (original SVG paths) | Project licence | Public |
 | Icons | inline SVG | Drawn for this site | Project licence | Public |
-| Fonts: Manrope, Inter, JetBrains Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
+| Fonts: Onest, Inter, IBM Plex Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
 
 No posters, logos or third-party photos are used. Film cards are text only.
 
@@ -57,16 +57,23 @@ No posters, logos or third-party photos are used. Film cards are text only.
 | GitHub, Telegram, LinkedIn | Omitted (for now) | Owner's decision |
 | Codeforces handle, rating, link | Omitted | Owner decision 2026-12-05; text only says the owner solves problems on Codeforces |
 | Teammates' names (ML project) | Omitted | No consent requested |
-| Hero portrait | Public | |
-| Travel / mountain photos | Private | Behind authentication |
+| Studio portrait (About) | Public | |
+| Golden Gate photo (Home hero) | Public | Reclassified 2026-12-05, see §3a |
+| Other travel / mountain photos (4) | Private | Behind authentication |
 | Bystanders in Istanbul photo | Private | Behind authentication, not shown publicly |
 | Contact form messages (visitors' name/email) | Private | Stored in DB, visible only to the owner; IP stored only as salted hash |
+
+## 3a. Classification change log
+
+| Date | Item | From → To | Decided by | Reason and checks |
+|---|---|---|---|---|
+| 2026-12-05 | `san-francisco-golden-gate` | Private → **Public** | Owner | Owner wants it as the Home hero photo. Checks: shows only the owner and a well-known public landmark; people in the background are distant and not identifiable; no home, school or routine location revealed; EXIF/GPS were stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved from `photos.private.json` to `content/photos.json`; alt text rewritten in third person. Photographer still TODO_FILL (O-3). |
 
 ## 4. Privacy and ethical risk assessment
 
 | ID | Risk | Assessment | Mitigation | Residual |
 |---|---|---|---|---|
-| R-P01 | **Oversharing** — travel photos reveal places, routines, appearance of others | Medium | Only the studio portrait is public; travel photos behind login; EXIF/GPS stripped (`tools/make_images.py` re-encodes without metadata); no dates/locations of current residence | Invited viewers could screenshot photos |
+| R-P01 | **Oversharing** — travel photos reveal places, routines, appearance of others | Medium | Public: studio portrait and the Golden Gate photo (public landmark, no identifiable bystanders, owner decision §3a); other travel photos behind login; EXIF/GPS stripped (`tools/make_images.py` re-encodes without metadata); no dates/locations of current residence | Invited viewers could screenshot photos |
 | R-P02 | **Copyright** — studio portrait belongs to the photographer; ML slide illustration of unknown origin | Medium | Photographer + permission recorded before launch; ML illustration hidden until source/licence known; fonts OFL; no posters | Portrait permission still TODO_FILL |
 | R-P03 | **False claims** — AI may "improve" achievements (places, metrics, ratings) | High | Content only from owner's answers; olympiads as participation; ML metrics hidden until verified; Codeforces chart only from real API/JSON; skills labelled "self-assessment" | Self-assessment is subjective by nature |
 | R-P04 | **Bias in generated text** — AI tone may exaggerate, translate with cultural shifts, or produce unnatural Kazakh | Medium | English base written by owner; translations reviewed; uncertain Kazakh marked `TODO_REVIEW` for a native speaker | Until review is done, some Kazakh phrasing may be unnatural |
@@ -85,7 +92,7 @@ no messenger IDs.
 |---|---|---|
 | O-1 | Portrait photographer name and permission to publish | Fill `author`/`permission_note` in `htdocs/content/photos.json` |
 | O-2 | Licence/source of the cartoon illustration on the ML title slide | Confirm or replace the image |
-| O-3 | Photographer of the 5 private photos; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) |
+| O-3 | Photographer of the 4 private photos and of the Golden Gate photo; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
 | O-4 | ML project metrics | Publish only after the owner verifies exact values |
 | O-5 | Hackathon names | Optional; participation is already stated |
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |

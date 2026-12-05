@@ -11,6 +11,19 @@ export function initReveal() {
     targets.forEach((t) => io.observe(t));
   }
 
+  // Photos: grayscale → colour while in view on touch devices (no hover).
+  if (matchMedia('(hover: none)').matches) {
+    const photos = document.querySelectorAll('.portrait, .project-img, .polaroid');
+    if (!('IntersectionObserver' in window)) {
+      photos.forEach((p) => p.classList.add('in-color'));
+    } else {
+      const pio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => en.target.classList.toggle('in-color', en.intersectionRatio >= 0.5));
+      }, { threshold: [0, 0.5, 1] });
+      photos.forEach((p) => pio.observe(p));
+    }
+  }
+
   // Counters
   document.querySelectorAll('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
