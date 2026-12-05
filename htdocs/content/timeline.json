@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id": "school",
+      "years": "2013–2024",
+      "title": {
+        "en": "Gymnasium No. 73, Almaty",
+        "ru": "Гимназия №73, Алматы",
+        "kk": "№73 гимназия, Алматы"
+      },
+      "text": {
+        "en": "Eleven years of school that I always loved. Mathematics was my favourite subject, and I took part in Almaty school mathematics olympiads.",
+        "ru": "Одиннадцать лет школы, которую я всегда любил. Любимым предметом была математика, участвовал в городских школьных олимпиадах по математике в Алматы.",
+        "kk": "Мен әрдайым жақсы көрген мектептегі он бір жыл. Сүйікті пәнім математика болды, Алматы қаласының мектеп математика олимпиадаларына қатыстым."
+      }
+    },
+    {
+      "id": "kbtu",
+      "years": "2024 →",
+      "title": {
+        "en": "KBTU — Computing and Software Engineering",
+        "ru": "КБТУ — Вычислительная техника и программное обеспечение",
+        "kk": "ҚБТУ — Есептеу техникасы және бағдарламалық қамтамасыз ету"
+      },
+      "text": {
+        "en": "Now in my 3rd year. Machine Learning, OOP, algorithms, linear algebra and web programming shaped my direction.",
+        "ru": "Сейчас учусь на 3 курсе. Машинное обучение, ООП, алгоритмы, линейная алгебра и веб-программирование определили моё направление.",
+        "kk": "Қазір 3-курстамын. Машиналық оқыту, ООП, алгоритмдер, сызықтық алгебра және веб-бағдарламалау менің бағытымды айқындады."
+      }
+    },
+    {
+      "id": "next",
+      "years": {
+        "en": "Next",
+        "ru": "Дальше",
+        "kk": "Әрі қарай"
+      },
+      "title": {
+        "en": "Machine learning, data science and AI development",
+        "ru": "Машинное обучение, data science и разработка ИИ",
+        "kk": "Машиналық оқыту, data science және жасанды интеллект әзірлеу"
+      },
+      "text": {
+        "en": "Growing as an engineer on products where models solve real problems.",
+        "ru": "Расти как инженер на продуктах, где модели решают реальные задачи.",
+        "kk": "Модельдер нақты мәселелерді шешетін өнімдерде инженер ретінде өсу."
+      }
+    }
+  ]
+}

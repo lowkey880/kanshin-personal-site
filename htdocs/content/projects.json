@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "ml-students",
+      "n": "01",
+      "title": {
+        "en": "Can we predict which students might fail?",
+        "ru": "Можно ли предсказать, какие студенты могут не сдать?",
+        "kk": "Қай студенттердің сынақтан құлауы мүмкін екенін болжауға бола ма?"
+      },
+      "course": {
+        "en": "Machine Learning course, team project (3 people)",
+        "ru": "Курс «Машинное обучение», командный проект (3 человека)",
+        "kk": "«Машиналық оқыту» курсы, командалық жоба (3 адам)"
+      },
+      "text": {
+        "en": "We analysed a student performance dataset and compared Linear Regression, a Decision Tree and KNN for predicting final grades, then studied where the model makes mistakes. Linear Regression gave the best and most stable result.",
+        "ru": "Мы проанализировали датасет об успеваемости студентов и сравнили линейную регрессию, дерево решений и KNN для прогнозирования итоговых оценок, а затем изучили, где модель ошибается. Линейная регрессия показала лучший и самый стабильный результат.",
+        "kk": "Біз студенттердің үлгерімі туралы деректер жиынын талдап, қорытынды бағаларды болжау үшін сызықтық регрессияны, шешімдер ағашын және KNN-ді салыстырдық, содан кейін модель қай жерде қателесетінін зерттедік. Сызықтық регрессия ең жақсы әрі тұрақты нәтиже берді."
+      },
+      "methods": [
+        "Linear Regression",
+        "Decision Tree",
+        "KNN"
+      ],
+      "_metrics": "TODO_VERIFY exact metrics — intentionally not published",
+      "_image_pending": "project-ml-student-success.jpg — illustration source/licence TODO_FILL; teammates' names removed"
+    },
+    {
+      "id": "premiumdrive",
+      "n": "02",
+      "title": {
+        "en": "PremiumDrive",
+        "ru": "PremiumDrive",
+        "kk": "PremiumDrive"
+      },
+      "course": {
+        "en": "Web Programming course",
+        "ru": "Курс «Веб-программирование»",
+        "kk": "«Веб-бағдарламалау» курсы"
+      },
+      "text": {
+        "en": "A website for booking test drives of premium cars and motorcycles: a catalogue of cars and motorcycles, login, a booking flow and a dark-and-gold design.",
+        "ru": "Сайт для записи на тест-драйв премиальных автомобилей и мотоциклов: каталог автомобилей и мотоциклов, вход, процесс бронирования и дизайн в тёмных и золотых тонах.",
+        "kk": "Премиум көліктер мен мотоциклдерге тест-драйвқа жазылуға арналған сайт: көліктер мен мотоциклдер каталогы, кіру, брондау процесі және қара-алтын түсті дизайн."
+      },
+      "methods": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "_link": "TODO_FILL only if safe to publish",
+      "_image_pending": "project-premiumdrive.jpg — owner's own screenshot, not yet provided"
+    },
+    {
+      "id": "this-site",
+      "n": "03",
+      "title": {
+        "en": "This personal website",
+        "ru": "Этот личный сайт",
+        "kk": "Осы жеке сайт"
+      },
+      "course": {
+        "en": "Software Engineering, TSIS #01",
+        "ru": "Программная инженерия, TSIS #01",
+        "kk": "Бағдарламалық инженерия, TSIS #01"
+      },
+      "text": {
+        "en": "A trilingual personal website built through a documented vibe-coding workflow: requirements, design, code, tests, review and launch, with real authentication for the private area.",
+        "ru": "Трёхъязычный личный сайт, созданный по документированному процессу vibe-coding: требования, дизайн, код, тесты, ревью и запуск, с настоящей аутентификацией для закрытого раздела.",
+        "kk": "Құжатталған vibe-coding үдерісімен жасалған үш тілді жеке сайт: талаптар, дизайн, код, тестілеу, шолу және іске қосу, жабық бөлім үшін нақты аутентификациямен."
+      },
+      "methods": [
+        "PHP",
+        "JavaScript",
+        "CSS",
+        "MySQL"
+      ]
+    }
+  ]
+}

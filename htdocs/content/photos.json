@@ -1,0 +1,28 @@
+{
+  "_note": "Add photos by dropping files into photos-incoming/ and running tools/make_images.py; see README. visibility: public | private. Private files live in htdocs/private_store and are served only by gallery.php.",
+  "photos": [
+    {
+      "id": "portrait-main",
+      "visibility": "public",
+      "file": "portrait-main",
+      "width": 1542,
+      "height": 2091,
+      "caption": {
+        "en": "Studio portrait from my school years",
+        "ru": "Студийный портрет школьных лет",
+        "kk": "Мектеп жылдарындағы студиялық портрет"
+      },
+      "alt": {
+        "en": "Arseniy Kanshin in a navy pinstripe suit and dark tie, studio portrait",
+        "ru": "Арсений Каньшин в тёмно-синем костюме в полоску и тёмном галстуке, студийный портрет",
+        "kk": "Арсений Каньшин қою көк жолақты костюм мен қара галстукпен, студиялық портрет"
+      },
+      "author": "TODO_FILL",
+      "permission_note": "TODO_FILL — obtain photographer's permission before launch",
+      "widths": [
+        480,
+        960
+      ]
+    }
+  ]
+}

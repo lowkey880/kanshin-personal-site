@@ -1,0 +1,40 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><?= e(t('footer.made')) ?> © 2026 <?= e(t('site.name')) ?></p>
+    <nav aria-label="<?= e(t('footer.privacy')) ?>">
+      <a href="contact.php#privacy"><?= e(t('footer.privacy')) ?></a>
+      <a href="contact.php"><?= e(t('nav.contact')) ?></a>
+      <?php if (is_logged_in()): ?>
+        <a href="private.php"><?= e(t('nav.private')) ?></a>
+        <a href="logout.php"><?= e(t('nav.logout')) ?></a>
+      <?php else: ?>
+        <a href="login.php"><?= e(t('nav.login')) ?></a>
+      <?php endif; ?>
+      <a href="#main"><?= e(t('footer.top')) ?></a>
+    </nav>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="palette" role="dialog" aria-modal="true" aria-label="<?= e(t('ui.palette_title')) ?>" hidden>
+  <div class="palette-box">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
+           placeholder="<?= e(t('ui.palette_placeholder')) ?>" aria-label="<?= e(t('ui.palette_title')) ?>" autocomplete="off">
+    <ul id="palette-list" role="listbox"></ul>
+    <div class="hint"><?= e(t('ui.palette_hint')) ?></div>
+  </div>
+</div>
+<script type="application/json" id="app-config"><?= json_encode([
+    'lang' => LANG,
+    'palette' => [
+        'pages' => array_map(fn($id) => ['id' => $id, 'label' => t('nav.' . $id), 'href' => url($id)],
+            ['home', 'about', 'journey', 'subjects', 'interests', 'projects', 'activities', 'plans', 'contact']),
+        'langs' => array_map(fn($l) => ['id' => $l, 'label' => LANG_LABELS[$l], 'href' => lang_url($l)], array_values(array_diff(LANGS, [LANG]))),
+        'strings' => ['theme' => t('ui.palette_theme'), 'lang' => t('ui.palette_lang'), 'empty' => t('ui.palette_empty')],
+    ],
+    'ui' => ['copied' => t('ui.copied'), 'copyFailed' => t('ui.copy_failed'), 'easter' => t('ui.easter'),
+             'menuOpen' => t('ui.menu_open'), 'menuClose' => t('ui.menu_close')],
+], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

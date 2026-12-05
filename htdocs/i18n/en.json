@@ -1,0 +1,255 @@
+{
+  "site": {
+    "name": "Arseniy Kanshin",
+    "first": "Arseniy",
+    "last": "Kanshin",
+    "short": "AK"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "journey": "Journey",
+    "subjects": "Subjects",
+    "interests": "Interests",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact",
+    "login": "Log in",
+    "private": "Private",
+    "logout": "Log out"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "lang_label": "Language",
+    "theme_toggle": "Switch between light and dark theme",
+    "palette_open": "Open command palette",
+    "palette_title": "Command palette",
+    "palette_placeholder": "Type a page or a command…",
+    "palette_hint": "↑↓ to move · Enter to open · Esc to close",
+    "palette_empty": "Nothing found",
+    "palette_theme": "Toggle theme",
+    "palette_lang": "Switch language to",
+    "copy_email": "Copy email",
+    "copied": "Email copied",
+    "copy_failed": "Could not copy — please select the address manually",
+    "email_noscript": "arseniykanshin [at] gmail [dot] com",
+    "photo_soon": "Photo coming soon",
+    "self_assessment": "Self-assessment, 1–5",
+    "draft": "draft",
+    "progress": "Reading progress",
+    "easter": "You found the ornament. Keep exploring!",
+    "sections": "On this page",
+    "back_top": "Back to top",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "zoom": "Open photo",
+    "chart_table": "Chart data as a table",
+    "value": "Value"
+  },
+  "meta": {
+    "home": {
+      "title": "Arseniy Kanshin — software engineering student at KBTU",
+      "description": "Personal website of Arseniy Kanshin, a 3rd-year Computing and Software Engineering student at KBTU, Almaty: education, subjects, interests, projects and plans."
+    },
+    "about": {
+      "title": "About — Arseniy Kanshin",
+      "description": "Who I am: a KBTU student from Almaty who loves mathematics, algorithms, machine learning, cycling and the mountains."
+    },
+    "journey": {
+      "title": "Journey — Arseniy Kanshin",
+      "description": "Education timeline: Gymnasium No. 73 in Almaty (2013–2024) and Computing and Software Engineering at KBTU."
+    },
+    "subjects": {
+      "title": "Subjects — Arseniy Kanshin",
+      "description": "Favourite KBTU subjects and what I learned in each: Machine Learning, OOP, Algorithms and Data Structures, Linear Algebra, Web Programming, competitive programming."
+    },
+    "interests": {
+      "title": "Interests — Arseniy Kanshin",
+      "description": "Sport, code, mountains and movies: cycling, running, Codeforces, Big Almaty Peak and my favourite films."
+    },
+    "projects": {
+      "title": "Projects — Arseniy Kanshin",
+      "description": "Projects: predicting student performance with machine learning, the PremiumDrive test-drive booking website and this personal website."
+    },
+    "activities": {
+      "title": "Activities — Arseniy Kanshin",
+      "description": "Achievements and extracurricular activities: mathematics olympiads, competitive cycling, hackathons and mountaineering."
+    },
+    "plans": {
+      "title": "Plans — Arseniy Kanshin",
+      "description": "Future plans: growing as an engineer in machine learning, data science and AI development."
+    },
+    "contact": {
+      "title": "Contact — Arseniy Kanshin",
+      "description": "How to contact Arseniy Kanshin, and how this website handles your data."
+    },
+    "login": {
+      "title": "Log in — Arseniy Kanshin",
+      "description": "Login for invited viewers of the private area."
+    },
+    "private": {
+      "title": "Private — Arseniy Kanshin",
+      "description": "Private area for invited viewers."
+    },
+    "e404": {
+      "title": "Page not found — Arseniy Kanshin",
+      "description": "This page does not exist."
+    }
+  },
+  "home": {
+    "kicker": "hello",
+    "roles": "Software engineering student|Aspiring ML engineer|Problem solver on Codeforces|Cyclist and hiker",
+    "intro": "I am a 3rd-year Computing and Software Engineering student at KBTU in Almaty. I am building a strong base in mathematics, algorithms and machine learning — and the rest of my time goes to cycling, running and the mountains.",
+    "portrait_alt": "Arseniy Kanshin in a navy pinstripe suit and dark tie, studio portrait",
+    "cta_journey": "My journey",
+    "cta_contact": "Get in touch",
+    "interests_kicker": "interests",
+    "interests_title": "What keeps me busy",
+    "interests_more": "All interests",
+    "now_kicker": "now",
+    "now_title": "Right now",
+    "numbers_kicker": "in numbers",
+    "numbers_title": "A few numbers",
+    "explore_kicker": "explore",
+    "explore_title": "Where to next",
+    "counter_cycling": "years of competitive cycling",
+    "counter_peak": "metres — Big Almaty Peak",
+    "counter_year": "course at KBTU",
+    "counter_school": "years at Gymnasium No. 73"
+  },
+  "about": {
+    "kicker": "about",
+    "title": "About me",
+    "p1": "I was born in Almaty. From 2013 to 2024 I studied at Gymnasium No. 73 — I always loved school, and mathematics was my favourite subject; I took part in Almaty school mathematics olympiads.",
+    "p2": "Today I am a 3rd-year student of Computing and Software Engineering at KBTU. Machine Learning is the subject that set my direction: I want to understand how models learn from data and how to evaluate them honestly.",
+    "p3": "Outside of studies I train in the gym, run and ride a bike — two years of competitive cycling taught me discipline, endurance and character. I also hike in the mountains: I have summited Big Almaty Peak (3680 m).",
+    "facts_title": "Quick facts",
+    "fact_city": "City",
+    "fact_city_v": "Almaty",
+    "fact_uni": "University",
+    "fact_uni_v": "KBTU — Kazakh-British Technical University",
+    "fact_programme": "Programme",
+    "fact_programme_v": "Computing and Software Engineering, 3rd year",
+    "fact_school": "School",
+    "fact_school_v": "Gymnasium No. 73, Almaty (2013–2024)",
+    "fact_focus": "Focus",
+    "fact_focus_v": "Machine learning, algorithms, mathematics"
+  },
+  "journey": {
+    "kicker": "journey",
+    "title": "Education",
+    "lead": "From a gymnasium in Almaty to software engineering at KBTU — and what comes next."
+  },
+  "subjects": {
+    "kicker": "subjects",
+    "title": "Favourite subjects",
+    "lead": "Courses at KBTU that shaped how I think, with an honest line about what I learned in each."
+  },
+  "interests": {
+    "kicker": "interests",
+    "title": "Interests",
+    "lead": "Sport, code, mountains and movies — the things I do when I am not in class.",
+    "tabs_label": "Interest categories",
+    "tab_sport": "Sport",
+    "tab_code": "Code",
+    "tab_mountains": "Mountains",
+    "tab_movies": "Movies",
+    "cf_profile": "My Codeforces profile",
+    "cf_chart_title": "Codeforces rating",
+    "cf_chart_desc": "Rating after each rated contest, loaded from the public Codeforces API.",
+    "cf_contests": "rated contests",
+    "cf_last": "current rating",
+    "cf_max": "max rating",
+    "skills_title": "Skills radar",
+    "week_title": "How my week goes",
+    "week_desc": "Approximate share of my week.",
+    "running_title": "Running, km per week",
+    "peak_title": "Big Almaty Peak",
+    "peak_desc": "Schematic illustration of the mountain, not a measured elevation profile.",
+    "movies_title": "My top 3 films",
+    "empty_sport": "More soon."
+  },
+  "projects": {
+    "kicker": "projects",
+    "title": "Projects",
+    "lead": "Things I have built or analysed during my studies.",
+    "course": "Course",
+    "team": "Team",
+    "stack": "Methods",
+    "open": "Open project"
+  },
+  "activities": {
+    "kicker": "activities",
+    "title": "Achievements & activities",
+    "lead": "What I do beyond the curriculum. Participation is listed honestly — no places or diplomas are claimed."
+  },
+  "plans": {
+    "kicker": "plans",
+    "title": "Future plans",
+    "now_title": "Currently studying"
+  },
+  "contact": {
+    "kicker": "contact",
+    "title": "Contact",
+    "lead": "The easiest way to reach me is the form below or email.",
+    "form_title": "Write a message",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "hp": "Leave this field empty",
+    "send": "Send message",
+    "sending": "Sending…",
+    "required_note": "All fields are required.",
+    "success": "Thank you! Your message has been delivered. I will reply to the email you provided.",
+    "err_name": "Please enter your name (2–80 characters).",
+    "err_email": "Please enter a valid email address, for example name@example.com.",
+    "err_message": "Please write a message of 10 to 2000 characters.",
+    "err_csrf": "Your session expired. Please reload the page and try again.",
+    "err_rate": "Too many messages in a short time. Please try again in a few minutes.",
+    "err_unavailable": "The form is temporarily unavailable. Please write to me by email instead.",
+    "err_summary": "Please correct the highlighted fields.",
+    "email_title": "Email",
+    "links_title": "Profiles",
+    "codeforces": "Codeforces",
+    "privacy_title": "Privacy",
+    "privacy_text": "This website has no analytics, ads or trackers, and all fonts and scripts are served from this site. It stores your language choice in a cookie and your theme choice in your browser. Messages you send through the form are stored in this site's database, read only by me and never shared; for spam protection your IP address is kept only as an irreversible hash. Ask me by email and I will delete your message. I do not publish my phone number, address, grades or documents."
+  },
+  "login": {
+    "kicker": "private area",
+    "title": "Log in",
+    "lead": "The private area is only for people I have invited.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Log in",
+    "error": "Invalid username or password, or too many attempts. Please try again later.",
+    "unavailable": "Login is temporarily unavailable.",
+    "err_required": "Please enter your username and password."
+  },
+  "private": {
+    "kicker": "private",
+    "title": "Private area",
+    "lead": "Photos and notes visible only to invited viewers.",
+    "signed_in": "Signed in as {name}",
+    "gallery_title": "Gallery",
+    "messages_title": "Messages from the contact form",
+    "no_messages": "No messages yet.",
+    "from": "From",
+    "received": "Received"
+  },
+  "footer": {
+    "made": "Designed and built in Almaty as a Software Engineering project (KBTU, TSIS #01).",
+    "privacy": "Privacy",
+    "top": "Back to top"
+  },
+  "e404": {
+    "kicker": "404",
+    "title": "This page does not exist",
+    "text": "The link may be outdated. Try one of the pages below.",
+    "back": "Go to the home page"
+  }
+}

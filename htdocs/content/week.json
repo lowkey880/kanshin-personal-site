@@ -1,0 +1,37 @@
+{
+  "_note": "Draft shares from the owner; owner will correct. Must sum to 100.",
+  "items": [
+    {
+      "label": {
+        "en": "Study",
+        "ru": "Учёба",
+        "kk": "Оқу"
+      },
+      "value": 40
+    },
+    {
+      "label": {
+        "en": "Coding / Codeforces",
+        "ru": "Код / Codeforces",
+        "kk": "Код / Codeforces"
+      },
+      "value": 25
+    },
+    {
+      "label": {
+        "en": "Sport",
+        "ru": "Спорт",
+        "kk": "Спорт"
+      },
+      "value": 20
+    },
+    {
+      "label": {
+        "en": "Other",
+        "ru": "Другое",
+        "kk": "Басқа"
+      },
+      "value": 15
+    }
+  ]
+}

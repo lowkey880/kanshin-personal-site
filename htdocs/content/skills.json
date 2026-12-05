@@ -1,0 +1,69 @@
+{
+  "_note": "Draft self-assessment values from the owner; owner will correct.",
+  "items": [
+    {
+      "label": {
+        "en": "Python",
+        "ru": "Python",
+        "kk": "Python"
+      },
+      "value": 4
+    },
+    {
+      "label": {
+        "en": "Algorithms & DS",
+        "ru": "Алгоритмы и СД",
+        "kk": "Алгоритмдер және ДҚ"
+      },
+      "value": 4
+    },
+    {
+      "label": {
+        "en": "Machine Learning",
+        "ru": "Машинное обучение",
+        "kk": "Машиналық оқыту"
+      },
+      "value": 3
+    },
+    {
+      "label": {
+        "en": "Math / Linear Algebra",
+        "ru": "Математика / Линейная алгебра",
+        "kk": "Математика / Сызықтық алгебра"
+      },
+      "value": 4
+    },
+    {
+      "label": {
+        "en": "Web (HTML/CSS/JS)",
+        "ru": "Веб (HTML/CSS/JS)",
+        "kk": "Веб (HTML/CSS/JS)"
+      },
+      "value": 3
+    },
+    {
+      "label": {
+        "en": "OOP",
+        "ru": "ООП",
+        "kk": "ООП"
+      },
+      "value": 4
+    },
+    {
+      "label": {
+        "en": "Teamwork",
+        "ru": "Командная работа",
+        "kk": "Командалық жұмыс"
+      },
+      "value": 4
+    },
+    {
+      "label": {
+        "en": "English",
+        "ru": "Английский",
+        "kk": "Ағылшын тілі"
+      },
+      "value": "TODO_FILL"
+    }
+  ]
+}

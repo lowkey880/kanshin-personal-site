@@ -1,0 +1,73 @@
+{
+  "sport": [
+    {
+      "id": "cycling",
+      "label": {
+        "en": "Cycling",
+        "ru": "Велоспорт",
+        "kk": "Велоспорт"
+      },
+      "text": {
+        "en": "Two years of competitive cycling with races in Shymkent. It gave me discipline, endurance and character.",
+        "ru": "Два года соревновательного велоспорта, гонки в Шымкенте. Он дал мне дисциплину, выносливость и характер.",
+        "kk": "Екі жыл жарыстық велоспорт, Шымкентте жарыстарға қатыстым. Ол маған тәртіп, төзімділік және мінез берді."
+      }
+    },
+    {
+      "id": "gym",
+      "label": {
+        "en": "Gym",
+        "ru": "Тренажёрный зал",
+        "kk": "Спортзал"
+      },
+      "text": {
+        "en": "Regular gym training.",
+        "ru": "Регулярные тренировки в зале.",
+        "kk": "Спортзалда тұрақты жаттығу."
+      }
+    },
+    {
+      "id": "running",
+      "label": {
+        "en": "Running",
+        "ru": "Бег",
+        "kk": "Жүгіру"
+      },
+      "text": {
+        "en": "I run regularly.",
+        "ru": "Я регулярно бегаю.",
+        "kk": "Мен үнемі жүгіремін."
+      }
+    }
+  ],
+  "code": [
+    {
+      "id": "cf",
+      "label": {
+        "en": "Problem solving",
+        "ru": "Решение задач",
+        "kk": "Есеп шығару"
+      },
+      "text": {
+        "en": "I practise algorithmic problems on Codeforces and in ICPC-style training, and I have taken part in hackathons.",
+        "ru": "Практикуюсь в алгоритмических задачах на Codeforces и в тренировках в стиле ICPC, участвовал в хакатонах.",
+        "kk": "Codeforces-та және ICPC үлгісіндегі жаттығуларда алгоритмдік есептер шығарамын, хакатондарға қатыстым."
+      }
+    }
+  ],
+  "mountains": [
+    {
+      "id": "peak",
+      "label": {
+        "en": "Big Almaty Peak, 3680 m",
+        "ru": "Пик Большой Алматинский, 3680 м",
+        "kk": "Үлкен Алматы шыңы, 3680 м"
+      },
+      "text": {
+        "en": "I hike in the mountains and have summited Big Almaty Peak.",
+        "ru": "Хожу в горы и поднимался на пик Большой Алматинский.",
+        "kk": "Тауға шығамын және Үлкен Алматы шыңына көтерілдім."
+      }
+    }
+  ]
+}

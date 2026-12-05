@@ -1,0 +1,35 @@
+{
+  "_verify": "Years match public film databases; owner asked to double-check before launch (TODO_VERIFY resolved by owner at launch review).",
+  "items": [
+    {
+      "id": "lms",
+      "title": "Little Miss Sunshine",
+      "year": 2006,
+      "text": {
+        "en": "A warm, funny story about a family that is far from perfect but stays together.",
+        "ru": "Тёплая и смешная история о семье, которая далека от идеала, но остаётся вместе.",
+        "kk": "Мінсізден алыс, бірақ бірге қалатын отбасы туралы жылы әрі күлкілі оқиға."
+      }
+    },
+    {
+      "id": "bb",
+      "title": "The Curious Case of Benjamin Button",
+      "year": 2008,
+      "text": {
+        "en": "A reminder that time is limited and every age has its own value.",
+        "ru": "Напоминание о том, что время ограничено, а у каждого возраста своя ценность.",
+        "kk": "Уақыттың шектеулі екенін және әр жастың өз құндылығы бар екенін еске салады."
+      }
+    },
+    {
+      "id": "som",
+      "title": "Sound of Metal",
+      "year": 2019,
+      "text": {
+        "en": "About losing what defines you and learning to accept a new life.",
+        "ru": "О потере того, что тебя определяет, и о принятии новой жизни.",
+        "kk": "Өзіңді айқындайтын нәрседен айырылу және жаңа өмірді қабылдауды үйрену туралы."
+      }
+    }
+  ]
+}
