@@ -1,0 +1,18 @@
+Software Engineering - TSIS #01 - Kanshin Arseniy
+
+Public HTTPS URL : TODO_FILL (after deployment)
+Final commit     : TODO_FILL (git rev-parse --short HEAD) / tag v1.0
+Launch date      : TODO_FILL
+Repository       : TODO_FILL
+Vibe-coding tool : Claude Code (VS Code extension), models Claude Opus 5.5 / Sonnet 5.5
+
+Demo login (viewer role, throw-away password, private area only):
+  username: TODO_FILL
+  password: TODO_FILL
+
+Known limitations:
+ - Free InfinityFree hosting: no outgoing e-mail (contact messages are stored in the database),
+   anti-bot JavaScript page may appear for non-browser clients, occasional downtime.
+ - Kazakh translation awaiting native-speaker review (see htdocs/i18n/kk.json -> _todo_review).
+ - Skills radar and weekly donut contain the owner's draft self-assessment values.
+ - Running chart intentionally hidden until the owner supplies data.

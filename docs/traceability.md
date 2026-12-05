@@ -1,0 +1,28 @@
+# Requirements traceability
+
+Chain: requirement → acceptance criterion → design element → code → test → result.
+Results are copied from `docs/tests.md`; PENDING = not yet executed.
+
+| Requirement | AC | Design (docs/design.md) | Code | Test | Result |
+|---|---|---|---|---|---|
+| FR-03, US-01 | AC-01 | §3 language switch, D-01 | `lib/i18n.php`, `partials/head.php`, `journey.php` | T-04, T-05 | PENDING |
+| FR-02, US-01 | AC-02 | §3 language switch | `lib/i18n.php`, `assets/js/ui.js` | T-04 | PENDING |
+| NFR-01, NFR-02, US-02 | AC-03 | §2 wireframes | `partials/header.php`, `base.css`, `ui.js` | T-03, T-06 | PENDING |
+| FR-09, US-03 | AC-04 | D-06 | `contact.php`, `assets/js/form.js` | T-07 | PENDING |
+| FR-09, US-03 | AC-05 | D-06 | `contact.php` (`handle_contact`) | T-08 | PENDING |
+| FR-09, NFR-05 | AC-06 | §security T11 | `contact.php` honeypot + `csrf_check()` | T-08 | PENDING |
+| FR-09, NFR-04 | AC-07 | §security T14 | `components.php`, `ui.js` | T-09 | PENDING |
+| FR-11, NFR-04, NFR-05 | AC-08 | sequence diagram | `private.php`, `auth.php` | T-10 | PENDING |
+| FR-11, NFR-04, NFR-05 | AC-09 | sequence diagram, T5 | `gallery.php`, `private_store/.htaccess` | T-10, T-11 | PENDING |
+| FR-10, NFR-05 | AC-10 | security T1 | `lib/auth.php` | T-12 | PENDING |
+| FR-10, FR-11, US-05 | AC-11 | sequence diagram | `login.php`, `auth.php` | T-12 | PENDING |
+| FR-10, US-05 | AC-12 | sequence diagram | `logout.php` | T-12 | PENDING |
+| NFR-03, US-06 | AC-13 | §5 visual system | `head.php`, `base.css`, `tabs.js` | T-13 | PENDING |
+| NFR-03, US-06 | AC-14 | §5 motion | `motion.css`, `fx.js` | T-14 | PENDING |
+| FR-05, US-07 | AC-15 | D-05 | `charts.js`, `interests.php` | T-15 | PENDING |
+| FR-14, US-08 | AC-16 | §3 storage | `lib/content.php` | T-16 | PENDING |
+| NFR-07, US-08 | AC-17 | §3 | `tools/check_i18n.py` | T-01 | PENDING |
+| NFR-06 | – | D-02, D-03 | all assets | T-19 | PENDING |
+| NFR-08 | – | – | all | T-18 | PENDING |
+| NFR-09 | – | – | `bootstrap.php` | T-17 | PENDING |
+| FR-01, FR-04…FR-08, FR-12, FR-13 | (covered by T-03, T-06, T-20 smoke checks) | §1 sitemap | pages, `palette.js`, `ui.js` | T-03, T-20 | PENDING |
