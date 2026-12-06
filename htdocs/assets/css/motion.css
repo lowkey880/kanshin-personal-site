@@ -65,6 +65,7 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .models .draw, .loss .curve, .scatter .bound { stroke-dashoffset: 0 !important; }
   .js .scatter .pts .pt { opacity: 1 !important; transform: none !important; }
   .ml-steps li.active { transform: none; }
+  .js .timeline.journey li .tl-photo { opacity: 1 !important; transform: none !important; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }
 }

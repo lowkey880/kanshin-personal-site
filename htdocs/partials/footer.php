@@ -42,7 +42,7 @@
     'lang' => LANG,
     'palette' => [
         'pages' => array_map(fn($id) => ['id' => $id, 'label' => t('nav.' . $id), 'href' => url($id)],
-            ['home', 'about', 'journey', 'subjects', 'interests', 'projects', 'plans', 'contact']),
+            ['home', 'about', 'subjects', 'interests', 'projects', 'plans', 'contact']),
         'langs' => array_map(fn($l) => ['id' => $l, 'label' => LANG_LABELS[$l], 'href' => lang_url($l)], array_values(array_diff(LANGS, [LANG]))),
         'strings' => ['theme' => t('ui.palette_theme'), 'lang' => t('ui.palette_lang'), 'empty' => t('ui.palette_empty')],
     ],

@@ -3,29 +3,36 @@
     {
       "id": "school",
       "years": "2013–2024",
+      "photo": "portrait-main",
       "title": {
         "en": "Gymnasium No. 73, Almaty",
         "ru": "Гимназия №73, Алматы",
         "kk": "№73 гимназия, Алматы"
       },
       "text": {
-        "en": "Eleven years of school that I always loved. Mathematics was my favourite subject, and I took part in Almaty school mathematics olympiads.",
-        "ru": "Одиннадцать лет школы, которую я всегда любил. Любимым предметом была математика, участвовал в городских школьных олимпиадах по математике в Алматы.",
-        "kk": "Мен әрдайым жақсы көрген мектептегі он бір жыл. Сүйікті пәнім математика болды, Алматы қаласының мектеп математика олимпиадаларына қатыстым."
-      }
+        "en": "Eleven years of school that I always loved. Mathematics was my favourite subject, and I took part in Almaty school mathematics olympiads. In 2024 I graduated, passed the UNT and entered KBTU.",
+        "ru": "Одиннадцать лет школы, которую я всегда любил. Любимым предметом была математика, участвовал в городских школьных олимпиадах по математике в Алматы. В 2024 году окончил гимназию, сдал ЕНТ и поступил в КБТУ.",
+        "kk": "Мен әрдайым жақсы көрген мектептегі он бір жыл. Сүйікті пәнім математика болды, Алматы қаласының мектеп математика олимпиадаларына қатыстым. 2024 жылы гимназияны бітіріп, ҰБТ тапсырып, ҚБТУ-ға түстім."
+      },
+      "_privacy": "UNT mentioned without a score (grades are omitted by the brief)."
     },
     {
       "id": "kbtu",
-      "years": "2024 →",
+      "years": {
+        "en": "2024 — now",
+        "ru": "2024 — сейчас",
+        "kk": "2024 — қазір"
+      },
+      "link": "subjects",
       "title": {
         "en": "KBTU — Computing and Software Engineering",
         "ru": "КБТУ — Вычислительная техника и программное обеспечение",
         "kk": "ҚБТУ — Есептеу техникасы және бағдарламалық қамтамасыз ету"
       },
       "text": {
-        "en": "Now in my 3rd year. Machine Learning, OOP, algorithms, linear algebra and web programming shaped my direction.",
-        "ru": "Сейчас учусь на 3 курсе. Машинное обучение, ООП, алгоритмы, линейная алгебра и веб-программирование определили моё направление.",
-        "kk": "Қазір 3-курстамын. Машиналық оқыту, ООП, алгоритмдер, сызықтық алгебра және веб-бағдарламалау менің бағытымды айқындады."
+        "en": "Now in my 3rd year. My favourite subjects: Machine Learning, Object-Oriented Programming, Algorithms and Data Structures, Linear Algebra, Web Programming and Competitive Programming.",
+        "ru": "Сейчас учусь на 3 курсе. Любимые предметы: машинное обучение, объектно-ориентированное программирование, алгоритмы и структуры данных, линейная алгебра, веб-программирование и спортивное программирование.",
+        "kk": "Қазір 3-курстамын. Сүйікті пәндерім: машиналық оқыту, объектіге бағытталған бағдарламалау, алгоритмдер мен деректер құрылымдары, сызықтық алгебра, веб-бағдарламалау және спорттық бағдарламалау."
       }
     },
     {
@@ -35,15 +42,16 @@
         "ru": "Дальше",
         "kk": "Әрі қарай"
       },
+      "link": "plans",
       "title": {
-        "en": "Machine learning, data science and AI development",
-        "ru": "Машинное обучение, data science и разработка ИИ",
-        "kk": "Машиналық оқыту, data science және жасанды интеллект әзірлеу"
+        "en": "Machine learning, AI and data science",
+        "ru": "Машинное обучение, ИИ и data science",
+        "kk": "Машиналық оқыту, жасанды интеллект және data science"
       },
       "text": {
-        "en": "Growing as an engineer on products where models solve real problems.",
-        "ru": "Расти как инженер на продуктах, где модели решают реальные задачи.",
-        "kk": "Модельдер нақты мәселелерді шешетін өнімдерде инженер ретінде өсу."
+        "en": "Going deeper into machine learning, AI and data science and growing as an engineer on products where models solve real problems. Outside of study: climbing Talgar Peak (4979 m) and running my next half marathon faster than 2:11:34.",
+        "ru": "Углубляться в машинное обучение, ИИ и data science и расти как инженер на продуктах, где модели решают реальные задачи. Вне учёбы — подняться на пик Талгар (4979 м) и пробежать следующий полумарафон быстрее 2:11:34.",
+        "kk": "Машиналық оқытуды, жасанды интеллект пен data science-ті тереңірек меңгеріп, модельдер нақты мәселелерді шешетін өнімдерде инженер ретінде өсу. Оқудан тыс — Талғар шыңына (4979 м) шығу және келесі жартылай марафонды 2:11:34-тен жылдам жүгіру."
       }
     }
   ]

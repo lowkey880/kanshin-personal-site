@@ -8,21 +8,22 @@
       "width": 1180,
       "height": 1600,
       "caption": {
-        "en": "Studio portrait from my school years",
-        "ru": "Студийный портрет школьных лет",
-        "kk": "Мектеп жылдарындағы студиялық портрет"
+        "en": "Me in 11th grade",
+        "ru": "Я в 11 классе",
+        "kk": "11-сыныпта"
       },
       "alt": {
-        "en": "Arseniy Kanshin in a navy pinstripe suit and dark tie, studio portrait",
-        "ru": "Арсений Каньшин в тёмно-синем костюме в полоску и тёмном галстуке, студийный портрет",
-        "kk": "Арсений Каньшин қою көк жолақты костюм мен қара галстукпен, студиялық портрет"
+        "en": "Arseniy Kanshin in 11th grade: studio portrait in a navy pinstripe suit and dark tie",
+        "ru": "Арсений Каньшин в 11 классе: студийный портрет в тёмно-синем костюме в полоску и тёмном галстуке",
+        "kk": "11-сыныптағы Арсений Каньшин: қою көк жолақты костюм мен қара галстуктағы студиялық портрет"
       },
       "author": "TODO_FILL",
       "permission_note": "TODO_FILL — obtain photographer's permission before launch",
       "widths": [
         480,
         960
-      ]
+      ],
+      "_used_on": "about.php — Journey timeline, Gymnasium No. 73 node (lightbox on click)"
     },
     {
       "id": "san-francisco-golden-gate",

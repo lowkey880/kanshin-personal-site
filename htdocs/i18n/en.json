@@ -9,7 +9,6 @@
     "label": "Main navigation",
     "home": "Home",
     "about": "About",
-    "journey": "Journey",
     "subjects": "Subjects",
     "interests": "Interests",
     "projects": "Projects & Activities",
@@ -62,12 +61,8 @@
       "description": "Personal website of Arseniy Kanshin, a 3rd-year Computing and Software Engineering student at KBTU, Almaty: education, subjects, interests, projects and plans."
     },
     "about": {
-      "title": "About — Arseniy Kanshin",
-      "description": "Who I am: a KBTU student from Almaty who loves mathematics, algorithms, machine learning, cycling and the mountains."
-    },
-    "journey": {
-      "title": "Journey — Arseniy Kanshin",
-      "description": "Education timeline: Gymnasium No. 73 in Almaty (2013–2024) and Computing and Software Engineering at KBTU."
+      "title": "About & Journey — Arseniy Kanshin",
+      "description": "Who I am and my path: Gymnasium No. 73 in Almaty (2013–2024), Computing and Software Engineering at KBTU, and next steps in ML, AI and data science."
     },
     "subjects": {
       "title": "Subjects — Arseniy Kanshin",
@@ -112,8 +107,7 @@
     "explore_title": "Where to next",
     "cta_about": "About me",
     "now_chip": "Currently studying Machine Learning",
-    "next_about": "Who I am and where I come from",
-    "next_journey": "Gymnasium No. 73 → KBTU → plans",
+    "next_about": "Who I am: school → KBTU → next",
     "next_subjects": "Favourite KBTU courses",
     "next_interests": "Sport, code, mountains and movies",
     "next_projects": "ML and web projects, olympiads, hackathons",
@@ -122,9 +116,9 @@
   },
   "about": {
     "kicker": "about",
-    "title": "About me",
+    "title": "About & Journey",
     "p1": "I was born in Almaty. From 2013 to 2024 I studied at Gymnasium No. 73 — I always loved school, and mathematics was my favourite subject; I took part in Almaty school mathematics olympiads.",
-    "p2": "Today I am a 3rd-year student of Computing and Software Engineering at KBTU. Machine Learning is the subject that set my direction: I want to understand how models learn from data and how to evaluate them honestly.",
+    "p2": "Machine learning, AI and data science are what excite me most: how models learn from data, how to evaluate them honestly and how to turn them into useful products. The Machine Learning course set this direction for me. Today I am a 3rd-year Computing and Software Engineering student at KBTU, going deeper into ML while strengthening my base in mathematics and algorithms.",
     "p3": "Outside of studies I train in the gym, run and ride a bike — two years of competitive cycling taught me discipline, endurance and character. I also hike in the mountains: I have summited Big Almaty Peak (3680 m).",
     "facts_title": "Quick facts",
     "fact_city": "City",
@@ -145,8 +139,9 @@
   },
   "journey": {
     "kicker": "journey",
-    "title": "Education",
-    "lead": "From a gymnasium in Almaty to software engineering at KBTU — and what comes next."
+    "title": "My journey",
+    "to_subjects": "Favourite subjects",
+    "to_plans": "Plans"
   },
   "subjects": {
     "kicker": "subjects",

@@ -9,11 +9,13 @@ interest cards and the interests marquee were removed (the Interests page covers
 Iteration 4 (2026-12-06, D-11): Projects and Activities merged into one page
 **Projects & Activities** (`projects.php`); `activities.php` answers 301 → `projects.php#activities`
 (keeps `?lang=`). Home "Next" grid now has 7 cards.
+Iteration 5 (2026-12-06, D-12): About and Journey merged into **About & Journey** (`about.php`, nav label
+"About / Обо мне / Мен туралы"); `journey.php` answers 301 → `about.php#journey` (keeps `?lang=`). Home "Next" grid: 6 cards.
 
 ```mermaid
 flowchart TD
-  H["Home /index.php<br/>01 hero · 02 Next (7 cards)"] --> A["About<br/>text · portrait · Quick facts · In numbers"]
-  H --> J[Journey — education timeline]
+  H["Home /index.php<br/>01 hero · 02 Next (6 cards)"] --> A["About & Journey /about.php<br/>01 intro (3 paragraphs) · Quick facts · In numbers<br/>02 journey timeline (school node with portrait + lightbox)"]
+  OLDJ["/journey.php (old URL)"] -. 301 .-> A
   H --> S[Subjects]
   H --> I[Interests — Sport / Code / Mountains / Movies]
   H --> P["Projects & Activities /projects.php<br/>01 title · 02 projects (Details) · 03 How a model learns · 04 activities timeline"]
@@ -37,7 +39,7 @@ links do not fit on one line (long Kazakh labels).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ [AK]   About Journey Subjects Interests Projects …  (КАЗ|РУС|ENG) ◐ ⌕ 🔒 │
+│ [AK]   About Subjects Interests Projects & Activities Plans Contact (КАЗ|РУС|ENG) ◐ ⌕ 🔒 │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 01 — HELLO                                   ┌─────────────────────────┐ │
 │  Arseniy                                     │ Golden Gate photo 4:3,  │ │
@@ -50,7 +52,7 @@ links do not fit on one line (long Kazakh labels).
 │ 02 — NEXT          Where to next                                         │
 │ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                      │
 │ │ ◯ icon   │ │ ◯ icon   │ │ ◯ icon   │ │ ◯ icon   │  About · Journey ·   │
-│ │ About    │ │ Journey  │ │ Subjects │ │Interests │  Subjects · Interests│
+│ │ About    │ │ Subjects │ │Interests │ │Projects &│  About · Subjects ·  │
 │ │ one line │ │ one line │ │ one line │ │ one line │                      │
 │ │ →        │ │ →        │ │ →        │ │ →        │  arrow slides right  │
 │ └──────────┘ └──────────┘ └──────────┘ └──────────┘  on hover            │
@@ -88,7 +90,7 @@ counters (2 · 3680 · 3 · 11) in a 2 × 2 grid under it. Plans: "Now" card fir
 │ │ ◯ About   one line → │ │
 │ ├──────────────────────┤ │
 │ │ ◯ Journey one line → │ │
-│ └──── … 7 cards ───────┘ │
+│ └──── … 6 cards ───────┘ │
 │ footer                   │
 └──────────────────────────┘
 ☰ opens a full-screen panel sliding down: page list (staggered), login/logout link,
@@ -340,3 +342,26 @@ Owner decision: one page instead of two thin ones. Layout (desktop; one column a
   points (fixed seed, labelled "toy data"); regions are computed by half-plane clipping in `projects.js`.
   Shapes (circle / square / triangle) differ per class, not only colour.
 * Reduced motion: no loops; every diagram is shown in its final state, steps all lit, model trained.
+
+### D-12 About & Journey on one page (2026-12-06)
+Owner decision: the short About page and the three-item Journey page become one page.
+```
+┌ 01 — about ─ H1 "About & Journey" ───────────────┬ Quick facts card ───────┐
+│ p1 Almaty, Gymnasium No. 73                       │ city · uni · programme  │
+│ p2 ML, AI and data science first (as Home hero)   │ school · focus          │
+│ p3 sport and mountains                            │ In numbers 2·3680·3·11  │
+├ 02 — journey ─ H2 "My journey" ───────────────────┴─────────────────────────┤
+│ ●─ 2013–2024 Gymnasium No. 73 … UNT, KBTU          [portrait 3:4, r 20px]    │
+│ │                                                   "Me in 11th grade"  🔍   │
+│ ●─ 2024 — now KBTU, favourite subjects → Subjects                            │
+│ ●─ Next  ML / AI / data science, Talgar 4979 m, half marathon → Plans        │
+└──────────────────────────────────────────────────────────────────────────────┘
+Mobile (≤ 700 px): one column, the photo goes under the school text (max 260 px).
+```
+* The big portrait left the intro; the same photo now illustrates the school node ("Me in 11th grade"),
+  in full colour, radius 20 px. It slides in with its node (`reveal.js` adds `.in`); a click opens the
+  shared lightbox (`partials/lightbox.php`, also used by `private.php`; prev/next hidden when the page
+  has one photo). Reduced motion: shown in place, no slide.
+* The rail draws itself on scroll and nodes light up (existing `.timeline` logic, now on `about.php`).
+* UNT is mentioned without a score (grades are never published).
+

@@ -18,6 +18,8 @@ export function initLightbox() {
   const close = () => { box.classList.remove('open', 'zoomed'); box.setAttribute('aria-hidden', 'true'); last?.focus(); };
 
   items.forEach((b, n) => b.addEventListener('click', () => open(n)));
+  // One photo on the page (About & Journey): no prev/next arrows.
+  if (items.length < 2) box.querySelectorAll('.p, .n').forEach((b) => { b.hidden = true; });
   box.querySelector('.x').addEventListener('click', close);
   box.querySelector('.p').addEventListener('click', () => show(i - 1));
   box.querySelector('.n').addEventListener('click', () => show(i + 1));
@@ -29,7 +31,7 @@ export function initLightbox() {
     if (e.key === 'ArrowLeft') show(i - 1);
     if (e.key === 'ArrowRight') show(i + 1);
     if (e.key === 'Tab') { // trap focus among the three buttons
-      const f = [...box.querySelectorAll('button')];
+      const f = [...box.querySelectorAll('button:not([hidden])')];
       const k = f.indexOf(document.activeElement);
       e.preventDefault();
       f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();

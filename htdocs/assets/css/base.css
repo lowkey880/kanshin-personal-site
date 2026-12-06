@@ -43,6 +43,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .section-head .num, .section-head .kicker { color: var(--accent-ink); }
 .page-title { padding-top: clamp(56px, 9vw, 120px); padding-bottom: clamp(40px, 6vw, 72px); background: radial-gradient(70% 90% at 85% 0%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%); }
 .page-title + .section { padding-top: 0; }
+.page-title + .section.alt { padding-top: clamp(56px, 8vw, 104px); }
 .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--ink-2); max-width: 60ch; }
 
 /* Header: white glass, hairline appears after scrolling */

@@ -3,7 +3,7 @@ require __DIR__ . '/lib/bootstrap.php';
 require ROOT . '/partials/components.php';
 page_start('home');
 $roles = t('home.roles');
-$next = ['about', 'journey', 'subjects', 'interests', 'projects', 'plans', 'contact'];
+$next = ['about', 'subjects', 'interests', 'projects', 'plans', 'contact'];
 include ROOT . '/partials/head.php';
 ?>
 <section class="hero">

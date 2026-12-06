@@ -5,7 +5,7 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 
 | Requirement | AC | Design (docs/design.md) | Code | Test | Result |
 |---|---|---|---|---|---|
-| FR-03, US-01 | AC-01 | §3 language switch, D-01 | `lib/i18n.php`, `partials/head.php`, `journey.php` | T-04, T-05 | PENDING |
+| FR-03, US-01 | AC-01 | §3 language switch, D-01 | `lib/i18n.php`, `partials/head.php`, `about.php` | T-04, T-05 | PENDING |
 | FR-02, US-01 | AC-02 | §3 language switch | `lib/i18n.php`, `assets/js/ui.js` | T-04 | PENDING |
 | NFR-01, NFR-02, US-02 | AC-03 | §2 wireframes | `partials/header.php`, `base.css`, `ui.js` | T-03, T-06 | PENDING |
 | FR-09, US-03 | AC-04 | D-06 | `contact.php`, `assets/js/form.js` | T-07 | PENDING |
@@ -25,6 +25,7 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | NFR-06 | – | D-02, D-03 | all assets | T-19 | PENDING |
 | NFR-08 | – | – | all | T-18 | PENDING |
 | NFR-09 | – | – | `bootstrap.php` | T-17 | PENDING |
+| FR-03, NFR-03 | AC-01 | §1 sitemap, D-12 | `about.php`, `journey.php` (301), `partials/lightbox.php`, `assets/js/lightbox.js`, `content/timeline.json`, `content/photos.json` | T-37, T-38, T-39 | PASS (T-39 PENDING) |
 | FR-06, FR-07, NFR-03 | – | §1 sitemap, D-11 | `projects.php`, `activities.php` (301), `partials/components.php` (diagrams, `ml_steps`, `ml_scatter`), `assets/js/projects.js`, `content/projects.json`, `content/activities.json` | T-32…T-36 | PASS (T-35 PENDING) |
 | FR-01, FR-04…FR-08, FR-12, FR-13 | (covered by T-03, T-06, T-20 smoke checks) | §1 sitemap | pages, `palette.js`, `ui.js` | T-03, T-20 | PENDING |
 
@@ -37,3 +38,4 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | 2026-12-05 | Golden Gate photo reclassified private → public, used as Home hero; portrait stays on About | FR-01, NFR-05 (privacy), NFR-06 (srcset/WebP) | D-07; `content-privacy.md` §3a | `index.php`, `content/photos.json`, `private_store/photos.private.json` (git-ignored), `assets/img/public/san-francisco-golden-gate-*` | T-10/T-11 (remaining private photos still 403), T-19 |
 | 2026-12-06 | Mountains: public summit photo, peaks list, skyline / altitude ladder / progress-ring SVG charts, Talgar goal on Plans | FR-05, FR-07, NFR-03 (title/desc + hidden table, reduced motion), NFR-05 (photo reclassification) | D-10; `content-privacy.md` §3a | `interests.php`, `plans.php`, `content/peaks.json`, `partials/components.php`, `components.css` | T-26, T-27 |
 | 2026-12-06 | Projects and Activities merged into "Projects & Activities" (`projects.php`); `activities.php` → 301 `projects.php#activities`; nav/Home/palette updated; project photos removed; this site no longer listed as a project; descriptions rewritten from the repos' code; Details with architecture / pipeline / model diagrams; "How a model learns" steps + toy nearest-centroid classifier; activities as a timeline | FR-06, FR-07, NFR-03, NFR-05 (privacy: images removed) | D-11, §1 sitemap | `projects.php`, `activities.php`, `components.php`, `projects.js`, `components.css`, `motion.css`, `photos.json` | T-32…T-36 |
+| 2026-12-06 | About and Journey merged into "About & Journey" (`about.php`); `journey.php` → 301 `about.php#journey`; nav/Home/palette updated; p2 ML-first; portrait moved to the school node with caption and lightbox; alt texts updated | FR-03, NFR-01, NFR-03 | D-12, §1 sitemap | `about.php`, `journey.php`, `lightbox.php`, `lightbox.js`, `components.css`, `timeline.json`, `photos.json`, i18n | T-37…T-39 |

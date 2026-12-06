@@ -27,7 +27,7 @@ and marked `"kk_review": true` in content files.
 
 | Item | File | Source / author | Licence / permission | Visibility |
 |---|---|---|---|---|
-| Studio portrait on About (navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
+| Studio portrait in 11th grade — About & Journey, school node of the timeline, opens in a lightbox; caption "Me in 11th grade" (navy pinstripe suit) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
 | Big Almaty Peak summit (Interests → Mountains, badge "3680 m") — reclassified private → public, see §3a | `assets/img/public/big-almaty-peak-3680-*.{webp,jpg}` (480/960) | Photographer **TODO_FILL** | Owner is the subject; only the owner in the frame; EXIF/GPS stripped | **Public** |
 | San Francisco — Golden Gate (**Home hero**) — reclassified private → public, see §3a | `assets/img/public/san-francisco-golden-gate-*.{webp,jpg}` (480/960/1600) | Photographer **TODO_FILL** | Owner is the subject; EXIF/GPS stripped; only distant, unidentifiable people in the background | **Public** |
 | San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
@@ -57,7 +57,8 @@ Project descriptions are written from the public code of `github.com/lowkey880/p
 | LinkedIn | Omitted | Owner's decision |
 | Codeforces handle, rating, link | Omitted | Owner decision 2026-12-05; text only says the owner solves problems on Codeforces |
 | Teammates' names (ML project) | Omitted | No consent requested |
-| Studio portrait (About) | Public | |
+| Studio portrait (About & Journey, school node) | Public | Caption "Me in 11th grade" / "Я в 11 классе" / "11-сыныпта" (kk TODO_REVIEW) |
+| UNT (Unified National Testing), 2024 | Public — fact only | Owner decision 2026-12-06: "passed the UNT" without a score (scores/grades stay omitted) |
 | Golden Gate photo (Home hero) | Public | Reclassified 2026-12-05, see §3a |
 | Big Almaty Peak summit photo | Public | Reclassified 2026-12-06, see §3a |
 | Summits climbed (names + heights) and the Talgar goal | Public | Owner data 2026-12-06 (`content/peaks.json`); unverified heights hidden (TODO_VERIFY); no routes, dates or GPS tracks |

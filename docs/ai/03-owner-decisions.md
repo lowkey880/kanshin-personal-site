@@ -44,3 +44,8 @@
     (no teammates' names, no link, metrics TODO_VERIFY). Descriptions only from the repositories' code.
     Activities: Almaty school mathematics olympiads, hackathons (names TODO_FILL, hidden).
     "How a model learns" scheme + toy classifier placed on this page.
+16. About and Journey merged into "About & Journey" (`about.php`, nav "About / Обо мне / Мен туралы";
+    old `journey.php` → 301). About p2 leads with ML, AI and data science (same message as the Home hero).
+    No big photo in the intro; the suit portrait is attached to the Gymnasium No. 73 node with caption
+    "Me in 11th grade / Я в 11 классе / 11-сыныпта" (kk TODO_REVIEW) and opens in a lightbox.
+    New fact from the owner: graduated in 2024, passed the UNT (no score) and entered KBTU.

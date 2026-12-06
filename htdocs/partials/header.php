@@ -1,6 +1,6 @@
 <?php
 $page = $GLOBALS['PAGE'];
-$nav = ['home', 'about', 'journey', 'subjects', 'interests', 'projects', 'plans', 'contact'];
+$nav = ['home', 'about', 'subjects', 'interests', 'projects', 'plans', 'contact'];
 $logged = is_logged_in();
 ?>
 <header class="site-header">
