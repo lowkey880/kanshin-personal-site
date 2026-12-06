@@ -9,7 +9,7 @@ import { RM } from './ui.js';
 
 const VENDOR = 'assets/vendor/';
 const ARC_MS = 1700;            // one arc drawing itself / one flight
-const SPIN = 0.06;              // degrees per frame of idle auto-rotation
+const SPIN = 0.025;             // degrees per frame of idle auto-rotation (≈ 1.5°/s at 60 fps, one turn in ~4 min)
 const PLANE = new Path2D('M12 0l2.2 7.6 7.8 4.4v2.2l-7.8-2.2.2 6.2 2.4 2v1.8L12 20.6 7.2 22v-1.8l2.4-2 .2-6.2L2 14.2V12l7.8-4.4z');
 
 const loadScript = (src) => new Promise((res, rej) => {
