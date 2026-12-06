@@ -8,10 +8,21 @@ declare(strict_types=1);
 
 define('ROOT', dirname(__DIR__));
 
+// Configuration: environment variables (Docker / Render) → optional config.php → safe defaults.
+// SITE_URL  public base URL for canonical/hreflang links (no trailing slash); empty = links omitted.
+// APP_ENV   'dev' shows TODO items and PHP errors; anything else = production.
 $cfgPath = ROOT . '/config.php';
-$GLOBALS['CONFIG'] = is_file($cfgPath)
-    ? require $cfgPath
-    : ['env' => 'production', 'site_url' => ''];
+$fileCfg = is_file($cfgPath) ? (array) require $cfgPath : [];
+$envUrl = getenv('SITE_URL');
+$envEnv = getenv('APP_ENV');
+$GLOBALS['CONFIG'] = [
+    'env' => ($envEnv !== false && $envEnv !== '') ? $envEnv : ($fileCfg['env'] ?? 'production'),
+    'site_url' => rtrim(($envUrl !== false && $envUrl !== '') ? $envUrl : (string) ($fileCfg['site_url'] ?? ''), '/'),
+];
+// Only http(s) URLs are accepted (it is printed into <link href>).
+if (!preg_match('#^https?://[A-Za-z0-9.-]+(:\d+)?$#', $GLOBALS['CONFIG']['site_url'])) {
+    $GLOBALS['CONFIG']['site_url'] = '';
+}
 
 function cfg(string $key, $default = null)
 {

@@ -32,6 +32,38 @@ python3 tools/check_links.py    # local links, assets, modules
 tools/sweep_pages.sh [http://localhost:8000]   # every page × 3 langs, no PHP notices, removed auth URLs 404 (must exit 0)
 ```
 
+## Deploy on Render (Docker, free)
+InfinityFree is the course host, but its DNS / availability is unreliable from some networks, so the same
+site also runs as a Docker image on Render's free plan (primary URL in `04_Demo.txt`).
+
+The `Dockerfile` (repo root) uses `php:8.3-apache`, enables `mod_rewrite`, `mod_headers`, `mod_expires`,
+sets `AllowOverride All` so every `.htaccess` applies (HTTPS redirect, denies for `lib/`, `partials/`,
+`content/`, `i18n/`, config and source files, security headers), copies `htdocs/` to `/var/www/html` and
+listens on `$PORT` (Render sets it; default 80). No database, no secrets.
+
+1. Push this repository to GitHub (public).
+2. https://render.com → sign in with GitHub → **New → Web Service** → pick the repo.
+3. Runtime **Docker** (detected from the `Dockerfile`), instance type **Free**, branch `main`.
+4. **Environment** → add `SITE_URL` = the service URL Render shows, e.g. `https://<name>.onrender.com`
+   (no trailing slash). Optional: `APP_ENV=production` (already the default).
+5. **Create Web Service** → wait for "Live" → open the URL. Render terminates TLS and sends
+   `X-Forwarded-Proto: https`, so the `.htaccess` HTTPS redirect does not loop.
+6. Free instances sleep after ~15 min idle; the first request after that takes up to ~1 min.
+
+Test the image locally:
+```bash
+docker build -t site .
+docker run --rm -p 10000:10000 -e PORT=10000 -e SITE_URL=http://localhost:10000 site
+# plain HTTP is redirected to HTTPS (as on the host); emulate the proxy when testing:
+curl -I -H 'X-Forwarded-Proto: https' http://localhost:10000/            # 200 + security headers
+curl -o /dev/null -w '%{http_code}\n' -H 'X-Forwarded-Proto: https' http://localhost:10000/login.php   # 404
+SWEEP_HTTPS=1 tools/sweep_pages.sh http://localhost:10000                # 66 responses PASS
+```
+
+Configuration (any host): environment variables `SITE_URL` and `APP_ENV` win over the optional, git-ignored
+`htdocs/config.php` (see `config.example.php`); without either, `site_url` is empty (canonical links omitted)
+and `env` is `production`.
+
 ## Deploy to InfinityFree (free hosting, free HTTPS subdomain — do not buy anything)
 1. Sign up at https://infinityfree.com → **Create Account** → choose a free subdomain
    (e.g. `yourname.free.nf` / `yourname.freedev.app`) and finish creating the hosting account.

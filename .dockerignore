@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docs/
+tools/
+release/
+photos-incoming/
+.local/
+*.md
+04_Demo.txt
+LICENSE
+htdocs/config.php
+**/.DS_Store

@@ -1,9 +1,10 @@
 Software Engineering - TSIS #01 - Kanshin Arseniy
 
-Public HTTPS URL : https://arseniykanshin.free.je
+Public HTTPS URL : TODO_FILL — Render URL, https://<name>.onrender.com (primary)
+Secondary URL    : https://arseniykanshin.free.je (InfinityFree, course host)
 Final commit     : TODO_FILL (git rev-parse --short HEAD) / tag v1.0
-Launch date      : TODO_FILL
-Repository       : TODO_FILL
+Launch date      : 2026-12-06
+Repository       : TODO_FILL (public GitHub repo)
 Vibe-coding tool : Claude Code (VS Code extension), models Claude Opus 5.5 / Sonnet 5.5
 
 Login / test credentials: none needed — the site has no login (authentication descoped 2026-12-06).
@@ -11,6 +12,7 @@ Login / test credentials: none needed — the site has no login (authentication 
 Known limitations:
  - Free InfinityFree hosting: no outgoing e-mail, so the contact form opens the visitor's own email app
    (mailto:) and nothing is stored on the server; anti-bot JavaScript page may appear for non-browser clients, occasional downtime.
+ - Render free plan: the service sleeps after ~15 min idle; the first request can take up to ~1 min.
  - Kazakh translation awaiting native-speaker review (see htdocs/i18n/kk.json -> _todo_review).
  - Skills radar and weekly donut contain the owner's draft self-assessment values.
  - Running chart intentionally hidden until the owner supplies data.
