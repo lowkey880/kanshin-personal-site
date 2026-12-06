@@ -33,6 +33,7 @@ sqlite3 .local/site.sqlite "INSERT INTO users(username,pass_hash,role,created_at
 ```bash
 python3 tools/check_i18n.py     # every key in kk, ru, en
 python3 tools/check_links.py    # local links, assets, modules
+tools/sweep_pages.sh [http://localhost:8000]   # every page × 3 langs × 3 session states, no PHP notices (must exit 0)
 ```
 
 ## Deploy to InfinityFree (free hosting, free HTTPS subdomain — do not buy anything)

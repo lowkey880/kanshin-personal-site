@@ -25,6 +25,7 @@ PHP 8 (server-rendered) + vanilla ES modules + hand-written CSS + MySQL (PDO) fo
 php -S localhost:8000 -t htdocs          # run locally (copy config.example.php → config.php first)
 python3 tools/check_i18n.py              # all keys in kk/ru/en (must exit 0)
 python3 tools/check_links.py             # internal links / assets / ids (must exit 0)
+tools/sweep_pages.sh [http://localhost:8000]   # every page × 3 langs × 3 session states, no PHP notices (must exit 0)
 python3 tools/make_images.py <src> <id> public|private   # resize, WebP+JPG, strip EXIF
 php tools/hash_password.php              # hash for a users INSERT
 ```
