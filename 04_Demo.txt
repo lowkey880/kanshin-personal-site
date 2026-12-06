@@ -20,3 +20,6 @@ Known limitations:
  - Skills radar and weekly donut contain the owner's draft self-assessment values.
  - Running chart, Strava / Letterboxd links and hackathon names hidden until the owner supplies them.
 
+
+Notes:
+ - Owner assessments and reflection drafted with Claude, then reviewed and edited by me.

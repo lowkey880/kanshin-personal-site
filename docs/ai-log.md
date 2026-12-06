@@ -4,6 +4,8 @@ Tool: Claude Code (VS Code extension, Claude Agent SDK). Models shown by the too
 Claude Sonnet 5.5 (the session switched models mid-way). Full prompts and responses are exported to
 `03_AI_Evidence.pdf` from the session transcript (`~/.claude/projects/-Users-arsenijkansin-Documents-site/*.jsonl`).
 
+Owner assessments and reflection drafted with Claude, then reviewed and edited by me.
+
 | # | Date | Phase | Prompt summary | Output used | Problems found | Changes made | Verification |
 |---|---|---|---|---|---|---|---|
 | 1 | 2026-12-05 | Planning | Initial prompt (`docs/ai/01-initial-prompt.md`) + assignment PDF; "confirm understanding, show file tree, list missing facts" | Plan, risk list (no mail() on free plan, anti-bot page, PHP-includes proposal), missing-fact list | Schedule unrealistic for 5 sign-off gates | Compressed process; checkpoints logged as self-review | Read against PDF |

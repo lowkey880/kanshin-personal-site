@@ -2,7 +2,7 @@
 """Build submission/01_Report.html from docs/*.md (then print it to PDF with headless Chrome).
 
 Usage:
-    python3 tools/build_report.py <screenshots_dir> <out.html>
+    python3 tools/build_report.py <screenshots_dir> <out.html> [reflection.txt]
     "Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=20000 \
         --print-to-pdf=submission/01_Report.pdf file://<out.html>
 
@@ -55,7 +55,7 @@ def doc(name: str) -> str:
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         print(__doc__)
         return 2
     shots, out = Path(sys.argv[1]), Path(sys.argv[2])
@@ -131,7 +131,13 @@ anti-bot page answers first), the contact form opening the e-mail app, phone wid
 <div class="shots">{shots_html}</div>
 """
 
-    reflection = """
+    if len(sys.argv) == 4:
+        # The owner's own text, inserted verbatim: first line = title, blank-line separated paragraphs.
+        paras = [p.strip() for p in Path(sys.argv[3]).read_text(encoding="utf-8").strip().split("\n\n")]
+        reflection = (f'<h2>{html.escape(paras[0])}</h2>'
+                      + "".join(f"<p>{html.escape(p)}</p>" for p in paras[1:]))
+    else:
+        reflection = """
 <p class="intro">Required: 400–600 words on what changed from the first prompt to launch, what I verified,
 remaining limitations and the next improvement. <b>Written by the owner - intentionally left blank.</b></p>
 <div class="blank"></div>

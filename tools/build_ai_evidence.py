@@ -2,7 +2,9 @@
 """Build 03_AI_Evidence.html from the Claude Code session transcript (then print it to PDF with headless Chrome).
 
 Usage:
-    python3 tools/build_ai_evidence.py <transcript.jsonl> <out.html>
+    python3 tools/build_ai_evidence.py <transcript.jsonl> <out.html> [assessments.txt]
+
+assessments.txt: the owner's text, one block per exchange starting with a line "Exchange N - …".
 
 The prompts and responses are copied verbatim from the transcript; nothing is generated. Per exchange the
 script takes the owner's message (system reminders, IDE-selection context and the <pasted_content> wrapper
@@ -216,11 +218,16 @@ def ul(items):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         print(__doc__)
         return 2
     rows = load(sys.argv[1])
     ex = exchanges(rows, [s[0] for s in SELECTED])
+    own = {}
+    if len(sys.argv) == 4:
+        txt = Path(sys.argv[3]).read_text(encoding="utf-8")
+        for m in re.finditer(r"^Exchange (\d+) - [^\n]*\n(.*?)(?=^Exchange \d+ - |\Z)", txt, re.S | re.M):
+            own[int(m.group(1))] = m.group(2).strip()
     parts, toc = [], []
     for i, (pref, phase, title, ev) in enumerate(SELECTED, 1):
         e = ex.get(pref)
@@ -230,6 +237,8 @@ def main():
         tools = ", ".join(f"{k} ×{v}" for k, v in e["tools"].most_common())
         models = ", ".join(sorted(e["models"]))
         toc.append(f'<li><a href="#e{i}">{html.escape(phase)} — {html.escape(title)}</a></li>')
+        own_cell = (f'<td class="own">{html.escape(own[i])}</td>' if i in own else
+                    '<td class="fill">TODO_FILL — what I accepted, corrected or rejected, and why (2–4 sentences, written by me).</td>')
         resp = "".join(f'<div class="blk">{md(t)}</div>' for t in e["texts"])
         parts.append(f"""
 <section class="ex" id="e{i}">
@@ -247,7 +256,7 @@ Transcript message id: <code>{html.escape(pref)}</code></p>
 <tr><th>Problems found</th><td>{ul(ev['problems'])}</td></tr>
 <tr><th>Changes made</th><td>{ul(ev['changes'])}</td></tr>
 <tr><th>Verification</th><td>{ul(ev['verification'])}</td></tr>
-<tr><th>My own assessment (owner)</th><td class="fill">TODO_FILL — what I accepted, corrected or rejected, and why (2–4 sentences, written by me).</td></tr>
+<tr><th>My own assessment (owner)</th>{own_cell}</tr>
 </table>
 </section>""")
 
@@ -268,6 +277,7 @@ table {{ border-collapse: collapse; width: 100%; font-size: 9pt; }}
 th, td {{ border: 1px solid #c9d6e6; padding: 4px 6px; vertical-align: top; text-align: left; }}
 th {{ background: #eef5fc; width: 24%; }} tr {{ page-break-inside: avoid; }}
 .eval ul {{ margin: 0; padding-left: 16px; }}
+.own {{ font-size: 9.5pt; }}
 .fill {{ height: 28mm; color: #8a5a00; font-style: italic; }}
 .meta {{ color: #4a5b70; font-size: 8.8pt; }}
 .cover {{ min-height: 240mm; }} .cover h1 {{ border: 0; font-size: 24pt; margin-top: 30mm; }}
@@ -286,7 +296,7 @@ the owner's next message. Responses are in Russian because the owner asked for R
 (shell commands, file edits) are only counted; their full inputs and outputs remain in the transcript and their
 results are in the git history.</p>
 <p>The evaluation tables are taken from <code>docs/ai-log.md</code>, <code>docs/tests.md</code> and the commit
-history. The last row of each table is left for my own assessment.</p>
+history. The last row of each table is my own assessment.</p>
 <p><b>Not included:</b> the very first prompt (<code>docs/ai/01-initial-prompt.md</code>) — its answer was in the
 part of the session that was compacted before this transcript starts, so it cannot be quoted verbatim.
 The agentic code review (ai-log row 7) has not been carried out yet.</p>
