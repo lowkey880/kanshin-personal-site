@@ -35,7 +35,7 @@ and marked `"kk_review": true` in content files.
 | Icons | inline SVG | Drawn for this site | Project licence | Public |
 | Fonts: Onest, Inter, IBM Plex Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
 
-No posters, logos or third-party photos are used. Film cards are text only.
+No posters, logos or third-party photos are used. **Film posters are intentionally not used (copyright):** the Movies tab shows three typographic "poster" cards designed in CSS for this site (rank, title, year, one-line reason; no film stills, faces or logos) and links to each film's Letterboxd page instead (URLs checked 2026-12-06: HTTP 200, page title = film + year). The Letterboxd profile button (Movies) and Contact link use plain text + a generic film icon, no Letterboxd logo; the profile URL is still TODO_FILL, so both are hidden.
 Project images (ML team title slide, PremiumDrive screenshot) were **removed** on 2026-12-06 (owner decision, D-11): deleted from `assets/img/public/` and `photos.json`; this also closes the former open item O-2 (licence of the cartoon on the title slide).
 Project descriptions are written from the public code of `github.com/lowkey880/premiumdrive` and `…/ml-batch-prediction` (read 2026-12-06); the ML team project names no teammates and links no repository.
 
@@ -104,6 +104,7 @@ no messenger IDs.
 | O-5 | Hackathon names | Optional; participation is already stated |
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |
 | O-7 | Strava profile URL (`https://www.strava.com/athletes/…`) | Put it in `htdocs/content/social.json` (`strava.url`); the Sport button appears automatically. Owner confirms privacy zones are on before launch |
+| O-9 | Letterboxd profile URL (`https://letterboxd.com/<user>/`) | Put it in `htdocs/content/social.json` (`letterboxd.url`); the Movies button and the Contact link appear automatically |
 | O-8 | Name and date of the next half marathon | `htdocs/content/running.json` → `goal.race`, `goal.date` |
 
 ## 7. Where private data lives

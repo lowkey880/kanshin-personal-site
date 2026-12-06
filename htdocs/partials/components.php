@@ -53,6 +53,7 @@ function icon(string $name): string
         'p-mountain'   => '<path d="M2.5 20 9 8l4 6.5 2.5-3.5L21.5 20z"/><path d="m7.3 11 1.7 1.5 1.6-1.4"/>',
         'p-run'        => '<circle cx="14" cy="4.5" r="2"/><path d="M13 8 9.5 13l4 2.5-1.5 6M9.5 13l-3 1M13 8l4 3.5 3-1M11.5 15.5 7 19"/>',
         'telegram'     => '<path d="M21 4 3 11.2l6 2.1L18 7l-6.8 7.6.3 5.4 3-3.7 4 3z"/>',
+        'film'         => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>',
         'pin'  => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     ];
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' . ($paths[$name] ?? $paths['web']) . '</svg>';

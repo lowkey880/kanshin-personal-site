@@ -206,7 +206,9 @@
     "goal_half_text": "Goal: beat {time}",
     "goal_half_track": "Empty track: the runner waits at the start of the next half marathon.",
     "strava": "My runs on Strava",
-    "tab_travel": "Travel"
+    "tab_travel": "Travel",
+    "letterboxd": "My films on Letterboxd",
+    "on_letterboxd": "{title} on Letterboxd"
   },
   "projects": {
     "kicker": "projects & activities",

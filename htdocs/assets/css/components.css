@@ -628,3 +628,26 @@ html:not(.js) .race .mover { left: calc(100% - 56px); }
   .dest-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x proximity; }
   .dest-list li { flex: none; scroll-snap-align: start; }
 }
+
+/* ---------- Interests → Movies: typographic "posters" (own CSS design; no official posters, stills or logos) ---------- */
+.posters { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); padding: 0; margin: 24px 0 0; perspective: 900px; }
+.poster { --bg: #222; --fg: #fff; --ac: #fff; position: relative; display: flex; flex-direction: column; min-height: 400px; padding: 26px 24px 30px; border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--fg); background: var(--bg); box-shadow: var(--shadow); isolation: isolate; transform-style: preserve-3d; transition: transform 450ms var(--ease), box-shadow 450ms var(--ease); }
+.poster::before { content: ""; position: absolute; inset: 12px; border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); border-radius: 12px; pointer-events: none; z-index: -1; }
+.poster-rank { font: 700 clamp(4.5rem, 9vw, 6.5rem)/0.85 var(--font-head); letter-spacing: -.04em; color: var(--ac); }
+.poster-year { position: absolute; top: 28px; right: 26px; font: 500 .78rem var(--font-mono); letter-spacing: .16em; color: color-mix(in srgb, var(--fg) 75%, transparent); }
+.poster-title { margin-top: auto; font: 700 clamp(1.5rem, 2.4vw, 1.9rem)/1.08 var(--font-head); letter-spacing: -.01em; text-transform: uppercase; }
+.poster-reason { margin-top: 12px; font-size: .95rem; line-height: 1.45; color: color-mix(in srgb, var(--fg) 85%, transparent); }
+.poster-link { margin-top: 18px; font: 500 .72rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ac); }
+/* film-strip line along the bottom edge: perforations slide across on hover */
+.poster .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: color-mix(in srgb, var(--ac) 85%, transparent);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 16px); mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 16px);
+  transform: translateX(-101%); transition: transform 700ms var(--ease); }
+a.poster:hover, a.poster:focus-visible { transform: translateY(-8px) rotateX(3deg) rotateZ(-1.2deg); box-shadow: var(--shadow-lift); }
+a.poster:hover .strip, a.poster:focus-visible .strip { transform: translateX(0); }
+a.poster:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+/* palettes */
+.poster-lms { --bg: linear-gradient(160deg, #FFE066 0%, #F9C22E 55%, #F2A71B 100%); --fg: #2A1E00; --ac: #8A3B12; }
+.poster-bb { --bg: radial-gradient(120% 90% at 80% 0%, #2A2418 0%, #0D0C0A 60%); --fg: #EFE6D0; --ac: #D4B26A; }
+.poster-som { --bg: linear-gradient(165deg, #5A1A24 0%, #3A1419 45%, #222024 100%); --fg: #F4EFE8; --ac: #E9DFD3; }
+.letterboxd-row { margin-top: 26px; }
+@media (max-width: 900px) { .posters { grid-template-columns: 1fr; } .poster { min-height: 300px; } }

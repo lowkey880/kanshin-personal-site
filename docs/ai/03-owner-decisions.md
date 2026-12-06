@@ -54,3 +54,6 @@
     Da Nang (half marathon), Altai = Russian Altai (correction later the same day; first stated as Ust-Kamenogorsk, East Kazakhstan); shown at Gorno-Altaysk (51.96, 85.96) as a region-level point, with travel-altai and the
     mirror-ball sculpture photo. All 8 travel photos public (owner removed geotags, resized, cropped/blurred
     Istanbul). Captions one line, no dates or addresses. Self-hosted d3-geo / topojson-client / world-atlas allowed.
+18. Movies: no official posters (copyright). Three own-design typographic poster cards with per-film palettes,
+    each linking to its Letterboxd film page. "My films on Letterboxd" button + Contact link: profile URL not
+    provided yet (TODO_FILL, hidden). Text + generic icon only, no Letterboxd logo.

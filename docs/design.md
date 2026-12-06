@@ -392,3 +392,12 @@ a chip switch cities and move focus; the globe rotates to the city and the plane
   drag still works (user-initiated).
 * Privacy: city-level coordinates only, no dates/addresses; arcs are illustrative, not real flight routes.
 
+### D-14 Movies as typographic posters (2026-12-06)
+Official posters are copyrighted, so each of the top-3 films gets an own-design CSS "poster": big rank
+number 01–03, year, title in caps, one-line reason, "Letterboxd ↗", inner hairline frame. Palettes per
+film: Little Miss Sunshine — sunny yellow gradient with burnt-orange accent; Benjamin Button — deep black
+with soft gold; Sound of Metal — maroon to charcoal with off-white. Hover/focus: lift + slight tilt
+(perspective) and a thin perforated "film strip" slides in along the bottom. Each card is a link to the
+film's Letterboxd page (new tab, `rel="noopener noreferrer"`). Reduced motion: no lift/tilt, strip shown
+without sliding. A "My films on Letterboxd" button (and a Contact link) appears once the profile URL exists.
+

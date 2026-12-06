@@ -23,6 +23,15 @@
       "footer": false,
       "_where": "Shown only in Interests > Sport (not in Contact or footer, owner decision 2026-12-06).",
       "_privacy": "Owner states Strava map privacy zones are enabled (route start/end hidden)."
+    },
+    {
+      "id": "letterboxd",
+      "label": "Letterboxd",
+      "handle": "",
+      "url": "TODO_FILL",
+      "icon": "film",
+      "footer": false,
+      "_where": "Interests > Movies button + Contact links (shown only after a real https://letterboxd.com/<user>/ URL is filled in)."
     }
   ]
 }

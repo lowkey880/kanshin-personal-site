@@ -206,7 +206,9 @@
     "goal_half_text": "Цель: быстрее {time}",
     "goal_half_track": "Пустая трасса: бегун ждёт на старте следующего полумарафона.",
     "strava": "Мои пробежки в Strava",
-    "tab_travel": "Путешествия"
+    "tab_travel": "Путешествия",
+    "letterboxd": "Мои фильмы на Letterboxd",
+    "on_letterboxd": "{title} на Letterboxd"
   },
   "projects": {
     "kicker": "проекты и активности",

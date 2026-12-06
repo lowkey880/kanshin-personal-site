@@ -12,6 +12,7 @@ $half = $run['half'] ?? null;
 $goalRun = $run['goal'] ?? null;
 $totalKm = array_sum(array_map(fn($p) => (float) $p['km'], $run['points'] ?? []));
 $strava = array_values(array_filter(content('social')['items'] ?? [], fn($l) => $l['id'] === 'strava' && !has_todo($l['url']) && str_starts_with($l['url'], 'https://www.strava.com/')))[0] ?? null;
+$letterboxd = array_values(array_filter(content('social')['items'] ?? [], fn($l) => $l['id'] === 'letterboxd' && !has_todo($l['url']) && str_starts_with($l['url'], 'https://letterboxd.com/')))[0] ?? null;
 $dec = LANG === 'en' ? '.' : ',';
 $goalPeak = array_values(array_filter($peaks, fn($p) => $p['status'] === 'goal'))[0] ?? null;
 $tabs = ['sport', 'code', 'mountains', 'movies', 'travel'];
@@ -165,11 +166,23 @@ include ROOT . '/partials/head.php';
     </div>
     <div role="tabpanel" id="panel-movies" aria-labelledby="tab-movies" class="tab-panel" hidden>
       <h2 style="font-size:1.4rem"><?= e(t('interests.movies_title')) ?></h2>
-      <div class="cards">
-        <?php foreach ($movies as $i => $m): ?>
-        <article class="card"><span class="num">0<?= $i + 1 ?> · <?= (int) $m['year'] ?></span><h3><?= e($m['title']) ?></h3><p><?= e(L($m['text'])) ?></p></article>
+      <ol class="posters">
+        <?php foreach ($movies as $i => $m): $ok = str_starts_with($m['letterboxd'] ?? '', 'https://letterboxd.com/film/'); ?>
+        <li>
+          <<?= $ok ? 'a href="' . e($m['letterboxd']) . '" target="_blank" rel="noopener noreferrer"' : 'div' ?> class="poster poster-<?= e($m['id']) ?>">
+            <span class="poster-rank">0<?= $i + 1 ?></span>
+            <span class="poster-year"><?= (int) $m['year'] ?></span>
+            <strong class="poster-title"><?= e($m['title']) ?></strong>
+            <span class="poster-reason"><?= e(L($m['text'])) ?></span>
+            <?php if ($ok): ?><span class="poster-link">Letterboxd ↗<span class="sr-only"> — <?= e(t('interests.on_letterboxd', ['title' => $m['title']])) ?> (<?= e(t('ui.opens_new')) ?>)</span></span><?php endif; ?>
+            <span class="strip" aria-hidden="true"></span>
+          </<?= $ok ? 'a' : 'div' ?>>
+        </li>
         <?php endforeach; ?>
-      </div>
+      </ol>
+      <?php if ($letterboxd): ?>
+      <p class="strava-row letterboxd-row"><a class="btn ghost" href="<?= e($letterboxd['url']) ?>" target="_blank" rel="noopener noreferrer"><?= icon('film') ?><?= e(t('interests.letterboxd')) ?><span class="sr-only"> (<?= e(t('ui.opens_new')) ?>)</span></a></p>
+      <?php endif; ?>
     </div>
     <div role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" class="tab-panel" hidden>
       <div class="travel" data-travel>

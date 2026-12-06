@@ -13,7 +13,8 @@
     "Running 2026-12-06: interests.run_*, half_*, pr_*, goal_half_*, strava, ui.months / months_full (TODO_REVIEW)",
     "projects.*, learn.*, activities.* and content/projects.json (2026-12-06 Projects & Activities merge) — technical wording (TODO_REVIEW)",
     "about.title, about.p2, journey.*, content/timeline.json, photos.json portrait-main caption '11-сыныпта' (2026-12-06 About & Journey merge) (TODO_REVIEW)",
-    "interests.tab_travel, travel.*, content/travel.json, travel photo captions/alt in photos.json (2026-12-06 Travel tab) (TODO_REVIEW)"
+    "interests.tab_travel, travel.*, content/travel.json, travel photo captions/alt in photos.json (2026-12-06 Travel tab) (TODO_REVIEW)",
+    "interests.letterboxd, interests.on_letterboxd (2026-12-06 Movies posters) (TODO_REVIEW)"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -222,7 +223,9 @@
     "goal_half_text": "Мақсат: {time} нәтижесінен жылдам",
     "goal_half_track": "Бос трасса: жүгіруші келесі жартылай марафонның стартында күтіп тұр.",
     "strava": "Strava-дағы жүгірістерім",
-    "tab_travel": "Саяхат"
+    "tab_travel": "Саяхат",
+    "letterboxd": "Letterboxd-тағы фильмдерім",
+    "on_letterboxd": "{title} Letterboxd-та"
   },
   "projects": {
     "kicker": "жобалар мен белсенділік",

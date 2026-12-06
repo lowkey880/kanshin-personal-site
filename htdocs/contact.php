@@ -111,7 +111,7 @@ $old = $result && !$result[0] ? $_POST : [];
         <ul class="social">
           <?php foreach ($links as $sl): ?>
           <li><a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener noreferrer">
-            <?= $sl['id'] === 'github' ? github_icon() : icon($sl['id']) ?>
+            <?= $sl['id'] === 'github' ? github_icon() : icon($sl['icon'] ?? $sl['id']) ?>
             <span><?= e($sl['label']) ?></span><?php if ($sl['handle'] !== ''): ?> <span class="handle"><?= e($sl['handle']) ?></span><?php endif; ?>
             <span class="sr-only">(<?= e(t('ui.opens_new')) ?>)</span></a></li>
           <?php endforeach; ?>

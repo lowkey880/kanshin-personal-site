@@ -8,7 +8,8 @@
         "en": "A warm, funny story about a family that is far from perfect but stays together.",
         "ru": "Тёплая и смешная история о семье, которая далека от идеала, но остаётся вместе.",
         "kk": "Мінсізден алыс, бірақ бірге қалатын отбасы туралы жылы әрі күлкілі оқиға."
-      }
+      },
+      "letterboxd": "https://letterboxd.com/film/little-miss-sunshine/"
     },
     {
       "id": "bb",
@@ -18,7 +19,8 @@
         "en": "A reminder that time is limited and every age has its own value.",
         "ru": "Напоминание о том, что время ограничено, а у каждого возраста своя ценность.",
         "kk": "Уақыттың шектеулі екенін және әр жастың өз құндылығы бар екенін еске салады."
-      }
+      },
+      "letterboxd": "https://letterboxd.com/film/the-curious-case-of-benjamin-button/"
     },
     {
       "id": "som",
@@ -28,7 +30,9 @@
         "en": "About losing what defines you and learning to accept a new life.",
         "ru": "О потере того, что тебя определяет, и о принятии новой жизни.",
         "kk": "Өзіңді айқындайтын нәрседен айырылу және жаңа өмірді қабылдауды үйрену туралы."
-      }
+      },
+      "letterboxd": "https://letterboxd.com/film/sound-of-metal/"
     }
-  ]
+  ],
+  "_note": "No official posters or stills (copyright). Cards are typographic CSS designs; links go to Letterboxd (checked 2026-12-06: each URL returns 200 and the og:title matches title + year)."
 }
