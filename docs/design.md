@@ -64,7 +64,7 @@ links do not fit on one line (long Kazakh labels).
 │ ~~~~ ornament ~~~~  footer: © 2026 · Privacy · Contact · Login           │
 └──────────────────────────────────────────────────────────────────────────┘
 Tablet (768 px): Next grid 2 columns. About: Quick facts card, then "In numbers"
-counters (2 · 3680 · 3 · 11) in a 2 × 2 grid under it. Plans: "Now" card first, goal below.
+counters (2 · 3 · 11; the 3680 m counter was removed by the owner 2026-12-06) in one row of 3 under it. Plans: "Now" card first, goal below.
 ```
 
 ### Iteration 3 — Mobile (360 px, single column)
@@ -349,7 +349,7 @@ Owner decision: the short About page and the three-item Journey page become one 
 ┌ 01 — about ─ H1 "About & Journey" ───────────────┬ Quick facts card ───────┐
 │ p1 Almaty, Gymnasium No. 73                       │ city · uni · programme  │
 │ p2 ML, AI and data science first (as Home hero)   │ school · focus          │
-│ (p3 about sport removed, owner 2026-12-06)        │ In numbers 2·3680·3·11  │
+│ (p3 about sport removed, owner 2026-12-06)        │ In numbers 2 · 3 · 11    │
 ├ 02 — journey ─ H2 "My journey" ───────────────────┴─────────────────────────┤
 │ ●─ 2013–2024 Gymnasium No. 73 … UNT, KBTU          [portrait 3:4, r 20px]    │
 │ │                                                   "Me in 11th grade"  🔍   │
