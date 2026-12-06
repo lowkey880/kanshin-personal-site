@@ -35,6 +35,6 @@
     2026-11-30 = 5.23 km exact) and the half marathon 13 May 2025, Da Nang, 21.20 km, 2:11:34, 6:12/km,
     PRs 20K / 10 mi / Half. Source: owner's own running app. Not published: heart rate, calories, GPS route,
     the app's branding/design. Goal: next half marathon (race/date TODO_FILL), beat 2:11:34.
-14. Strava profile link under the running charts and in Contact: text link + generic icon, new tab,
+14. Strava profile link only under the running charts (Interests → Sport; not in Contact/footer/Home): text link + generic icon, new tab,
     rel="noopener noreferrer", no logo/widget/iframe/script. URL not provided yet → TODO_FILL (hidden).
     Owner states map privacy zones are enabled (start/end of routes hidden).
