@@ -103,8 +103,8 @@
   },
   "home": {
     "kicker": "hello",
-    "roles": "Computing & Software Engineering student|ML enthusiast|Cyclist|Mountain hiker",
-    "intro": "I am a 3rd-year Computing and Software Engineering student at KBTU in Almaty. I am building a strong base in mathematics, algorithms and machine learning — and the rest of my time goes to cycling, running and the mountains.",
+    "roles": "ML & AI enthusiast|Data science learner|Software engineering student|Cyclist & runner",
+    "intro": "I'm a 3rd-year Computing and Software Engineering student at KBTU in Almaty. What excites me most is machine learning, AI and data science: how models learn from data, how to evaluate them honestly and how to turn them into useful products. Right now I'm going deeper into ML while strengthening my base in mathematics and algorithms. Outside of study: cycling, running and the mountains.",
     "cta_journey": "My journey",
     "cta_contact": "Get in touch",
     "explore_kicker": "next",
