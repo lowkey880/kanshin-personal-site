@@ -14,19 +14,6 @@
       }
     },
     {
-      "id": "cycling",
-      "title": {
-        "en": "Competitive cycling",
-        "ru": "Соревновательный велоспорт",
-        "kk": "Жарыстық велоспорт"
-      },
-      "text": {
-        "en": "Two years of competitive cycling, with races in Shymkent.",
-        "ru": "Два года соревновательного велоспорта, гонки в Шымкенте.",
-        "kk": "Екі жыл жарыстық велоспорт, Шымкентте жарыстарға қатыстым."
-      }
-    },
-    {
       "id": "hackathons",
       "title": {
         "en": "Hackathons",
@@ -38,20 +25,12 @@
         "ru": "Участвовал в хакатонах.",
         "kk": "Хакатондарға қатыстым."
       },
-      "_names": "TODO_FILL names — participation only, no results"
-    },
-    {
-      "id": "peak",
-      "title": {
-        "en": "Big Almaty Peak, 3680 m",
-        "ru": "Пик Большой Алматинский, 3680 м",
-        "kk": "Үлкен Алматы шыңы, 3680 м"
+      "_names": {
+        "en": "TODO_FILL",
+        "ru": "TODO_FILL",
+        "kk": "TODO_FILL"
       },
-      "text": {
-        "en": "Summited Big Almaty Peak.",
-        "ru": "Поднялся на пик Большой Алматинский.",
-        "kk": "Үлкен Алматы шыңына көтерілдім."
-      }
+      "_note": "Participation only, no results. _names is rendered only after all three languages are filled."
     }
   ]
 }

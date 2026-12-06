@@ -1,34 +1,10 @@
 {
+  "_source": "Descriptions written from the code of the public repositories (read 2026-12-06), not from memory. No metrics or features beyond what is in the code.",
   "items": [
     {
-      "id": "ml-students",
-      "n": "01",
-      "title": {
-        "en": "Can we predict which students might fail?",
-        "ru": "Можно ли предсказать, какие студенты могут не сдать?",
-        "kk": "Қай студенттердің сынақтан құлауы мүмкін екенін болжауға бола ма?"
-      },
-      "course": {
-        "en": "Machine Learning course, team project (3 people)",
-        "ru": "Курс «Машинное обучение», командный проект (3 человека)",
-        "kk": "«Машиналық оқыту» курсы, командалық жоба (3 адам)"
-      },
-      "text": {
-        "en": "We analysed a student performance dataset and compared Linear Regression, a Decision Tree and KNN for predicting final grades, then studied where the model makes mistakes. Linear Regression gave the best and most stable result.",
-        "ru": "Мы проанализировали датасет об успеваемости студентов и сравнили линейную регрессию, дерево решений и KNN для прогнозирования итоговых оценок, а затем изучили, где модель ошибается. Линейная регрессия показала лучший и самый стабильный результат.",
-        "kk": "Біз студенттердің үлгерімі туралы деректер жиынын талдап, қорытынды бағаларды болжау үшін сызықтық регрессияны, шешімдер ағашын және KNN-ді салыстырдық, содан кейін модель қай жерде қателесетінін зерттедік. Сызықтық регрессия ең жақсы әрі тұрақты нәтиже берді."
-      },
-      "methods": [
-        "Linear Regression",
-        "Decision Tree",
-        "KNN"
-      ],
-      "_metrics": "TODO_VERIFY exact metrics — intentionally not published",
-      "image": "project-ml-student-success"
-    },
-    {
       "id": "premiumdrive",
-      "n": "02",
+      "n": "01",
+      "diagram": "architecture",
       "title": {
         "en": "PremiumDrive",
         "ru": "PremiumDrive",
@@ -40,42 +16,153 @@
         "kk": "«Веб-бағдарламалау» курсы"
       },
       "text": {
-        "en": "A website for booking test drives of premium cars and motorcycles: a catalogue of cars and motorcycles, login, a booking flow and a dark-and-gold design.",
-        "ru": "Сайт для записи на тест-драйв премиальных автомобилей и мотоциклов: каталог автомобилей и мотоциклов, вход, процесс бронирования и дизайн в тёмных и золотых тонах.",
-        "kk": "Премиум көліктер мен мотоциклдерге тест-драйвқа жазылуға арналған сайт: көліктер мен мотоциклдер каталогы, кіру, брондау процесі және қара-алтын түсті дизайн."
+        "en": "A website for booking test drives of premium cars and motorcycles. An Angular app talks to a Django REST API: visitors browse the catalogue, sign in and book a test drive.",
+        "ru": "Сайт для записи на тест-драйв премиальных автомобилей и мотоциклов. Приложение на Angular работает с REST API на Django: можно смотреть каталог, войти в аккаунт и записаться на тест-драйв.",
+        "kk": "Премиум көліктер мен мотоциклдерге тест-драйвқа жазылуға арналған сайт. Angular қосымшасы Django REST API-мен жұмыс істейді: каталогты қарап, аккаунтқа кіріп, тест-драйвқа жазылуға болады."
       },
-      "methods": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+      "tech": [
+        "Angular",
+        "TypeScript",
+        "Django",
+        "Django REST Framework",
+        "Simple JWT",
+        "SQLite"
       ],
-      "image": "project-premiumdrive",
-      "link": "https://github.com/lowkey880/premiumdrive"
+      "link": "https://github.com/lowkey880/premiumdrive",
+      "features": [
+        {
+          "en": "Catalogue of cars and motorcycles with search, brand filter and price sorting, and a page for every vehicle.",
+          "ru": "Каталог автомобилей и мотоциклов с поиском, фильтром по марке и сортировкой по цене, отдельная страница для каждой модели.",
+          "kk": "Іздеу, марка бойынша сүзгі және баға бойынша сұрыптауы бар көліктер мен мотоциклдер каталогы, әр көлікке жеке бет."
+        },
+        {
+          "en": "Registration, login and logout with JWT tokens (access + refresh; the refresh token is blacklisted on logout).",
+          "ru": "Регистрация, вход и выход с JWT-токенами (access + refresh; при выходе refresh-токен попадает в чёрный список).",
+          "kk": "JWT токендерімен тіркелу, кіру және шығу (access + refresh; шыққанда refresh токен қара тізімге енеді)."
+        },
+        {
+          "en": "Test-drive booking: each order has a status (new, pending, confirmed, test drive, completed, cancelled); only new or pending orders can be cancelled.",
+          "ru": "Запись на тест-драйв: у каждой заявки есть статус (новая, в ожидании, подтверждена, тест-драйв, завершена, отменена); отменить можно только новую или ожидающую заявку.",
+          "kk": "Тест-драйвқа жазылу: әр өтінімнің мәртебесі бар (жаңа, күтуде, расталды, тест-драйв, аяқталды, бас тартылды); тек жаңа немесе күтудегі өтінімнен бас тартуға болады."
+        },
+        {
+          "en": "Reviews with a rating for each vehicle, favourites saved in the browser, a profile page and a demo purchase form (checks a 12-digit card number and a promo code, keeps only the last 4 digits; no real payment).",
+          "ru": "Отзывы с оценкой для каждой модели, избранное в браузере, страница профиля и демо-форма покупки (проверяет 12-значный номер карты и промокод, сохраняет только последние 4 цифры; реальной оплаты нет).",
+          "kk": "Әр көлікке баға қойылған пікірлер, браузерде сақталатын таңдаулылар, профиль беті және демо сатып алу формасы (12 таңбалы карта нөмірі мен промокодты тексереді, тек соңғы 4 цифрды сақтайды; нақты төлем жоқ)."
+        }
+      ],
+      "diagram_steps": [
+        {
+          "en": "Browser",
+          "ru": "Браузер",
+          "kk": "Браузер"
+        },
+        {
+          "en": "Frontend: Angular (routing, auth guard, token interceptor)",
+          "ru": "Фронтенд: Angular (маршруты, auth guard, перехватчик токена)",
+          "kk": "Фронтенд: Angular (маршруттар, auth guard, токен интерцепторы)"
+        },
+        {
+          "en": "Backend API: Django REST Framework + JWT",
+          "ru": "Backend API: Django REST Framework + JWT",
+          "kk": "Backend API: Django REST Framework + JWT"
+        },
+        {
+          "en": "Database: SQLite (Django ORM, admin panel)",
+          "ru": "База данных: SQLite (Django ORM, админ-панель)",
+          "kk": "Деректер қоры: SQLite (Django ORM, әкімші панелі)"
+        }
+      ]
     },
     {
-      "id": "this-site",
-      "n": "03",
+      "id": "ml-batch",
+      "n": "02",
+      "diagram": "pipeline",
       "title": {
-        "en": "This personal website",
-        "ru": "Этот личный сайт",
-        "kk": "Осы жеке сайт"
+        "en": "ML Batch Prediction",
+        "ru": "ML Batch Prediction — пакетное предсказание",
+        "kk": "ML Batch Prediction — топтамалық болжау"
       },
       "course": {
-        "en": "Software Engineering, TSIS #01",
-        "ru": "Программная инженерия, TSIS #01",
-        "kk": "Бағдарламалық инженерия, TSIS #01"
+        "en": "Introduction to Machine Learning",
+        "ru": "Курс «Введение в машинное обучение»",
+        "kk": "«Машиналық оқытуға кіріспе» курсы"
       },
       "text": {
-        "en": "A trilingual personal website built through a documented vibe-coding workflow: requirements, design, code, tests, review and launch, with real authentication for the private area.",
-        "ru": "Трёхъязычный личный сайт, созданный по документированному процессу vibe-coding: требования, дизайн, код, тесты, ревью и запуск, с настоящей аутентификацией для закрытого раздела.",
-        "kk": "Құжатталған vibe-coding үдерісімен жасалған үш тілді жеке сайт: талаптар, дизайн, код, тестілеу, шолу және іске қосу, жабық бөлім үшін нақты аутентификациямен."
+        "en": "A batch prediction pipeline: Iris flower measurements are stored in SQLite, a trained Random Forest predicts the class only for rows without a prediction and writes the results back. A scheduler repeats the job every 5 minutes.",
+        "ru": "Пайплайн пакетного предсказания: измерения цветков ириса хранятся в SQLite, обученный Random Forest предсказывает класс только для строк без предсказания и записывает результат обратно. Планировщик повторяет задачу каждые 5 минут.",
+        "kk": "Топтамалық болжау пайплайны: ирис гүлдерінің өлшемдері SQLite-та сақталады, үйретілген Random Forest тек болжамы жоқ жолдар үшін класты болжап, нәтижені қайта жазады. Жоспарлағыш тапсырманы әр 5 минут сайын қайталайды."
       },
-      "methods": [
-        "PHP",
-        "JavaScript",
-        "CSS",
-        "MySQL"
+      "tech": [
+        "Python",
+        "scikit-learn",
+        "pandas",
+        "SQLite",
+        "joblib",
+        "schedule"
+      ],
+      "link": "https://github.com/lowkey880/ml-batch-prediction",
+      "features": [
+        {
+          "en": "init_db.py creates the database with the first 100 Iris rows (tables input_data and predictions).",
+          "ru": "init_db.py создаёт базу с первыми 100 строками Iris (таблицы input_data и predictions).",
+          "kk": "init_db.py алғашқы 100 Iris жолымен деректер қорын жасайды (input_data және predictions кестелері)."
+        },
+        {
+          "en": "batch_predict.py selects rows that have no prediction yet, loads model.joblib and saves each predicted class with a timestamp.",
+          "ru": "batch_predict.py выбирает строки без предсказания, загружает model.joblib и сохраняет каждый предсказанный класс с отметкой времени.",
+          "kk": "batch_predict.py болжамы жоқ жолдарды таңдап, model.joblib жүктейді және әр болжанған класты уақыт белгісімен сақтайды."
+        },
+        {
+          "en": "scheduler.py runs the job at start and then every 5 minutes; add_data.py adds the next 10 rows, which are predicted on the next run.",
+          "ru": "scheduler.py запускает задачу сразу и затем каждые 5 минут; add_data.py добавляет следующие 10 строк, они получат предсказание при следующем запуске.",
+          "kk": "scheduler.py тапсырманы бірден, содан кейін әр 5 минут сайын іске қосады; add_data.py келесі 10 жолды қосады, олар келесі іске қосуда болжанады."
+        },
+        {
+          "en": "show_results.py prints the first input rows, the latest predictions and the row counts.",
+          "ru": "show_results.py выводит первые входные строки, последние предсказания и количество строк.",
+          "kk": "show_results.py алғашқы кіріс жолдарын, соңғы болжамдарды және жолдар санын шығарады."
+        }
       ]
+    },
+    {
+      "id": "ml-students",
+      "n": "03",
+      "diagram": "models",
+      "title": {
+        "en": "Can we predict which students might fail?",
+        "ru": "Можно ли предсказать, какие студенты могут не сдать?",
+        "kk": "Қай студенттердің сынақтан құлауы мүмкін екенін болжауға бола ма?"
+      },
+      "course": {
+        "en": "Machine Learning course, team project (3 people)",
+        "ru": "Курс «Машинное обучение», командный проект (3 человека)",
+        "kk": "«Машиналық оқыту» курсы, командалық жоба (3 адам)"
+      },
+      "text": {
+        "en": "We analysed a student performance dataset, compared Linear Regression, a Decision Tree and KNN for predicting final grades, and studied where the models make mistakes.",
+        "ru": "Мы проанализировали датасет об успеваемости студентов, сравнили линейную регрессию, дерево решений и KNN для прогнозирования итоговых оценок и изучили, где модели ошибаются.",
+        "kk": "Біз студенттердің үлгерімі туралы деректер жиынын талдадық, қорытынды бағаларды болжау үшін сызықтық регрессияны, шешімдер ағашын және KNN-ді салыстырдық және модельдер қай жерде қателесетінін зерттедік."
+      },
+      "tech": [
+        "Linear Regression",
+        "Decision Tree",
+        "KNN"
+      ],
+      "features": [
+        {
+          "en": "Linear Regression gave the best and most stable result of the three models.",
+          "ru": "Линейная регрессия показала лучший и самый стабильный результат из трёх моделей.",
+          "kk": "Үш модельдің ішінде сызықтық регрессия ең жақсы әрі тұрақты нәтиже берді."
+        },
+        {
+          "en": "Error analysis: we studied where the models make mistakes.",
+          "ru": "Анализ ошибок: мы изучили, где модели ошибаются.",
+          "kk": "Қателерді талдау: модельдер қай жерде қателесетінін зерттедік."
+        }
+      ],
+      "_metrics": "TODO_VERIFY exact metrics — not published until the owner confirms them",
+      "_privacy": "Team of 3; teammates' names and the repository are not published"
     }
   ]
 }

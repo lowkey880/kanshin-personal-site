@@ -12,8 +12,7 @@
     "journey": "Journey",
     "subjects": "Subjects",
     "interests": "Interests",
-    "projects": "Projects",
-    "activities": "Activities",
+    "projects": "Projects & Activities",
     "plans": "Plans",
     "contact": "Contact",
     "login": "Log in",
@@ -79,12 +78,8 @@
       "description": "Sport, code, mountains and movies: cycling, running, Codeforces, Big Almaty Peak and my favourite films."
     },
     "projects": {
-      "title": "Projects — Arseniy Kanshin",
-      "description": "Projects: predicting student performance with machine learning, the PremiumDrive test-drive booking website and this personal website."
-    },
-    "activities": {
-      "title": "Activities — Arseniy Kanshin",
-      "description": "Achievements and extracurricular activities: mathematics olympiads, competitive cycling, hackathons and mountaineering."
+      "title": "Projects & Activities — Arseniy Kanshin",
+      "description": "Projects (PremiumDrive, an ML batch prediction pipeline, predicting student performance), how a machine learning model learns, and olympiads and hackathons."
     },
     "plans": {
       "title": "Plans — Arseniy Kanshin",
@@ -121,8 +116,7 @@
     "next_journey": "Gymnasium No. 73 → KBTU → plans",
     "next_subjects": "Favourite KBTU courses",
     "next_interests": "Sport, code, mountains and movies",
-    "next_projects": "ML and web projects",
-    "next_activities": "Olympiads, hackathons, sport",
+    "next_projects": "ML and web projects, olympiads, hackathons",
     "next_plans": "Where I am heading",
     "next_contact": "Write me a message"
   },
@@ -220,19 +214,31 @@
     "strava": "My runs on Strava"
   },
   "projects": {
-    "kicker": "projects",
-    "title": "Projects",
-    "lead": "Things I have built or analysed during my studies.",
+    "kicker": "projects & activities",
+    "title": "Projects & Activities",
+    "lead": "What I have built or analysed during my studies, and what I do beyond the curriculum.",
     "course": "Course",
-    "team": "Team",
-    "stack": "Methods",
-    "open": "Open project",
-    "github": "View on GitHub"
+    "stack": "Tech",
+    "github": "Code on GitHub",
+    "list_kicker": "projects",
+    "list_title": "Projects",
+    "details": "Details",
+    "details_hide": "Hide details",
+    "arch_title": "Architecture",
+    "arch_desc": "A request goes from the browser to the Angular frontend, then to the Django REST API, which reads and writes the SQLite database.",
+    "pipe_title": "How the pipeline works",
+    "pipe_desc": "New rows appear in the input table with an empty prediction column. Every 5 minutes the scheduler starts the job; rows without a prediction go into the Random Forest, and the predicted species (setosa, versicolor or virginica) is written into the empty column.",
+    "pipe_table": "input rows",
+    "pipe_pred": "prediction",
+    "pipe_every": "every 5 min",
+    "models_title": "Three models compared",
+    "models_desc": "Linear Regression, a Decision Tree and KNN were trained on the same data and compared; exact metrics will be added after they are checked."
   },
   "activities": {
     "kicker": "activities",
-    "title": "Achievements & activities",
-    "lead": "What I do beyond the curriculum. Participation is listed honestly — no places or diplomas are claimed."
+    "title": "Activities",
+    "lead": "What I do beyond the curriculum. Participation is listed honestly — no places or diplomas are claimed.",
+    "names": "Events: {names}"
   },
   "plans": {
     "kicker": "plans",
@@ -302,5 +308,39 @@
     "title": "This page does not exist",
     "text": "The link may be outdated. Try one of the pages below.",
     "back": "Go to the home page"
+  },
+  "learn": {
+    "kicker": "how ML works",
+    "title": "How a model learns",
+    "lead": "The path every project above follows, from raw data to a prediction.",
+    "s1": "Data",
+    "s1_text": "Collect examples: rows in a table.",
+    "s2": "Features",
+    "s2_text": "Choose the columns the model will look at.",
+    "s3": "Train / test split",
+    "s3_text": "Keep part of the data hidden for an honest check.",
+    "s4": "Training",
+    "s4_text": "The model adjusts itself so that the error (loss) goes down.",
+    "s5": "Evaluation",
+    "s5_text": "Measure the error on the hidden test data.",
+    "s6": "Prediction",
+    "s6_text": "Use the model on new rows it has never seen.",
+    "loss": "loss",
+    "epochs": "training steps",
+    "loss_desc": "Illustration: a loss curve that goes down as training continues (shape only, no real values).",
+    "try_title": "Try it: a tiny classifier",
+    "try_text": "Points of three classes appear. \"Train\" finds the centre of each class and splits the plane between the centres (a nearest-centroid model). Then click anywhere on the plot, or use \"Random point\", to see which class the model predicts.",
+    "show": "Show points",
+    "train": "Train",
+    "random": "Random point",
+    "reset": "Reset",
+    "classes": "Class A|Class B|Class C",
+    "predicted": "New point → {class}",
+    "need_train": "Train the model first.",
+    "trained": "Boundary drawn: the plane is split into three class regions.",
+    "x": "feature 1",
+    "y": "feature 2",
+    "toy": "Toy data generated for this demo, not a real dataset.",
+    "scatter_desc": "Scatter plot of 36 generated points in three classes (12 each) on two features. After training, the plane is coloured by the nearest class centre."
   }
 }

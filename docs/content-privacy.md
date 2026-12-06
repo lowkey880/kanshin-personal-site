@@ -17,8 +17,7 @@ and marked `"kk_review": true` in content files.
 | Education timeline | `content/timeline.json` | ✔ | ✔ | ✔ | Owner | Public |
 | Favourite subjects (6) | `content/subjects.json` | ✔ | ✔ | ✔ (review) | Owner | Public; ICPC course name TODO_FILL |
 | Interests (sport, code, mountains, movies) | `content/interests.json`, `content/movies.json` | ✔ | ✔ | ✔ (review) | Owner | Public; film years confirmed by owner |
-| Projects (3) | `content/projects.json` | ✔ | ✔ | ✔ (review) | Owner | Public; ML metrics not published (TODO_VERIFY, not shown); PremiumDrive links to the owner's public GitHub repository |
-| Activities | `content/activities.json` | ✔ | ✔ | ✔ | Owner | Public; hackathon names TODO_FILL (hidden) |
+| Projects & Activities (3 projects, 2 activities, "How a model learns") | `content/projects.json`, `content/activities.json`, `i18n/*.json` (`projects.*`, `learn.*`, `activities.*`) | ✔ | ✔ | ✔ (review) | Owner + public repo code | Public; written from the repos' code; no metrics (team project metrics TODO_VERIFY, not shown); no teammates' names; hackathon names TODO_FILL (hidden); scatter uses generated toy data, labelled as such |
 | Plans, "Now" widget | `content/plans.json`, `content/now.json` | ✔ | ✔ | ✔ (review) | Owner | Public |
 | Skills radar (self-assessment, draft) | `content/skills.json` | ✔ | ✔ | ✔ | Owner | Public; English level TODO_FILL (axis hidden) |
 | Week donut (draft) | `content/week.json` | ✔ | ✔ | ✔ | Owner | Public |
@@ -29,8 +28,6 @@ and marked `"kk_review": true` in content files.
 | Item | File | Source / author | Licence / permission | Visibility |
 |---|---|---|---|---|
 | Studio portrait on About (navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
-| ML project title slide | `project-ml-student-success-*.{webp,jpg}` | Owner's team slide; teammates' names removed (checked visually); cartoon illustration source **TODO_FILL** | Illustration licence **TODO_FILL** — published by owner's decision; **open item**, replace the image if the licence cannot be confirmed | Public |
-| PremiumDrive screenshot | `project-premiumdrive-*.{webp,jpg}` | Owner's own screenshot | Owner | Public |
 | Big Almaty Peak summit (Interests → Mountains, badge "3680 m") — reclassified private → public, see §3a | `assets/img/public/big-almaty-peak-3680-*.{webp,jpg}` (480/960) | Photographer **TODO_FILL** | Owner is the subject; only the owner in the frame; EXIF/GPS stripped | **Public** |
 | San Francisco — Golden Gate (**Home hero**) — reclassified private → public, see §3a | `assets/img/public/san-francisco-golden-gate-*.{webp,jpg}` (480/960/1600) | Photographer **TODO_FILL** | Owner is the subject; EXIF/GPS stripped; only distant, unidentifiable people in the background | **Public** |
 | San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
@@ -41,6 +38,8 @@ and marked `"kk_review": true` in content files.
 | Fonts: Onest, Inter, IBM Plex Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
 
 No posters, logos or third-party photos are used. Film cards are text only.
+Project images (ML team title slide, PremiumDrive screenshot) were **removed** on 2026-12-06 (owner decision, D-11): deleted from `assets/img/public/` and `photos.json`; this also closes the former open item O-2 (licence of the cartoon on the title slide).
+Project descriptions are written from the public code of `github.com/lowkey880/premiumdrive` and `…/ml-batch-prediction` (read 2026-12-06); the ML team project names no teammates and links no repository.
 
 ## 3. Classification of personal details
 
@@ -99,7 +98,6 @@ no messenger IDs.
 | # | Item | Owner action |
 |---|---|---|
 | O-1 | Portrait photographer name and permission to publish | Fill `author`/`permission_note` in `htdocs/content/photos.json` |
-| O-2 | Licence/source of the cartoon illustration on the ML title slide | Confirm or replace the image |
 | O-3 | Photographer of the 3 private photos and of the Golden Gate and Big Almaty Peak photos; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
 | O-4 | ML project metrics | Publish only after the owner verifies exact values |
 | O-5 | Hackathon names | Optional; participation is already stated |

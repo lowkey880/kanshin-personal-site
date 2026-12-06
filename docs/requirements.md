@@ -8,7 +8,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 
 | Item | Definition |
 |---|---|
-| Product | Trilingual (kk / ru / en) personal website presenting education, subjects, interests, projects, activities, plans and contact. |
+| Product | Trilingual (kk / ru / en) personal website presenting education, subjects, interests, projects & activities (one page), plans and contact. |
 | Target audience | (1) Course teacher and teaching assistants (grading); (2) classmates and KBTU community; (3) future internship recruiters / ML-team leads; (4) invited friends and family (private area only). |
 | User goals | Teacher: verify required content and engineering evidence quickly in any of the three languages. Recruiter: understand who I am, what I study and what I built in < 1 minute. Classmate: find my Codeforces profile and contact me. Invited viewer: see private photos securely. |
 | Scope (in) | 9 public pages, language switcher, light/dark theme, animations, SVG charts, contact form stored in DB, real authentication, private gallery, JSON content, docs and tests. |
@@ -35,8 +35,8 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | FR-03 | Journey page presents education as a timeline: Gymnasium No. 73 (Almaty, 2013–2024) → KBTU, Computing and Software Engineering, 3rd year → plans. | Must |
 | FR-04 | Subjects page lists favourite completed/ongoing KBTU subjects with an honest 1–2 line description each. | Must |
 | FR-05 | Interests page groups hobbies in tabs (Sport / Code / Mountains / Movies); the Code tab states that the owner solves problems on Codeforces (no link, no rating, no numbers) and shows self-assessed skills and weekly-time charts labelled as drafts. | Must |
-| FR-06 | Projects page lists projects with description, course context and links only when safe to publish. | Must |
-| FR-07 | Activities page lists achievements and extracurricular activities (olympiads, cycling, hackathons, mountaineering) without grades or diplomas. | Must |
+| FR-06 | "Projects & Activities" page (`projects.php`) lists projects with course, a short description, tech chips, a GitHub link when public and an expandable "Details" section; descriptions match the real code; no project photos; this website is not listed as a project. | Must |
+| FR-07 | The same page lists extracurricular activities as a timeline (Almaty school mathematics olympiads, hackathons — participation only, names hidden until filled) without grades or diplomas; old `activities.php` redirects (301) to `projects.php#activities`. Includes an accessible animated "How a model learns" scheme and a toy classifier. | Must |
 | FR-08 | Plans page describes future study and career plans. | Must |
 | FR-09 | Contact page offers a form (name, email, message) with client- and server-side validation in the current language, a honeypot, CSRF protection, storage of messages in the database, a copy-email button, a mailto fallback and a short privacy statement. | Must |
 | FR-10 | The owner and invited viewers can log in and log out; there is no public registration. | Should |
@@ -110,6 +110,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | B-10 | Tests, traceability, agentic review, fixes | NFR-all | Must | I4 |
 | B-11 | Deploy to InfinityFree, deployed checks, tag v1.0 | NFR-05, NFR-09 | Must | I5 |
 | B-12 | Running chart in Interests → Sport (data from owner) | FR-05 | Could | last (after data) |
+| B-13 | Merge Projects + Activities into one page; repo-based descriptions; Details with diagrams; "How a model learns" + toy classifier; activities timeline; 301 from old URL | FR-06, FR-07, NFR-03 | Must | I4 (2026-12-06) |
 
 Iterations (time-boxed, 2026-12-05 → 2026-12-06): **I1** skeleton + i18n + layout + theme; **I2** content pages + animations + charts; **I3** auth + private gallery + contact; **I4** tests + accessibility + security review; **I5** deployment and launch evidence.
 
@@ -122,5 +123,5 @@ Record here what the teacher said and what changed. Do not invent feedback.
 | CP-01 Requirements approval | TODO_FILL | TODO_FILL | Owner decisions 2026-12-05: Codeforces handle/link/chart dropped (US-07/AC-15 withdrawn); PremiumDrive link published; film years confirmed; running chart postponed to last iteration (B-12) until real data exists; gym chart removed (no data); teammates' names omitted from the ML project; hackathon names pending. |
 | CP-02 Design approval | TODO_FILL | TODO_FILL | Owner decision 2026-12-05: PHP includes for shared header/footer and server-side language rendering (instead of JS-injected partials) — see `docs/design.md` D-01. |
 | CP-03 Prototype review | TODO_FILL | TODO_FILL | Owner decision 2026-12-05 after the first local preview: strict monochrome theme (orange accent removed), grayscale photos with colour on hover/in view, Golden Gate photo reclassified public and used as the Home hero (FR-01 wording updated); see `docs/design.md` D-07 and `docs/content-privacy.md` §3a. |
-| CP-04 Quality review | TODO_FILL | TODO_FILL | Design iteration 3, owner decision 2026-12-06 (`docs/design.md` D-09): Home reduced to hero + "Next" cards (8 pages, icon + one-line description, 4/2/1 columns); "Now" moved to Plans, "In numbers" counters to About; interests cards and marquee removed from Home; card tilt and nav text scramble removed (jerky motion reported by the owner). Bug sweep D-001…D-007 recorded in `docs/tests.md`. |
+| CP-04 Quality review | TODO_FILL | TODO_FILL | Design iteration 3, owner decision 2026-12-06 (`docs/design.md` D-09): Home reduced to hero + "Next" cards (8 pages, icon + one-line description, 4/2/1 columns); "Now" moved to Plans, "In numbers" counters to About; interests cards and marquee removed from Home; card tilt and nav text scramble removed (jerky motion reported by the owner). Bug sweep D-001…D-007 recorded in `docs/tests.md`. Owner decision 2026-12-06 (D-11, B-13): Projects and Activities merged into "Projects & Activities"; `activities.php` → 301; project photos removed; this website removed from the project list; cycling and Big Almaty Peak removed from Activities (they live in Interests). |
 | CP-05 Launch review | TODO_FILL | TODO_FILL | TODO_FILL |

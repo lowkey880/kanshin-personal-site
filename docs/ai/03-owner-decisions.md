@@ -38,3 +38,9 @@
 14. Strava profile link only under the running charts (Interests → Sport; not in Contact/footer/Home): text link + generic icon, new tab,
     rel="noopener noreferrer", no logo/widget/iframe/script. URL not provided yet → TODO_FILL (hidden).
     Owner states map privacy zones are enabled (start/end of routes hidden).
+15. Projects and Activities merged into one page "Projects & Activities" (`projects.php`; old
+    `activities.php` → 301). No project photos. This website is not listed as a project. Projects:
+    PremiumDrive (Web Programming), ML Batch Prediction (Intro to ML), student-performance ML team project
+    (no teammates' names, no link, metrics TODO_VERIFY). Descriptions only from the repositories' code.
+    Activities: Almaty school mathematics olympiads, hackathons (names TODO_FILL, hidden).
+    "How a model learns" scheme + toy classifier placed on this page.

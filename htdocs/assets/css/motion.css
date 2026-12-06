@@ -58,6 +58,13 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .race .mover { left: calc(100% - 56px) !important; }
   .js .run-chart .dot, .js .run-chart .peak-lbl, .js .run-chart .run-area { opacity: 1 !important; transform: none !important; }
   .js .race .pr-badges li { opacity: 1 !important; transform: none !important; }
+  /* Projects & Activities: static final state of every diagram */
+  .arch li, .arch li::after, .pipe .row, .pipe .pred, .pipe .hand, .pipe .packet, .pipe .tree, .models li, .models .draw { animation: none !important; }
+  .pipe .row, .pipe .pred { opacity: 1 !important; transform: none !important; }
+  .pipe .tree { stroke: var(--accent); }
+  .models .draw, .loss .curve, .scatter .bound { stroke-dashoffset: 0 !important; }
+  .js .scatter .pts .pt { opacity: 1 !important; transform: none !important; }
+  .ml-steps li.active { transform: none; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }
 }

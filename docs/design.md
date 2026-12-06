@@ -6,15 +6,18 @@ Design iteration 3 (2026-12-06): Home is only an entry point — hero + one "Nex
 links to all eight public pages. Content that used to be duplicated on Home moved to its own
 page: "Now" → Plans (first block), "In numbers" counters → About (under Quick facts);
 interest cards and the interests marquee were removed (the Interests page covers them).
+Iteration 4 (2026-12-06, D-11): Projects and Activities merged into one page
+**Projects & Activities** (`projects.php`); `activities.php` answers 301 → `projects.php#activities`
+(keeps `?lang=`). Home "Next" grid now has 7 cards.
 
 ```mermaid
 flowchart TD
-  H["Home /index.php<br/>01 hero · 02 Next (8 cards)"] --> A["About<br/>text · portrait · Quick facts · In numbers"]
+  H["Home /index.php<br/>01 hero · 02 Next (7 cards)"] --> A["About<br/>text · portrait · Quick facts · In numbers"]
   H --> J[Journey — education timeline]
   H --> S[Subjects]
   H --> I[Interests — Sport / Code / Mountains / Movies]
-  H --> P[Projects]
-  H --> AC[Activities & achievements]
+  H --> P["Projects & Activities /projects.php<br/>01 title · 02 projects (Details) · 03 How a model learns · 04 activities timeline"]
+  OLD["/activities.php (old URL)"] -. 301 .-> P
   H --> PL["Plans<br/>Now (first) · goal"]
   H --> C[Contact + privacy statement]
   C -. footer / lock icon .-> L[Login]
@@ -52,7 +55,8 @@ links do not fit on one line (long Kazakh labels).
 │ │ →        │ │ →        │ │ →        │ │ →        │  arrow slides right  │
 │ └──────────┘ └──────────┘ └──────────┘ └──────────┘  on hover            │
 │ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                      │
-│ │ Projects │ │Activities│ │  Plans   │ │ Contact  │  4 × 2 grid          │
+│ │Projects &│ │  Plans   │ │ Contact  │               4 + 3 grid           │
+│ │Activities│ │          │ │          │                                    │
 │ └──────────┘ └──────────┘ └──────────┘ └──────────┘                      │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ ~~~~ ornament ~~~~  footer: © 2026 · Privacy · Contact · Login           │
@@ -84,7 +88,7 @@ counters (2 · 3680 · 3 · 11) in a 2 × 2 grid under it. Plans: "Now" card fir
 │ │ ◯ About   one line → │ │
 │ ├──────────────────────┤ │
 │ │ ◯ Journey one line → │ │
-│ └──── … 8 cards ───────┘ │
+│ └──── … 7 cards ───────┘ │
 │ footer                   │
 └──────────────────────────┘
 ☰ opens a full-screen panel sliding down: page list (staggered), login/logout link,
@@ -305,3 +309,34 @@ state is shown. A height marked TODO_VERIFY is never drawn and the item is hidde
 Replaces the earlier schematic "peak illustration". Rejected: a GPS/elevation-profile chart — no real
 track data exists, and inventing one would be a false claim (R-P03).
 
+### D-11 Projects & Activities on one page (2026-12-06)
+Owner decision: one page instead of two thin ones. Layout (desktop; one column at 360 px):
+```
+┌ 01 — projects & activities ─ H1 "Projects & Activities" ─ lead ───────────┐
+│ 02 — projects                                                             │
+│ ┌ card: 01 PremiumDrive · course · 2–3 lines · tech chips ───────────────┐ │
+│ │ [Code on GitHub ↗]  [Details ⌄]                                        │ │
+│ │ ▼ features from the code · Browser → Frontend → Backend API → Database │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+│ card 02 ML Batch Prediction (Details: animated pipeline)                   │
+│ card 03 Student-performance ML project (Details: three model icons)        │
+│ 03 — how ML works: 6 steps (data → features → split → training/loss →      │
+│      evaluation → prediction) light up in turn; mini classifier (scatter)  │
+│ 04 — activities: timeline (olympiads, hackathons)                          │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+* **Facts only from code:** both public repositories were cloned and read (2026-12-06); descriptions,
+  tech chips and diagrams list only what is in the code (e.g. PremiumDrive: Angular 21 + Django REST
+  Framework + Simple JWT + SQLite; the unrouted "compare" page is not mentioned). The binary
+  `model.joblib` was not loaded (it is a pickle from the internet); "Random Forest" comes from the
+  repository README. No metrics anywhere: none exist in the batch repo, the team project's are TODO_VERIFY.
+* No project photos (removed from the page, `photos.json` and `assets/img/public/`). This website is
+  not listed as a project.
+* **Details** use a CSS `grid-template-rows: 0fr → 1fr` transition (smooth height without measuring in JS);
+  collapsed content gets `visibility: hidden` after the transition so it is out of the tab order.
+  Rendered open on the server, so they work without JS; `projects.php#<id>` opens that project.
+* **"How a model learns"** sits on this page (next to the ML projects) instead of Subjects → ML, so all
+  ML visuals live in one place. The classifier is a real nearest-centroid computation on 36 generated toy
+  points (fixed seed, labelled "toy data"); regions are computed by half-plane clipping in `projects.js`.
+  Shapes (circle / square / triangle) differ per class, not only colour.
+* Reduced motion: no loops; every diagram is shown in its final state, steps all lit, model trained.

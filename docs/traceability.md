@@ -25,6 +25,7 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | NFR-06 | – | D-02, D-03 | all assets | T-19 | PENDING |
 | NFR-08 | – | – | all | T-18 | PENDING |
 | NFR-09 | – | – | `bootstrap.php` | T-17 | PENDING |
+| FR-06, FR-07, NFR-03 | – | §1 sitemap, D-11 | `projects.php`, `activities.php` (301), `partials/components.php` (diagrams, `ml_steps`, `ml_scatter`), `assets/js/projects.js`, `content/projects.json`, `content/activities.json` | T-32…T-36 | PASS (T-35 PENDING) |
 | FR-01, FR-04…FR-08, FR-12, FR-13 | (covered by T-03, T-06, T-20 smoke checks) | §1 sitemap | pages, `palette.js`, `ui.js` | T-03, T-20 | PENDING |
 
 ## Change notes
@@ -35,3 +36,4 @@ Results are copied from `docs/tests.md`; PENDING = not yet executed.
 | 2026-12-05 | Grayscale photos → colour on hover/focus or in view; instant under reduced motion | NFR-03 | D-07, §5 | `components.css`, `assets/js/reveal.js` | T-14 |
 | 2026-12-05 | Golden Gate photo reclassified private → public, used as Home hero; portrait stays on About | FR-01, NFR-05 (privacy), NFR-06 (srcset/WebP) | D-07; `content-privacy.md` §3a | `index.php`, `content/photos.json`, `private_store/photos.private.json` (git-ignored), `assets/img/public/san-francisco-golden-gate-*` | T-10/T-11 (remaining private photos still 403), T-19 |
 | 2026-12-06 | Mountains: public summit photo, peaks list, skyline / altitude ladder / progress-ring SVG charts, Talgar goal on Plans | FR-05, FR-07, NFR-03 (title/desc + hidden table, reduced motion), NFR-05 (photo reclassification) | D-10; `content-privacy.md` §3a | `interests.php`, `plans.php`, `content/peaks.json`, `partials/components.php`, `components.css` | T-26, T-27 |
+| 2026-12-06 | Projects and Activities merged into "Projects & Activities" (`projects.php`); `activities.php` → 301 `projects.php#activities`; nav/Home/palette updated; project photos removed; this site no longer listed as a project; descriptions rewritten from the repos' code; Details with architecture / pipeline / model diagrams; "How a model learns" steps + toy nearest-centroid classifier; activities as a timeline | FR-06, FR-07, NFR-03, NFR-05 (privacy: images removed) | D-11, §1 sitemap | `projects.php`, `activities.php`, `components.php`, `projects.js`, `components.css`, `motion.css`, `photos.json` | T-32…T-36 |

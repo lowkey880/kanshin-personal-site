@@ -420,3 +420,144 @@ function race_track(bool $goal = false): string
         . '<div class="mover">' . runner_svg() . '</div></div>';
 }
 
+
+/* ---------- Projects & Activities: diagrams (labels from i18n/content, shapes drawn here) ---------- */
+
+/** Small line icons for the architecture boxes and ML steps (24×24, stroke = currentColor). */
+function diag_icon(string $name): string
+{
+    $p = [
+        'browser'  => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/>',
+        'frontend' => '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+        'api'      => '<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>',
+        'db'       => '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>',
+        'data'     => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16"/>',
+        'features' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/><rect x="9" y="4" width="6" height="16" class="fill"/>',
+        'split'    => '<rect x="3" y="9" width="12" height="6" rx="1.5" class="fill"/><rect x="17" y="9" width="4" height="6" rx="1.5"/>',
+        'eval'     => '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" class="fill"/>',
+        'predict'  => '<path d="M3 12h11M10 8l4 4-4 4"/><rect x="16" y="8" width="5" height="8" rx="1.5" class="fill"/>',
+        'clock'    => '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+    ][$name] ?? '';
+    return '<svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
+}
+
+/** PremiumDrive: Browser → Frontend → Backend API → Database (labels from projects.json). */
+function arch_diagram(array $steps): string
+{
+    $ico = ['browser', 'frontend', 'api', 'db'];
+    $h = '<figure class="diagram arch-fig"><ol class="arch">';
+    foreach ($steps as $i => $s) {
+        $h .= '<li style="--i:' . $i . '">' . diag_icon($ico[$i] ?? 'api') . '<span>' . e(L($s)) . '</span></li>';
+    }
+    return $h . '</ol><figcaption><strong>' . e(t('projects.arch_title')) . '.</strong> '
+        . e(t('projects.arch_desc')) . '</figcaption></figure>';
+}
+
+/** One tree glyph for the Random Forest block. */
+function tree_glyph(float $x, float $y, int $i): string
+{
+    return sprintf('<g class="tree" style="--i:%d" transform="translate(%s %s) scale(1.6)"><path d="M0 22V10M0 14l-6-6M0 12l6-6M-6 8l-3-4M-6 8l2-5M6 6l-2-4M6 6l3-3"/><circle cx="0" cy="22" r="1.6"/></g>', $i, $x, $y);
+}
+
+/** ML batch pipeline: table rows → clock (every 5 min) → Random Forest → labels fill the empty column. */
+function pipeline_diagram(): string
+{
+    $labels = ['setosa', 'setosa', 'versicolor', 'versicolor', 'virginica'];
+    $s = '<svg class="pipe" viewBox="0 0 720 230" role="img" aria-labelledby="pipe-t pipe-d">'
+        . '<title id="pipe-t">' . e(t('projects.pipe_title')) . '</title><desc id="pipe-d">' . e(t('projects.pipe_desc')) . '</desc>';
+    // table
+    $s .= '<g class="tbl"><text class="cap" x="16" y="22">' . e(t('projects.pipe_table')) . '</text>'
+        . '<rect class="frame" x="16" y="32" width="300" height="180" rx="10"/>'
+        . '<text class="cap" x="214" y="56">' . e(t('projects.pipe_pred')) . '</text><path class="sep" d="M206 32v180M16 66h300"/>';
+    foreach ($labels as $i => $lab) {
+        $y = 78 + $i * 26;
+        $s .= sprintf('<g class="row" style="--i:%d"><rect class="cell" x="28" y="%d" width="36" height="14" rx="3"/><rect class="cell" x="72" y="%d" width="36" height="14" rx="3"/><rect class="cell" x="116" y="%d" width="36" height="14" rx="3"/><rect class="cell" x="160" y="%d" width="36" height="14" rx="3"/></g>', $i, $y, $y, $y, $y);
+        $s .= sprintf('<text class="pred" style="--i:%d" x="216" y="%d">%s</text>', $i, $y + 11, e($lab));
+    }
+    $s .= '</g>';
+    // clock
+    $s .= '<g class="clock" transform="translate(372 70)"><circle r="24"/><path class="tick-marks" d="M0-24v5M24 0h-5M0 24v-5M-24 0h5"/>'
+        . '<path class="hand" d="M0 0V-16"/><circle r="2.4" class="pin"/></g>'
+        . '<text class="cap mid" x="372" y="118">' . e(t('projects.pipe_every')) . '</text>';
+    // flow arrows + packets
+    $s .= '<path class="flow" d="M322 150 H 520"/><path class="flow back" d="M520 196 H 322"/>';
+    for ($i = 0; $i < 3; $i++) {
+        $s .= '<circle class="packet" style="--i:' . $i . '" cx="322" cy="150" r="5"/>';
+    }
+    // random forest
+    $s .= '<g class="rf"><rect class="frame" x="528" y="104" width="176" height="108" rx="12"/>'
+        . '<text class="cap mid" x="616" y="96">Random Forest</text>';
+    foreach ([572, 616, 660] as $i => $x) {
+        $s .= tree_glyph($x, 122, $i);
+    }
+    return $s . '</g></svg>';
+}
+
+/** Student project: three model icons (no metrics until the owner confirms them). */
+function models_diagram(): string
+{
+    $m = [
+        ['Linear Regression', '<path class="ax" d="M6 40h40M6 40V6"/><circle cx="12" cy="32" r="2"/><circle cx="18" cy="30" r="2"/><circle cx="24" cy="24" r="2"/><circle cx="31" cy="20" r="2"/><circle cx="38" cy="13" r="2"/><path class="draw" pathLength="1" d="M8 36L44 9"/>'],
+        ['Decision Tree', '<path class="draw" pathLength="1" d="M26 8v9M26 17H13v9M26 17h13v9M13 26H7v9M13 26h6v9"/><rect x="21" y="4" width="10" height="6" rx="2"/><circle cx="7" cy="38" r="2.4"/><circle cx="19" cy="38" r="2.4"/><circle cx="39" cy="29" r="2.4"/>'],
+        ['KNN', '<circle class="draw" pathLength="1" cx="26" cy="24" r="13"/><circle class="q" cx="26" cy="24" r="2.6"/><circle cx="18" cy="18" r="2"/><circle cx="32" cy="16" r="2"/><circle cx="31" cy="31" r="2"/><circle cx="8" cy="38" r="2"/><circle cx="44" cy="8" r="2"/><circle cx="44" cy="40" r="2"/>'],
+    ];
+    $h = '<figure class="diagram models-fig"><ul class="models">';
+    foreach ($m as $i => [$name, $svg]) {
+        $h .= '<li style="--i:' . $i . '"><svg viewBox="0 0 52 46" aria-hidden="true">' . $svg . '</svg><span>' . e($name) . '</span></li>';
+    }
+    return $h . '</ul><figcaption><strong>' . e(t('projects.models_title')) . '.</strong> ' . e(t('projects.models_desc')) . '</figcaption></figure>';
+}
+
+/** "How a model learns": six steps; the training step carries a small loss curve (shape only). */
+function ml_steps(): string
+{
+    $ico = [1 => 'data', 2 => 'features', 3 => 'split', 5 => 'eval', 6 => 'predict'];
+    $h = '<ol class="ml-steps" data-steps>';
+    for ($i = 1; $i <= 6; $i++) {
+        $vis = $i === 4
+            ? '<svg class="loss" viewBox="0 0 120 60" role="img" aria-label="' . e(t('learn.loss_desc')) . '"><path class="ax" d="M8 4v48h108"/>'
+              . '<path class="curve" pathLength="1" d="M10 8C22 30 30 38 44 42S80 48 114 49"/><text x="12" y="10">' . e(t('learn.loss')) . '</text>'
+              . '<text x="114" y="59" text-anchor="end">' . e(t('learn.epochs')) . '</text></svg>'
+            : diag_icon($ico[$i]);
+        $h .= '<li style="--i:' . ($i - 1) . '"><span class="step-n">0' . $i . '</span>' . $vis
+            . '<h3>' . e(t('learn.s' . $i)) . '</h3><p>' . e(t('learn.s' . $i . '_text')) . '</p></li>';
+    }
+    return $h . '</ol>';
+}
+
+/**
+ * Toy 2-D scatter for the nearest-centroid demo: 36 generated points (12 per class), deterministic
+ * (fixed-seed LCG), data units 0–10. Rendered server-side so it is visible without JS.
+ */
+function ml_scatter(): string
+{
+    $seed = 7;
+    $rnd = function () use (&$seed): float { $seed = ($seed * 1103515245 + 12345) % 2147483648; return $seed / 2147483648; };
+    $centres = [[2.6, 7.0], [7.2, 7.4], [5.0, 2.6]];
+    $W = 400; $H = 300; $P = 34;                       // plot box: x 34..390, y 10..266
+    $sx = fn($x) => round($P + $x / 10 * ($W - $P - 10), 1);
+    $sy = fn($y) => round(10 + (10 - $y) / 10 * ($H - $P - 10), 1);
+    $classes = explode('|', t('learn.classes'));
+    $s = '<svg class="scatter" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-labelledby="sc-t sc-d" data-box="' . $P . ',10,' . ($W - 10) . ',' . ($H - $P) . '">'
+        . '<title id="sc-t">' . e(t('learn.try_title')) . '</title><desc id="sc-d">' . e(t('learn.scatter_desc')) . '</desc>'
+        . '<rect class="plot" x="' . $P . '" y="10" width="' . ($W - $P - 10) . '" height="' . ($H - $P - 10) . '"/>'
+        . '<g class="regions"></g><g class="bounds"></g>'
+        . '<text class="lbl" x="' . (($W + $P) / 2) . '" y="' . ($H - 10) . '" text-anchor="middle">' . e(t('learn.x')) . '</text>'
+        . '<text class="lbl" transform="translate(14 ' . (($H - $P) / 2) . ') rotate(-90)" text-anchor="middle">' . e(t('learn.y')) . '</text><g class="pts">';
+    $n = 0;
+    foreach ($centres as $c => [$cx, $cy]) {
+        for ($k = 0; $k < 12; $k++) {
+            $a = $rnd() * 6.2832; $r = 0.4 + $rnd() * 1.5;
+            $x = max(0.3, min(9.7, $cx + cos($a) * $r)); $y = max(0.3, min(9.7, $cy + sin($a) * $r));
+            $s .= sprintf('<use href="#mk%d" class="pt c%d" x="%s" y="%s" data-x="%s" data-y="%s" data-c="%d" style="--i:%d"/>',
+                $c, $c, $sx($x), $sy($y), round($x, 2), round($y, 2), $c, $n++);
+        }
+    }
+    $s .= '</g><g class="added"></g><g class="cents"></g><defs>'
+        . '<circle id="mk0" r="5"/><rect id="mk1" x="-4.5" y="-4.5" width="9" height="9" rx="1.5"/><path id="mk2" d="M0-6L5.5 4H-5.5Z"/></defs></svg>';
+    $legend = '<ul class="legend">';
+    foreach ($classes as $c => $name) {
+        $legend .= '<li><svg viewBox="-7 -7 14 14" aria-hidden="true"><use href="#mk' . $c . '" class="pt c' . $c . '"/></svg>' . e($name) . '</li>';
+    }
+    return $s . $legend . '</ul>';
+}
