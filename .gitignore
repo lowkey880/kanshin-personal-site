@@ -15,3 +15,6 @@ release/
 
 # Submission files (PDFs, demo copy with the final hash) are e-mailed, not committed
 submission/
+
+# Owner inputs for the submission (screenshots, drafts) - never committed
+live-input/

@@ -83,6 +83,21 @@ def main() -> int:
         if p.exists():
             shots_html += f'<figure><img src="file://{p}" alt="{html.escape(cap)}"><figcaption>{html.escape(cap)}</figcaption></figure>'
 
+    live_caps = [
+        "Home (ru), https://arseniykanshin.free.je",
+        "Subjects with illustrations (ru), /subjects.php",
+        "Interests → Sport (ru), /interests.php#sport",
+        "Interests → Travel globe (ru), /interests.php#travel",
+        "Projects & Activities (ru), /projects.php",
+        "Plans (ru), /plans.php",
+        "Contact (ru), /contact.php - mailto form, copy-email button",
+    ]
+    live_html = ""
+    for i, cap in enumerate(live_caps, 1):
+        p = shots / f"live-{i}.jpg"
+        if p.exists():
+            live_html += f'<figure><img src="file://{p}" alt="{html.escape(cap)}"><figcaption>{html.escape(cap)}</figcaption></figure>'
+
     launch = f"""
 <table>
 <tr><th>Public HTTPS URL (graded)</th><td>https://arseniykanshin.free.je (InfinityFree free subdomain)</td></tr>
@@ -99,12 +114,21 @@ def main() -> int:
 canonical/hreflang links on <code>https://arseniykanshin.free.je</code>. The Docker image passed the same sweep
 (<code>SWEEP_HTTPS=1</code>) plus header checks (CSP, X-Frame-Options, nosniff, Referrer-Policy, HSTS) and
 403/404 for <code>lib/</code>, <code>partials/</code>, <code>content/</code>, <code>i18n/</code>, <code>config.php</code>.</p>
-<h3>Screenshots of the release build</h3>
+<h3>Live site (owner's screenshots, Safari on macOS, 2026-12-06 23:10–23:11)</h3>
+<p>The address bar shows the public HTTPS URL on every screenshot.</p>
+<div class="shots">{live_html}</div>
+<h3>Live checks (2026-12-06, headless Chrome against the public URL)</h3>
+<ul>
+<li>First visit without cookies: <code>&lt;html lang="kk" data-theme="light"&gt;</code> - Kazakh and light theme.</li>
+<li>About (ru), Subjects (en), Interests, Projects &amp; Activities, Plans, Contact load with the right title; the language choice is remembered between pages; <code>/journey.php</code> redirects to About &amp; Journey.</li>
+<li><code>/login.php</code>, <code>/private.php</code>, <code>/config.php</code>, <code>/lib/security.php</code>, <code>/content/photos.json</code>, <code>/i18n/kk.json</code> → 404 page; no source or JSON shown.</li>
+<li>No <code>TODO_</code> markers and no PHP warnings in any checked page.</li>
+<li>Defect D-015: right after DNS started resolving the URL returned an empty reply; it answered later the same evening without changes to the release.</li>
+</ul>
+<div class="todo-box"><b>Not yet verified on the live URL (T-20, owner):</b> HTTP→HTTPS redirect (the InfinityFree
+anti-bot page answers first), the contact form opening the e-mail app, phone width (360 px), browser console without errors.</div>
+<h3>Screenshots of the release build (local, production mode, before upload)</h3>
 <div class="shots">{shots_html}</div>
-<div class="todo-box"><b>To be added by the owner after upload:</b> screenshots of the live URL
-(address bar visible) in kk/ru/en on desktop and phone, and the results of the live checklist (T-20):
-HTTP→HTTPS redirect, every page and language, contact form opens the email app, <code>/login.php</code> → 404,
-<code>/config.php</code> and <code>/lib/</code> not readable, no console errors.</div>
 """
 
     reflection = """
