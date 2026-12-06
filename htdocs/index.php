@@ -30,7 +30,6 @@ include ROOT . '/partials/head.php';
     <div class="hero-photo" data-reveal style="--i:1">
       <div data-parallax="0.05">
         <div class="portrait landscape"><?= picture('san-francisco-golden-gate', '(max-width: 900px) 92vw, 600px', true) ?></div>
-        <span class="glass-badge"><?= icon('pin') ?><?= e(t('home.photo_place')) ?></span>
       </div>
     </div>
   </div>

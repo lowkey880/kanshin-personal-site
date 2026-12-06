@@ -52,7 +52,7 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .js [data-reveal], .js .hero h1 .line > span, .js .bar .fill, .js .chart .radar-poly { opacity: 1 !important; transform: none !important; }
   .js .ornament path, .js .chart .line, .js .chart .area-line { stroke-dashoffset: 0 !important; }
   .preloader, .glow { display: none !important; }
-  .blobs i, .glass-badge { animation: none !important; }
+  .blobs i { animation: none !important; }
   .role-line .caret { display: none; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }

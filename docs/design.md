@@ -40,7 +40,7 @@ links do not fit on one line (long Kazakh labels).
 │  Arseniy                                     │ Golden Gate photo 4:3,  │ │
 │  Kanshin  (huge, letter reveal)              │ radius 28, blue glow,   │ │
 │  ML enthusiast|   (typed, 2 s pause)         │ parallax                │ │
-│  Short intro paragraph …                     │ (📍 San Francisco) glass│ │
+│  Short intro paragraph …                     │                         │ │
 │  [ About me → ]  [ Projects ]                └─────────────────────────┘ │
 │  (● Currently studying Machine Learning)  chip                           │
 ├──────────────────────── light-blue band ─────────────────────────────────┤
@@ -69,7 +69,7 @@ counters (2 · 3680 · 3 · 11) in a 2 × 2 grid under it. Plans: "Now" card fir
 ├──────────────────────────┤
 │ ┌──────────────────────┐ │
 │ │ Golden Gate 4:3      │ │
-│ │ (📍 San Francisco)   │ │
+│ │                      │ │
 │ └──────────────────────┘ │
 │ 01 — HELLO               │
 │ Arseniy                  │
