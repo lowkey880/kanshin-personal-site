@@ -2,9 +2,9 @@ Software Engineering - TSIS #01 - Kanshin Arseniy
 
 Public HTTPS URL : TODO_FILL — Render URL, https://<name>.onrender.com (primary)
 Secondary URL    : https://arseniykanshin.free.je (InfinityFree, course host)
-Final commit     : TODO_FILL (git rev-parse --short HEAD) / tag v1.0
+Final commit     : tag v1.0 (git rev-list -n 1 v1.0)
 Launch date      : 2026-12-06
-Repository       : TODO_FILL (public GitHub repo)
+Repository       : https://github.com/lowkey880/kanshin-personal-site
 Vibe-coding tool : Claude Code (VS Code extension), models Claude Opus 5.5 / Sonnet 5.5
 
 Login / test credentials: none needed — the site has no login (authentication descoped 2026-12-06).
