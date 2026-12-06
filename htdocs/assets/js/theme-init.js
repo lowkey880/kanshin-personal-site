@@ -3,9 +3,7 @@
   var d = document.documentElement;
   var t = null;
   try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') {
-    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
+  if (t !== 'light' && t !== 'dark') t = 'light'; // first visit: light theme (owner decision 2026-12-06)
   d.setAttribute('data-theme', t);
   d.classList.add('js');
   // Burger menu below 1280px from the first paint (ui.js re-checks whether the links fit).

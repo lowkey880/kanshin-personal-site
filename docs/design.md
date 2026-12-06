@@ -199,7 +199,7 @@ returns to the button). Command palette offers keyboard navigation to every page
 ### Language-switching mechanism
 
 1. `lib/i18n.php` resolves the language in order: `?lang=` (kk|ru|en, whitelist) →
-   `lang` cookie → `Accept-Language` header → `en`.
+   `lang` cookie → `kk` (first visit always opens in Kazakh; owner decision 2026-12-06).
 2. When `?lang=` is present, the server sets the `lang` cookie (1 year, `SameSite=Lax`),
    so the choice persists across pages without query strings.
 3. The page is rendered with `<html lang="…">`, localised `<title>`, meta description,

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Language handling (see docs/design.md §3 "Language-switching mechanism").
- * Order: ?lang= → cookie "lang" → Accept-Language → en.
+ * Order: ?lang= → cookie "lang" → kk (default for first visits).
  */
 
 const LANGS = ['kk', 'ru', 'en'];
@@ -20,15 +20,8 @@ function detect_lang(): string
     if (is_string($c) && in_array($c, LANGS, true)) {
         return $c;
     }
-    $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
-    // Pick the first supported language in the visitor's preference order.
-    foreach (explode(',', $accept) as $part) {
-        $code = substr(trim(explode(';', $part)[0]), 0, 2);
-        if (in_array($code, LANGS, true)) {
-            return $code;
-        }
-    }
-    return 'en';
+    // First visit (no ?lang=, no cookie): Kazakh, whatever the browser language (owner decision 2026-12-06).
+    return 'kk';
 }
 
 function i18n_init(): void

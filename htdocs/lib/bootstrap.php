@@ -69,5 +69,5 @@ function page_start(string $page): void
     send_security_headers();
     header('Content-Type: text/html; charset=utf-8');
     header('Content-Language: ' . LANG);
-    header('Vary: Cookie, Accept-Language');
+    header('Vary: Cookie');
 }

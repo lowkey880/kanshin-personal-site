@@ -31,7 +31,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-01 | Home page shows a short introduction, the hero photo (Golden Gate, owner decision 2026-12-05), a clearly visible language selector and navigation cards (icon + one-line description) to every public page, Interests included (iteration 3, 2026-12-06). | Must |
-| FR-02 | Every page offers switching between Kazakh, Russian and English; the switch keeps the current page and scroll position and the choice is remembered (cookie + localStorage; `?lang=`; browser default on first visit). | Must |
+| FR-02 | Every page offers switching between Kazakh, Russian and English; the switch keeps the current page and scroll position and the choice is remembered (cookie + localStorage; `?lang=`; first visit always opens in Kazakh). | Must |
 | FR-03 | "About & Journey" page (`about.php`): intro (2 paragraphs, ML/AI/data science first; sport paragraph removed by owner 2026-12-06), Quick facts, "In numbers" counters, then a vertical timeline that draws itself on scroll: Gymnasium No. 73 (Almaty, 2013–2024; UNT without score; portrait "Me in 11th grade" with lightbox) → KBTU, Computing and Software Engineering, 3rd year (favourite subjects, link to Subjects) → next (ML/AI/data science, Talgar Peak, next half marathon; link to Plans). Old `journey.php` redirects (301) to `about.php#journey`. | Must |
 | FR-04 | Subjects page lists favourite completed/ongoing KBTU subjects with an honest 1–2 line description each; each row (card) carries a small decorative looping SVG illustration of the subject (aria-hidden; plays only in view; static under reduced motion). | Must |
 | FR-05 | Interests page groups hobbies in tabs (Sport / Code / Mountains / Movies / Travel); the Code tab states that the owner solves problems on Codeforces (no link, no rating, no numbers) and shows self-assessed skills and weekly-time charts labelled as drafts. Travel tab: animated orthographic globe (arcs from Almaty, plane, drag to rotate) with an equivalent button list, a destination card and a photo gallery with lightbox; counts recomputed from data. | Must |
@@ -41,7 +41,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | FR-09 | Contact page offers a form (name, email, message) with client- and server-side validation in the current language, a honeypot, CSRF protection, storage of messages in the database, a copy-email button, a mailto fallback and a short privacy statement. | Must |
 | FR-10 | The owner and invited viewers can log in and log out; there is no public registration. | Should |
 | FR-11 | A Private page shows private photos (served only through `gallery.php` after a session check) and, for the owner, received contact messages. | Should |
-| FR-12 | Visitors can toggle light/dark theme; the choice persists across pages and visits. | Should |
+| FR-12 | Visitors can toggle light/dark theme; the choice persists across pages and visits; first visit always opens in the light theme. | Should |
 | FR-13 | A command palette (`/` or `Ctrl/⌘+K`) lets visitors jump to pages and switch language or theme. | Could |
 | FR-14 | Content (texts, lists, photos, chart data) is stored in JSON files; an item containing `TODO_FILL` or `TODO_VERIFY` is hidden on the live site. | Must |
 

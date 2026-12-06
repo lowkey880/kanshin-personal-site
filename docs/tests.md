@@ -58,6 +58,7 @@ Automated = script in `tools/`; Manual = performed in a browser; Deployed = on t
 | T-50 | Screenshot | Subjects with reduced motion | Chrome `--force-prefers-reduced-motion`, 1280 px | Static final frame of every illustration (separated classes, class diagram, tree, transformed grid with matrix, rendered page, Accepted); no movement | NFR-03 | PASS | headless screenshot |
 | T-51 | Screenshot + manual | Subjects mobile layout | 500 px headless; 360 px in DevTools | Animation below the text, max 260 px wide, no horizontal scroll, labels readable | NFR-01 | PASS (500 px) / PENDING (360 px) | |
 | T-52 | Screenshot + manual | KBTU photo and marathon goal | about.php ×3 langs at 1280/500 px; click the KBTU photo; plans.php → "Run the Almaty Marathon" card | Landscape photo shown uncropped (own aspect ratio) with caption, opens in lightbox; Plans card opens Interests on the Sport tab | FR-03, FR-08 | PASS (screenshots) / PENDING (lightbox, tab) | |
+| T-53 | Auto + manual | First visit: Kazakh + light theme | `curl -H 'Accept-Language: en-US' /` without cookie; private window with OS dark mode | `<html lang="kk">` regardless of browser language; light theme until the visitor toggles it; a saved choice (cookie `lang`, `localStorage.theme`) still wins | FR-02, FR-12 | PASS (curl) / PENDING (theme, manual) | |
 
 ## Manual user testing with another person (required)
 | Tester (initials only) | Date | Device/browser | Tasks given | Observations / defects | Fixed? |
