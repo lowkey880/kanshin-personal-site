@@ -2,16 +2,13 @@
 """Turn a source photo into responsive, metadata-free WebP + JPG files.
 
 Usage:
-    python3 tools/make_images.py photos-incoming/portrait-main.jpg portrait-main public
-    python3 tools/make_images.py photos-incoming/summit.jpg big-almaty-peak-3680 private
+    python3 tools/make_images.py photos-incoming/portrait-main.jpg portrait-main [public]
 
 Output (480 / 960 / 1600 px wide, never upscaled):
-    public  → htdocs/assets/img/public/<id>-<w>.webp|jpg
-    private → htdocs/private_store/<id>-<w>.webp|jpg   (git-ignored, served by gallery.php)
+    htdocs/assets/img/public/<id>-<w>.webp|jpg   (all photos are public; there is no private area)
 
 Re-encoding drops EXIF/GPS (Pillow does not copy metadata unless asked). If the id is
-not yet in the manifest (public: htdocs/content/photos.json,
-private: htdocs/private_store/photos.private.json, git-ignored so private captions never reach the repo) a manifest entry with TODO_FILL captions is added.
+not yet in htdocs/content/photos.json, a manifest entry with TODO_FILL captions is added.
 Requires Pillow:  pip install pillow
 """
 import json
@@ -23,15 +20,14 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = (480, 960, 1600)
 PUBLIC_MANIFEST = ROOT / "htdocs" / "content" / "photos.json"
-PRIVATE_MANIFEST = ROOT / "htdocs" / "private_store" / "photos.private.json"  # git-ignored, denied by .htaccess
 
 
 def main() -> int:
-    if len(sys.argv) != 4 or sys.argv[3] not in ("public", "private"):
+    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] != "public"):
         print(__doc__)
         return 2
-    src, pid, vis = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-    out_dir = ROOT / "htdocs" / ("assets/img/public" if vis == "public" else "private_store")
+    src, pid, vis = Path(sys.argv[1]), sys.argv[2], "public"
+    out_dir = ROOT / "htdocs" / "assets/img/public"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")  # apply rotation, then drop EXIF
@@ -48,7 +44,7 @@ def main() -> int:
         made.append(w)
     print(f"{pid}: {w0}x{h0} → widths {made} in {out_dir.relative_to(ROOT)}")
 
-    MANIFEST = PUBLIC_MANIFEST if vis == "public" else PRIVATE_MANIFEST
+    MANIFEST = PUBLIC_MANIFEST
     data = json.loads(MANIFEST.read_text("utf-8")) if MANIFEST.exists() else {"photos": []}
     entry = next((p for p in data["photos"] if p["id"] == pid), None)
     todo = {"en": "TODO_FILL", "ru": "TODO_FILL", "kk": "TODO_FILL"}

@@ -1,50 +1,42 @@
-%% Component diagram of the personal website
+%% Component diagram of the personal website (authentication and database removed 2026-12-06)
 flowchart TB
   subgraph Client["Browser"]
     HTML[Server-rendered HTML]
     CSS[assets/css: tokens, base, components, motion]
-    JS[assets/js/main.js ES modules:<br/>theme · nav · lang · reveal · tabs ·<br/>charts · palette · form · lightbox · fx]
+    JS[assets/js/main.js ES modules:<br/>theme · nav · lang · reveal · tabs · charts · palette ·<br/>form → mailto · lightbox · projects · travel globe · subjects]
+    Vendor[assets/vendor: d3-geo, d3-array, topojson-client, land-110m — self-hosted]
+    Mail[Visitor's email app]
   end
 
-  subgraph Server["InfinityFree htdocs (Apache + PHP 8)"]
-    Pages[Pages: index, about, journey, subjects,<br/>interests, projects, activities, plans, contact]
-    AuthPages[login · logout · private]
-    Gallery[gallery.php image endpoint]
+  subgraph Server["InfinityFree htdocs (Apache + PHP 8, no database)"]
+    Pages[Pages: index, about, subjects, interests,<br/>projects, plans, contact, 404]
+    Redirects[journey.php · activities.php → 301]
     subgraph Partials["partials/"]
       Head[head.php]
       Header[header.php]
       Footer[footer.php]
-      Comp[components.php]
+      Comp[components.php: SVG diagrams, cards, picture]
+      LB[lightbox.php]
     end
     subgraph Lib["lib/"]
       Boot[bootstrap.php]
       I18n[i18n.php]
       Content[content.php]
-      Charts[charts.php]
-      Sec[security.php: headers, CSRF]
-      Auth[auth.php: sessions, login, rate limit]
-      DB[db.php: PDO]
+      Sec[security.php: escaping, security headers]
     end
     Data[(i18n/*.json, content/*.json, photos.json)]
-    Store[(private_store/ deny-all)]
-    Cfg[[config.php — secrets, git-ignored]]
+    Img[(assets/img/public: WebP + JPG srcset)]
+    Cfg[[config.php — env + site_url, git-ignored]]
   end
-
-  MySQL[(MySQL: users, login_attempts, messages)]
 
   HTML --> CSS
   HTML --> JS
+  JS --> Vendor
+  JS -- contact form: mailto --> Mail
   Pages --> Boot
-  AuthPages --> Boot
-  Gallery --> Boot
   Pages --> Partials
-  AuthPages --> Partials
   Boot --> I18n --> Data
   Boot --> Content --> Data
   Boot --> Sec
   Boot --> Cfg
-  Pages --> Charts
-  AuthPages --> Auth --> DB --> MySQL
-  Pages -- contact form --> DB
-  Gallery --> Auth
-  Gallery --> Store
+  Pages --> Img

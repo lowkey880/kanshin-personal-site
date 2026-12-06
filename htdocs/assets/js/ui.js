@@ -84,7 +84,7 @@ export function initUI(cfg) {
     navLine.style.transform = `translateX(${a.parentElement.offsetLeft + pad}px)`;
     navLine.style.opacity = '1';
   };
-  nav?.querySelectorAll('li:not(.nav-auth) > a').forEach((a) => {
+  nav?.querySelectorAll('li > a').forEach((a) => {
     a.addEventListener('pointerenter', () => line(a));
     a.addEventListener('focus', () => line(a));
   });

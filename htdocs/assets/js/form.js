@@ -1,3 +1,6 @@
+/* Contact form: client-side validation with kk/ru/en messages, then the visitor's own email app
+   opens with a pre-filled message (mailto:). No server storage, no database. The server repeats
+   the same validation for visitors without JavaScript (contact.php). */
 import { RM } from './ui.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -11,7 +14,6 @@ export function initForm() {
   const form = document.querySelector('form[data-contact]');
   if (!form) return;
   const status = form.querySelector('.form-status');
-  const btn = form.querySelector('button[type="submit"]');
 
   const setErr = (name, msg) => {
     const f = form.querySelector(`[data-field="${name}"]`);
@@ -23,9 +25,11 @@ export function initForm() {
   };
   const show = (kind, msg) => { status.className = 'form-status notice ' + kind; status.textContent = msg; status.hidden = false; };
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     status.hidden = true;
+    // Honeypot filled → bot: do nothing visible.
+    if (form.elements.website.value.trim() !== '') { show('ok', form.dataset.success); return; }
     let first = null;
     for (const name in RULES) {
       const input = form.elements[name];
@@ -35,21 +39,11 @@ export function initForm() {
     }
     if (first) { show('bad', form.dataset.errSummary); first.focus(); return; }
 
-    btn.disabled = true;
-    const label = btn.textContent;
-    btn.textContent = form.dataset.sending;
-    try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      const j = await r.json();
-      if (j.ok) { form.reset(); show('ok', form.dataset.success); }
-      else if (j.errors) {
-        for (const k in j.errors) {
-          if (k === 'csrf' || k === 'rate' || k === 'unavailable') show('bad', form.dataset['err' + k[0].toUpperCase() + k.slice(1)]);
-          else setErr(k, form.dataset['err' + k[0].toUpperCase() + k.slice(1)]);
-        }
-      } else show('bad', form.dataset.errUnavailable);
-    } catch (err) { show('bad', form.dataset.errUnavailable); }
-    btn.disabled = false;
-    btn.textContent = label;
+    const v = (n) => form.elements[n].value.trim();
+    const to = [...(document.querySelector('[data-email-rev]')?.dataset.emailRev || '')].reverse().join('');
+    const subject = form.dataset.subject.replace('{name}', v('name'));
+    const body = `${v('message')}\n\n— ${v('name')} <${v('email')}>`;
+    show('ok', form.dataset.success);
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

@@ -13,7 +13,7 @@ export function initReveal() {
 
   // Photos: grayscale → colour while in view on touch devices (no hover).
   if (matchMedia('(hover: none)').matches) {
-    const photos = document.querySelectorAll('.portrait, .project-img, .polaroid');
+    const photos = document.querySelectorAll('.portrait, .project-img');
     if (!('IntersectionObserver' in window)) {
       photos.forEach((p) => p.classList.add('in-color'));
     } else {

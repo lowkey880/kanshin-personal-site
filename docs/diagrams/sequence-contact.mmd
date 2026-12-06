@@ -1,0 +1,21 @@
+%% Sequence diagram: contact form (no database, no login; since 2026-12-06)
+sequenceDiagram
+  autonumber
+  actor V as Visitor (browser)
+  participant P as contact.php
+  participant J as assets/js/form.js
+  participant M as Visitor's email app
+
+  V->>P: GET /contact.php (cookie lang=kk|ru|en, else kk)
+  P-->>V: HTML in the visitor's language + security headers (CSP 'self')
+  V->>J: Submit form (name, email, message, hidden honeypot)
+  alt honeypot filled (bot)
+    J-->>V: neutral success text, nothing prepared
+  else invalid input
+    J-->>V: per-field errors in kk/ru/en (aria-invalid, focus first error)
+  else valid input
+    J->>M: location = mailto:owner?subject=…&body=… (rawurlencoded)
+    J-->>V: hint "your email app is opening"
+    M-->>V: pre-filled draft — the visitor presses Send
+  end
+  Note over V,P: Without JavaScript the browser POSTs to contact.php, which runs the same validation<br/>and answers with the errors or an "Open in email app" mailto link. Nothing is stored.

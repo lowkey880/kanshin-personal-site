@@ -22,15 +22,12 @@ flowchart TD
   OLD["/activities.php (old URL)"] -. 301 .-> P
   H --> PL["Plans<br/>Now (first) · goal"]
   H --> C[Contact + privacy statement]
-  C -. footer / lock icon .-> L[Login]
-  L --> PR[Private — gallery, messages]
-  PR --> G[(gallery.php — image endpoint)]
-  PR --> LO[Logout]
+  OLDA["/login.php · /logout.php · /private.php · /gallery.php (removed 2026-12-06)"] -. 404 .-> E[404 page]
 ```
 
 Every page carries the same header (logo, navigation, KK/RU/EN switch, theme toggle,
-command-palette button, lock icon for login/logout) and footer (ornament line, contact link,
-privacy note, login link). Navigation collapses to a burger below 1280 px or whenever the
+command-palette button) and footer (ornament line, contact link, privacy note,
+back-to-top). The lock icon and login link were removed with authentication (D-16). Navigation collapses to a burger below 1280 px or whenever the
 links do not fit on one line (long Kazakh labels).
 
 ## 2. Low-fidelity wireframes
@@ -61,7 +58,7 @@ links do not fit on one line (long Kazakh labels).
 │ │Activities│ │          │ │          │                                    │
 │ └──────────┘ └──────────┘ └──────────┘ └──────────┘                      │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ ~~~~ ornament ~~~~  footer: © 2026 · Privacy · Contact · Login           │
+│ ~~~~ ornament ~~~~  footer: © 2026 · Privacy · Contact · Top             │
 └──────────────────────────────────────────────────────────────────────────┘
 Tablet (768 px): Next grid 2 columns. About: Quick facts card, then "In numbers"
 counters (2 · 3 · 11; the 3680 m counter was removed by the owner 2026-12-06) in one row of 3 under it. Plans: "Now" card first, goal below.
@@ -93,8 +90,8 @@ counters (2 · 3 · 11; the 3680 m counter was removed by the owner 2026-12-06) 
 │ └──── … 6 cards ───────┘ │
 │ footer                   │
 └──────────────────────────┘
-☰ opens a full-screen panel sliding down: page list (staggered), login/logout link,
-Esc / ✕ closes. Search and lock buttons move into the panel below 480 px.
+☰ opens a full-screen panel sliding down: page list (staggered),
+Esc / ✕ closes. The search button moves into the panel below 480 px.
 ```
 
 ### Iteration 1 (superseded 2026-12-06, kept for the report)
@@ -123,7 +120,7 @@ long; the "explore" cards were empty (title + arrow only).
 │ └────────┘ └────────┘ └────────┘ └────────┘                              │
 │ 03 ─ now   ┌ Currently studying Machine Learning … ┐   counters 2 · 3680  │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ footer: © 2026 · Contact · Privacy · Login                               │
+│ footer: © 2026 · Contact · Privacy · Top                                 │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -167,18 +164,17 @@ enhances it progressively (the site is fully readable with JS disabled).
 ```
 Browser ──HTTPS──► Apache (InfinityFree) ──► page.php
                                                │ require lib/bootstrap.php
-                                               │   ├─ config.php (secrets, git-ignored)
+                                               │   ├─ config.php (env + site_url, git-ignored)
                                                │   ├─ lib/i18n.php   → i18n/{lang}.json
                                                │   ├─ lib/content.php→ content/*.json
-                                               │   ├─ lib/auth.php   → lib/db.php (PDO → MySQL)
-                                               │   └─ lib/security.php (headers, CSRF)
+                                               │   └─ lib/security.php (escaping, security headers)
                                                └ partials/head.php, header.php, footer.php
 assets/js/main.js (ES modules) → theme, nav, reveal, tabs, charts, palette, form, lightbox
-gallery.php → session check → private_store/<file> (deny-all .htaccess)
+contact form → validation (JS + PHP) → mailto: in the visitor's own email app (no DB)
 ```
 
 See `docs/diagrams/components.mmd` (component diagram) and
-`docs/diagrams/sequence-login-gallery.mmd` (sequence diagram), `docs/diagrams/use-case.mmd`.
+`docs/diagrams/sequence-contact.mmd` (sequence diagram), `docs/diagrams/use-case.mmd`.
 
 ### Page / component structure
 
@@ -186,7 +182,7 @@ See `docs/diagrams/components.mmd` (component diagram) and
 |---|---|---|
 | Pages | `htdocs/*.php` | Declare page id, read content, render sections |
 | Partials | `partials/head.php`, `header.php`, `footer.php`, `components.php` | Shared markup, reusable render helpers (section heading, ornament, picture, cards) |
-| Libraries | `lib/bootstrap.php`, `i18n.php`, `content.php`, `db.php`, `auth.php`, `security.php`, `charts.php` | Language, content loading, DB, sessions, CSRF, rate limit, SVG chart rendering |
+| Libraries | `lib/bootstrap.php`, `i18n.php`, `content.php`, `security.php` | Language, content loading, escaping, security headers |
 | Data | `i18n/*.json`, `content/*.json` | All text and data |
 | Client | `assets/js/*.js`, `assets/css/*.css` | Progressive enhancement, design tokens, motion |
 
@@ -215,11 +211,10 @@ returns to the button). Command palette offers keyboard navigation to every page
 | Data | Storage | Reason |
 |---|---|---|
 | UI strings, content, chart data, photo manifest | JSON files in repo | Editable without code, versioned in git, no DB needed for public pages |
-| Users, login attempts, contact messages | MySQL (InfinityFree), PDO | Needs server-side integrity and secrecy |
+| Contact messages | Not stored — the visitor's email app sends them (`mailto:`) | No database, no personal data on the server (D-16) |
 | Language / theme preference | Cookie `lang` + `localStorage` (`theme`, `lang`) | No account needed |
-| Session | PHP session (server files) + `HttpOnly` cookie | Standard, no JWT complexity |
-| Private photos | `private_store/` with deny-all `.htaccess`, served by `gallery.php` | Access control enforced on every request |
-| Secrets | `config.php` (git-ignored) | Never in repo |
+| Photos | `assets/img/public/` only (all reviewed, EXIF stripped) | No private area since D-16 |
+| Config | `config.php` (git-ignored; only `env`, `site_url` — no secrets) | Different values locally and on the host |
 
 ## 4. Design decisions and trade-offs
 
@@ -250,9 +245,12 @@ partials).**
 **D-05 (withdrawn 2026-12-05) — Codeforces live rating chart.** Owner chose not to publish the handle or any
 rating numbers; the site makes no external API calls, which also lets the CSP use `connect-src 'self'`.
 
-**D-06 — Contact messages stored in MySQL instead of e-mail.**
-- *For:* InfinityFree free plan disables `mail()`; no third-party mail API keys needed.
-- *Against:* the owner must log in to read messages; no instant notification.
+**D-06 — Contact form opens a pre-filled e-mail (`mailto:`) instead of storing messages** (revised 2026-12-06;
+the first version stored messages in MySQL and needed the owner login to read them).
+- *For:* InfinityFree free plan disables `mail()`; no database, no personal data on the server, no spam
+  storage, nothing to secure; the visitor sees exactly what is sent.
+- *Against:* depends on the visitor having an email app configured (fallback: copy-email button);
+  the owner cannot see messages that were prepared but never sent.
 
 ## 5. Visual system ("Clean Sky", D-08)
 
@@ -360,7 +358,7 @@ Mobile (≤ 700 px): one column, the photo goes under the school text (max 260 p
 ```
 * The big portrait left the intro; the same photo now illustrates the school node ("Me in 11th grade"),
   in full colour, radius 20 px. It slides in with its node (`reveal.js` adds `.in`); a click opens the
-  shared lightbox (`partials/lightbox.php`, also used by `private.php`; prev/next hidden when the page
+  shared lightbox (`partials/lightbox.php`, used by the About timeline; prev/next hidden when the page
   has one photo). Reduced motion: shown in place, no slide.
 * The rail draws itself on scroll and nodes light up (existing `.timeline` logic, now on `about.php`).
 * UNT is mentioned without a score (grades are never published).
@@ -415,3 +413,13 @@ Competitive programming: generic terminal, Test 1…5 get check marks, "Accepted
 CSS keyframe loops are paused until the row is in view (IntersectionObserver) and pause again out of
 view; hover speeds the row up ×1.3 (`playbackRate`) and turns the card border blue. Reduced motion or
 no JS: static final frame of every illustration.
+
+### D-16 Authentication removed (2026-12-06)
+Owner decision: login, logout, the private gallery (`gallery.php`, `private_store/`), sessions, CSRF tokens,
+login rate limiting and the MySQL database were deleted. Authentication is optional in the assignment, and
+"cosmetic login pages without real access control receive no credit" — the real one worked, but it protected
+only three photos whose reviewed public versions were already on the site.
+- *For:* much smaller attack surface (no passwords, hashes, sessions or stored visitor data); deployment is just
+  uploading files (no DB import, no secrets); fewer things to test and explain.
+- *Against:* no place for truly private photos any more; the course's optional authentication criterion is
+  not demonstrated. Old URLs answer 404; security headers are unchanged.

@@ -3,7 +3,7 @@
 // built-in server ignores .htaccess. Usage: php -S localhost:8000 -t htdocs tools/router.php
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
 $docroot = $_SERVER['DOCUMENT_ROOT'];
-if (preg_match('#^/(private_store|lib|partials|content|i18n)(/|$)|^/config(\.example)?\.php$|/\.ht#', $path)) {
+if (preg_match('#^/(lib|partials|content|i18n)(/|$)|^/config(\.example)?\.php$|/\.ht#', $path)) {
     http_response_code(403);
     exit('Forbidden');
 }

@@ -11,8 +11,7 @@ define('ROOT', dirname(__DIR__));
 $cfgPath = ROOT . '/config.php';
 $GLOBALS['CONFIG'] = is_file($cfgPath)
     ? require $cfgPath
-    : ['env' => 'production', 'site_url' => '', 'db' => ['dsn' => ''], 'pepper' => '',
-       'private_dir' => ROOT . '/private_store', 'session_idle' => 1800, 'session_absolute' => 28800];
+    : ['env' => 'production', 'site_url' => ''];
 
 function cfg(string $key, $default = null)
 {
@@ -46,8 +45,6 @@ mb_internal_encoding('UTF-8');
 require ROOT . '/lib/security.php';
 require ROOT . '/lib/i18n.php';
 require ROOT . '/lib/content.php';
-require ROOT . '/lib/db.php';
-require ROOT . '/lib/auth.php';
 
 /**
  * Prepare a page: resolve language, send headers. $page is the page id used for
@@ -56,14 +53,9 @@ require ROOT . '/lib/auth.php';
 function page_start(string $page): void
 {
     $GLOBALS['PAGE'] = $page;
-    // Buffer the page so a stray notice can never "send headers" before the session cookie.
+    // Buffer the page so a stray notice can never "send headers" too early.
     if (ob_get_level() === 0) {
         ob_start();
-    }
-    // Resume an existing session BEFORE any output: header.php calls is_logged_in(), which
-    // needs session_start(). Anonymous visitors without the cookie get no session (no cookie set).
-    if (has_session_cookie()) {
-        session_boot();
     }
     i18n_init();
     send_security_headers();

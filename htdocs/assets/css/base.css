@@ -55,7 +55,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1.5px solid var(--accent); border-radius: 12px; font-family: var(--font-mono); font-weight: 500; font-size: .8rem; color: var(--accent-ink); background: var(--surface); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .brand:hover .brand-mark { transform: rotate(-6deg); box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 60%, transparent); }
 .main-nav { margin-left: auto; min-width: 0; }
-.nav-auth { display: none; }
 .main-nav ul { position: relative; display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
 .main-nav a { display: block; padding: 10px 9px; white-space: nowrap; text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--ink-2); position: relative; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--ink); }
@@ -72,7 +71,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 [data-theme="dark"] .theme-btn .moon { display: block; }
 .theme-btn svg { transition: transform var(--dur-2) var(--ease); }
 .theme-btn:active svg { transform: rotate(40deg) scale(.85); }
-.auth-btn.on { color: var(--accent-ink); border-color: var(--accent); }
 
 /* Language pill: light-blue track, solid accent indicator */
 .lang-switch { position: relative; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-blue); }
@@ -120,8 +118,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .nav-compact .main-nav a { font-size: clamp(1.6rem, 6vw, 2.2rem); font-family: var(--font-head); font-weight: 700; letter-spacing: -.03em; padding: 10px 4px; border-bottom: 1px solid var(--line); white-space: normal; }
 .nav-compact .main-nav a[aria-current="page"] { color: var(--accent-ink); }
 .nav-compact .header-tools { margin-left: auto; }
-.nav-compact .nav-auth { display: block; }
-.nav-compact .nav-auth a { font-size: 1.1rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); border-bottom: 0; margin-top: 16px; }
 @media (max-width: 1279px) { .nav-compact .brand-text { display: none; } }
 .nav-tight .brand-text { display: none; }
 /* Without JavaScript the burger cannot open: let the links wrap onto a second row instead. */
@@ -134,4 +130,4 @@ html:not(.js) .main-nav ul { flex-wrap: wrap; }
   .lang-switch .pill { width: 36px; }
   .brand-mark { width: 34px; height: 34px; }
 }
-@media (max-width: 480px) { .palette-btn, .auth-btn { display: none; } }
+@media (max-width: 480px) { .palette-btn { display: none; } }

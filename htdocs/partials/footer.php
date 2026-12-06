@@ -7,12 +7,6 @@
     <nav aria-label="<?= e(t('footer.privacy')) ?>">
       <a href="contact.php#privacy"><?= e(t('footer.privacy')) ?></a>
       <a href="contact.php"><?= e(t('nav.contact')) ?></a>
-      <?php if (is_logged_in()): ?>
-        <a href="private.php"><?= e(t('nav.private')) ?></a>
-        <a href="logout.php"><?= e(t('nav.logout')) ?></a>
-      <?php else: ?>
-        <a href="login.php"><?= e(t('nav.login')) ?></a>
-      <?php endif; ?>
       <a href="#main"><?= e(t('footer.top')) ?></a>
     </nav>
     </div>

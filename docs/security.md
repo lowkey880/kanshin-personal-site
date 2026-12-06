@@ -1,45 +1,51 @@
 # Security and threat model
 
+**Scope change 2026-12-06 (owner decision, D-16).** Authentication was optional in the assignment and has been
+removed together with the private gallery, sessions, CSRF tokens, login rate limiting and the MySQL database.
+Reasons: smaller attack surface (no passwords, password hashes, session cookies, stored messages or private files
+that could leak) and no private content remains on the site. The site is now a read-only, server-rendered
+PHP site plus one stateless form. The earlier threats T1–T5, T8 and T12 (brute force, user enumeration, session
+theft/fixation, CSRF, direct access to private photos, SQL injection, personal data in the database) no longer
+apply because the code paths they attacked do not exist; the old URLs `login.php`, `logout.php`, `private.php`,
+`gallery.php` and `private_store/` answer 404 (checked by `tools/sweep_pages.sh`).
+
 ## Assets
 | ID | Asset | Why it matters |
 |---|---|---|
-| A1 | Private photos (incl. bystanders in one photo) | Owner privacy, third-party privacy |
-| A2 | Owner/viewer accounts and password hashes | Gate to A1 and to messages |
-| A3 | Contact messages (visitor names, emails, text) | Visitors' personal data |
-| A4 | `config.php` (DB password, pepper) | Full DB access |
-| A5 | Site integrity / availability | Course submission, reputation |
+| A1 | Published content and photos (some with blurred bystanders) | Owner and third-party privacy; must stay truthful |
+| A2 | Source repository and deployment (`htdocs/` on InfinityFree) | Site integrity / defacement |
+| A3 | Owner's accounts (InfinityFree, e-mail, GitHub) | Whoever controls them controls the site |
+| A4 | Visitors who use the contact form | Their name / email / message must not be leaked or stored |
+| A5 | Availability | Course submission, reputation |
 
 ## Actors
-Anonymous visitor · curious/malicious visitor (scanner, bot, spammer) · invited viewer (trusted but may share or
-screenshot) · owner · hosting provider (out of scope). Not in scope: nation-state attackers, compromise of the
-InfinityFree platform itself.
+Anonymous visitor · curious/malicious visitor (scanner, bot, spammer) · owner · hosting provider (out of scope).
+Not in scope: nation-state attackers, compromise of the InfinityFree platform itself.
 
 ## Threats and mitigations (STRIDE-style)
 | ID | Threat | Mitigation | Implemented in |
 |---|---|---|---|
-| T1 | Guess/brute-force passwords | Argon2id/bcrypt; limit 5 failures/15 min per IP hash and 10 per username hash; lockout also refuses correct passwords; one generic error | `lib/auth.php` |
-| T2 | User enumeration | Same message and `password_verify` on a dummy hash for unknown users | `attempt_login()` |
-| T3 | Session theft / fixation | `HttpOnly`, `Secure`, `SameSite=Strict`, strict mode, `session_regenerate_id(true)` on login, idle 30 min / absolute 8 h timeouts, destroyed on logout | `lib/security.php`, `lib/auth.php` |
-| T4 | CSRF on login/contact | Per-session random token, `hash_equals`, `SameSite=Strict` | `csrf_*()` |
-| T5 | Direct URL access to private photos | `private_store/` has `Require all denied`; images only via `gallery.php` which re-checks the session; id/width/format whitelisted against manifest; `realpath` prefix check | `gallery.php` |
-| T6 | Leak via public repo / backups | `.gitignore` for config, private photos, incoming photos; `config.example.php` only | `.gitignore` |
+| T6 | Leak via public repo / backups | `.gitignore` for `config.php` and `photos-incoming/` (raw photos with EXIF / unblurred originals); `config.example.php` holds no secrets (none are needed any more) | `.gitignore` |
 | T7 | Info leak through content JSON / PHP sources | `Require all denied` in `content/`, `i18n/`, `lib/`, `partials/`; `config.php` denied; errors logged, not displayed | `.htaccess` files, `bootstrap.php` |
-| T8 | SQL injection | PDO prepared statements, emulation off | `lib/db.php`, all queries |
-| T9 | XSS | Output escaped with `e()`; CSP `script-src 'self'` (no inline scripts); `X-Content-Type-Options`; no user content rendered as HTML (`nl2br(e())` only) | all pages |
+| T9 | XSS | Every dynamic value escaped with `e()`; CSP `script-src 'self'` (no inline scripts); `X-Content-Type-Options: nosniff`; form input is never echoed unescaped | all pages |
 | T10 | Clickjacking | `frame-ancestors 'none'`, `X-Frame-Options: DENY` | `send_security_headers()` |
-| T11 | Contact-form spam | Honeypot, CSRF, 3 messages / 10 min per IP hash, length limits | `contact.php` |
-| T12 | Personal data in logs/DB | IP stored only as HMAC with secret pepper; messages deletable on request | `ip_hash()` |
+| T11 | Contact-form abuse (spam, header injection, oversized input) | Honeypot; length limits (name 2–80, email ≤ 254 + `FILTER_VALIDATE_EMAIL`, message 10–2000) checked in JS **and** on the server; the server sends no mail and stores nothing — it only builds a `mailto:` link with `rawurlencode`, so there is nothing to spam or inject into | `contact.php`, `assets/js/form.js` |
 | T13 | Downgrade / MITM | HTTPS redirect, HSTS | `.htaccess`, headers |
-| T14 | Email scraping | Address assembled in JS from a reversed string, not present in HTML | `components.php`, `ui.js` |
+| T14 | Email scraping | Address assembled in JS from a reversed string, not present in the HTML (no-JS visitors see it only after a valid form submission) | `components.php`, `ui.js`, `contact.php` |
 | T15 | Metadata leak from photos (EXIF/GPS) | Re-encode strips metadata (verified: empty EXIF) | `tools/make_images.py` |
+| T16 | Third-party code / tracking | No CDN, analytics or external fonts; self-hosted d3-geo family with licences; CSP `default-src 'self'`, `connect-src 'self'` | `security.php`, `check_links.py` |
+| T17 | Referrer leaks to external links | `Referrer-Policy: strict-origin-when-cross-origin`; external links `rel="noopener noreferrer"` | headers, templates |
+
+Security headers kept on every page: `Content-Security-Policy` (incl. `frame-ancestors 'none'`, `form-action 'self'`,
+`object-src 'none'`), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`,
+`Cross-Origin-Opener-Policy`, `Strict-Transport-Security` over HTTPS.
 
 ## Residual risks (accepted)
-- An invited viewer can screenshot or share private photos.
-- Free hosting: no WAF, shared IPs (IP-based limits may affect users behind the same NAT), possible downtime.
-- Password reset by e-mail is not offered (no outgoing mail on the free plan); the owner resets hashes manually.
-- Logout by GET (only ends the caller's own session).
-- Without 2FA on the site login; compensated by strong unique passwords and lockout.
+- Anyone can copy published photos — only photos the owner is comfortable publishing are on the site.
+- Free hosting: no WAF, possible downtime, anti-bot JS challenge for non-browser clients.
+- The contact form depends on the visitor having an email app; fallback is the copy-email button.
+- Kazakh translation not yet reviewed by a native speaker (misleading text risk, see R-02).
 
 ## Operational checklist
-Unique strong passwords + 2FA for InfinityFree, e-mail and GitHub · demo viewer password is throw-away and
-rotated after grading · delete test accounts after the course · keep an offline backup of the source and DB dump.
+Unique strong passwords + 2FA for InfinityFree, e-mail and GitHub · nothing secret is uploaded or committed ·
+keep the source in git (remote + tag) as the backup.

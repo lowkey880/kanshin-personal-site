@@ -13,10 +13,7 @@
     "interests": "Interests",
     "projects": "Projects & Activities",
     "plans": "Plans",
-    "contact": "Contact",
-    "login": "Log in",
-    "private": "Private",
-    "logout": "Log out"
+    "contact": "Contact"
   },
   "ui": {
     "skip": "Skip to content",
@@ -83,14 +80,6 @@
     "contact": {
       "title": "Contact — Arseniy Kanshin",
       "description": "How to contact Arseniy Kanshin, and how this website handles your data."
-    },
-    "login": {
-      "title": "Log in — Arseniy Kanshin",
-      "description": "Login for invited viewers of the private area."
-    },
-    "private": {
-      "title": "Private — Arseniy Kanshin",
-      "description": "Private area for invited viewers."
     },
     "e404": {
       "title": "Page not found — Arseniy Kanshin",
@@ -255,48 +244,24 @@
   "contact": {
     "kicker": "contact",
     "title": "Contact",
-    "lead": "The easiest way to reach me is the form below or email.",
+    "lead": "Fill in the form and your email app will open with a ready message, or simply copy my address.",
     "form_title": "Write a message",
     "name": "Your name",
     "email": "Your email",
     "message": "Message",
     "hp": "Leave this field empty",
-    "send": "Send message",
-    "sending": "Sending…",
+    "send": "Prepare email",
     "required_note": "All fields are required.",
-    "success": "Thank you! Your message has been delivered. I will reply to the email you provided.",
+    "success": "Your email app is opening with the message ready — just press Send. If nothing opens, copy my address on the right.",
     "err_name": "Please enter your name (2–80 characters).",
     "err_email": "Please enter a valid email address, for example name@example.com.",
     "err_message": "Please write a message of 10 to 2000 characters.",
-    "err_csrf": "Your session expired. Please reload the page and try again.",
-    "err_rate": "Too many messages in a short time. Please try again in a few minutes.",
-    "err_unavailable": "The form is temporarily unavailable. Please write to me by email instead.",
     "err_summary": "Please correct the highlighted fields.",
     "email_title": "Email",
     "privacy_title": "Privacy",
-    "privacy_text": "This website has no analytics, ads or trackers, and all fonts and scripts are served from this site. It stores your language choice in a cookie and your theme choice in your browser. Messages you send through the form are stored in this site's database, read only by me and never shared; for spam protection your IP address is kept only as an irreversible hash. Ask me by email and I will delete your message. I do not publish my phone number, address, grades or documents."
-  },
-  "login": {
-    "kicker": "private area",
-    "title": "Log in",
-    "lead": "The private area is only for people I have invited.",
-    "username": "Username",
-    "password": "Password",
-    "submit": "Log in",
-    "error": "Invalid username or password, or too many attempts. Please try again later.",
-    "unavailable": "Login is temporarily unavailable.",
-    "err_required": "Please enter your username and password."
-  },
-  "private": {
-    "kicker": "private",
-    "title": "Private area",
-    "lead": "Photos and notes visible only to invited viewers.",
-    "signed_in": "Signed in as {name}",
-    "gallery_title": "Gallery",
-    "messages_title": "Messages from the contact form",
-    "no_messages": "No messages yet.",
-    "from": "From",
-    "received": "Received"
+    "privacy_text": "This website has no analytics, ads or trackers, no accounts and no database; all fonts and scripts are served from this site. It stores your language choice in a cookie and your theme choice in your browser. The contact form only checks your input and prepares an email in your own email app; nothing you type is stored on this server. I do not publish my phone number, address, grades or documents, and people in my photos who are not me are blurred.",
+    "open_mail": "Open in email app",
+    "mail_subject": "Message from the website — {name}"
   },
   "footer": {
     "made": "Designed and built in Almaty as a Software Engineering project (KBTU, TSIS #01).",

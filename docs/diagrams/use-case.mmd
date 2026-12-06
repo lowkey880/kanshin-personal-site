@@ -1,20 +1,17 @@
 %% Use-case diagram (Mermaid has no native UML use-case type; actors = stadium nodes,
-%% use cases = rounded nodes inside the system boundary).
+%% use cases = rounded nodes inside the system boundary). Login / private gallery descoped 2026-12-06.
 flowchart LR
-  visitor([Visitor / Teacher])
-  viewer([Invited viewer])
+  visitor([Visitor / Teacher / Recruiter])
   owner([Owner])
 
   subgraph System["Personal website (InfinityFree)"]
     uc1(Read pages in kk / ru / en)
     uc2(Switch language)
     uc3(Toggle theme)
-    uc4(Send contact message)
-    uc5(View skills and weekly charts)
-    uc6(Log in / log out)
-    uc7(View private gallery)
-    uc8(Read contact messages)
-    uc9(Edit content JSON and deploy)
+    uc4(Write to the owner — form opens own email app)
+    uc5(Explore projects, subjects, travel globe)
+    uc6(Copy owner's email)
+    uc9(Edit content JSON and deploy files)
   end
 
   visitor --- uc1
@@ -22,11 +19,5 @@ flowchart LR
   visitor --- uc3
   visitor --- uc4
   visitor --- uc5
-  viewer --- uc6
-  viewer --- uc7
-  owner --- uc6
-  owner --- uc7
-  owner --- uc8
+  visitor --- uc6
   owner --- uc9
-  uc7 -. includes .-> uc6
-  uc8 -. includes .-> uc6

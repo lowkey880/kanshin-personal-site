@@ -2,17 +2,19 @@
 require __DIR__ . '/lib/bootstrap.php';
 require ROOT . '/partials/components.php';
 page_start('contact');
-session_boot(); // before any output: csrf_field() needs the session
 
-/** Validate + store a message. Returns [ok(bool), errors(array)]. */
+const CONTACT_TO = 'arseniykanshin@gmail.com';
+
+/**
+ * Server-side validation of the contact form (the same rules as assets/js/form.js).
+ * Nothing is stored: on success the visitor's own email app opens with a pre-filled mailto:.
+ * Returns [ok(bool), errors(array), mailto(?string)].
+ */
 function handle_contact(): array
 {
-    if (!csrf_check()) {
-        return [false, ['csrf' => 1]];
-    }
-    // Honeypot: bots fill it; pretend success but store nothing (AC-06)
+    // Honeypot: bots fill the hidden field; pretend success, prepare nothing (AC-06)
     if (trim((string) ($_POST['website'] ?? '')) !== '') {
-        return [true, []];
+        return [true, [], null];
     }
     $name = trim((string) ($_POST['name'] ?? ''));
     $email = trim((string) ($_POST['email'] ?? ''));
@@ -24,34 +26,19 @@ function handle_contact(): array
     $m = mb_strlen($msg);
     if ($m < 10 || $m > 2000) { $err['message'] = 1; }
     if ($err) {
-        return [false, $err];
+        return [false, $err, null];
     }
-    $pdo = db();
-    if (!$pdo) {
-        return [false, ['unavailable' => 1]];
-    }
-    $ip = ip_hash();
-    $q = $pdo->prepare('SELECT COUNT(*) FROM messages WHERE ip_hash = ? AND created_at > ?');
-    $q->execute([$ip, time() - 600]);
-    if ((int) $q->fetchColumn() >= 3) {
-        return [false, ['rate' => 1]];
-    }
-    $pdo->prepare('INSERT INTO messages (name, email, message, ip_hash, created_at) VALUES (?,?,?,?,?)')
-        ->execute([$name, $email, $msg, $ip, time()]);
-    return [true, []];
+    $subject = t('contact.mail_subject', ['name' => $name]);
+    $body = $msg . "\n\n— " . $name . ' <' . $email . '>';
+    return [true, [], 'mailto:' . CONTACT_TO . '?subject=' . rawurlencode($subject) . '&body=' . rawurlencode($body)];
 }
 
 $result = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $result = handle_contact();
-    } catch (Throwable $e) {
-        error_log('[contact] ' . $e->getMessage());
-        $result = [false, ['unavailable' => 1]];
-    }
+    $result = handle_contact();
     if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($result[0] ? ['ok' => true] : ['ok' => false, 'errors' => $result[1]]);
+        echo json_encode($result[0] ? ['ok' => true, 'mailto' => $result[2]] : ['ok' => false, 'errors' => $result[1]]);
         exit;
     }
 }
@@ -70,13 +57,13 @@ $old = $result && !$result[0] ? $_POST : [];
   <div class="wrap grid">
     <div class="col-main">
       <h2 style="font-size:1.5rem"><?= e(t('contact.form_title')) ?></h2>
-      <?php if ($result && $result[0]): ?><p class="notice ok" role="status"><?= e(t('contact.success')) ?></p><?php endif; ?>
-      <?php foreach (['csrf', 'rate', 'unavailable'] as $k): if (isset($errs[$k])): ?><p class="notice bad" role="alert"><?= e(t('contact.err_' . $k)) ?></p><?php endif; endforeach; ?>
+      <?php if ($result && $result[0]): ?><p class="notice ok" role="status"><?= e(t('contact.success')) ?>
+        <?php if ($result[2]): ?><br><a class="btn small" href="<?= e($result[2]) ?>"><?= e(t('contact.open_mail')) ?></a><?php endif; ?></p><?php endif; ?>
+      <?php if ($errs): ?><p class="notice bad" role="alert"><?= e(t('contact.err_summary')) ?></p><?php endif; ?>
       <form class="form" method="post" action="contact.php" novalidate data-contact
             data-err-name="<?= e(t('contact.err_name')) ?>" data-err-email="<?= e(t('contact.err_email')) ?>" data-err-message="<?= e(t('contact.err_message')) ?>"
-            data-err-csrf="<?= e(t('contact.err_csrf')) ?>" data-err-rate="<?= e(t('contact.err_rate')) ?>" data-err-unavailable="<?= e(t('contact.err_unavailable')) ?>"
-            data-err-summary="<?= e(t('contact.err_summary')) ?>" data-success="<?= e(t('contact.success')) ?>" data-sending="<?= e(t('contact.sending')) ?>">
-        <?= csrf_field() ?>
+            data-err-summary="<?= e(t('contact.err_summary')) ?>" data-success="<?= e(t('contact.success')) ?>"
+            data-subject="<?= e(t('contact.mail_subject')) ?>">
         <div class="hp" aria-hidden="true"><label>website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <?php foreach (['name' => 'text', 'email' => 'email'] as $f => $type): ?>
         <div class="field<?= isset($errs[$f]) ? ' invalid' : '' ?>" data-field="<?= $f ?>">

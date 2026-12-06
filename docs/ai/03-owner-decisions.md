@@ -57,3 +57,12 @@
 18. Movies: no official posters (copyright). Three own-design typographic poster cards with per-film palettes,
     each linking to its Letterboxd film page. "My films on Letterboxd" button + Contact link: profile URL not
     provided yet (TODO_FILL, hidden). Text + generic icon only, no Letterboxd logo.
+19. Subjects: one small looping SVG illustration per subject row (own designs, blue palette, aria-hidden).
+20. About: KBTU main building photo on the KBTU timeline node. Plans: "Run the Almaty Marathon" goal linking to
+    Interests → Sport.
+21. First visit always opens in Kazakh and in the light theme (browser language / OS dark mode ignored until the
+    visitor chooses).
+22. Authentication removed completely (optional in the assignment): no login/logout/private page/gallery, no
+    sessions, CSRF, rate limiting, users table or database; private_store deleted (its photos were already public
+    in reviewed versions; unblurred Istanbul original never published). Contact form: client + server validation,
+    honeypot, then a pre-filled mailto: to arseniykanshin@gmail.com; copy-email button kept. Old auth URLs → 404.

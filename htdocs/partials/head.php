@@ -14,14 +14,14 @@ $cyr = LANG !== 'en';
 <meta name="description" content="<?= e(t($titleKey . '.description')) ?>">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
-<?php if (in_array($page, ['login', 'private', 'e404'], true)): ?>
+<?php if (in_array($page, ['e404'], true)): ?>
 <meta name="robots" content="noindex">
 <?php endif; ?>
 <meta property="og:title" content="<?= e(t($titleKey . '.title')) ?>">
 <meta property="og:description" content="<?= e(t($titleKey . '.description')) ?>">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="<?= e(LANG_LOCALES[LANG]) ?>">
-<?php if ($base !== '' && !in_array($page, ['login', 'private', 'e404'], true)): ?>
+<?php if ($base !== '' && !in_array($page, ['e404'], true)): ?>
 <link rel="canonical" href="<?= e($base . '/' . $self . (LANG !== 'en' ? '?lang=' . LANG : '')) ?>">
 <?php foreach (LANGS as $l): ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e($base . '/' . $self . '?lang=' . $l) ?>">

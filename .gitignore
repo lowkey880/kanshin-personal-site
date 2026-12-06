@@ -3,12 +3,6 @@ htdocs/config.php
 config.php
 .env
 
-# private photos — never commit (uploaded manually to private_store/ on the host)
-htdocs/private_store/*
-!htdocs/private_store/.htaccess
-!htdocs/private_store/index.php
-!htdocs/private_store/README.md
-
 # raw incoming photos (may contain private images / metadata)
 photos-incoming/*
 !photos-incoming/README.md
