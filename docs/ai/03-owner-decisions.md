@@ -51,6 +51,6 @@
     New fact from the owner: graduated in 2024, passed the UNT (no score) and entered KBTU.
 17. Interests → Travel tab with an animated globe (home base Almaty). Places: New York, San Francisco
     (Twin Peaks + Golden Gate), Los Angeles, Toronto, Istanbul (Blue Mosque; passers-by blurred by the owner),
-    Da Nang (half marathon), Altai = Ust-Kamenogorsk, East Kazakhstan (49.95, 82.62), with travel-altai and the
+    Da Nang (half marathon), Altai = Russian Altai (correction later the same day; first stated as Ust-Kamenogorsk, East Kazakhstan); shown at Gorno-Altaysk (51.96, 85.96) as a region-level point, with travel-altai and the
     mirror-ball sculpture photo. All 8 travel photos public (owner removed geotags, resized, cropped/blurred
     Istanbul). Captions one line, no dates or addresses. Self-hosted d3-geo / topojson-client / world-atlas allowed.

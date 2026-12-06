@@ -166,28 +166,29 @@
     {
       "id": "altai",
       "city": {
-        "en": "Altai (Ust-Kamenogorsk)",
-        "ru": "Алтай (Усть-Каменогорск)",
-        "kk": "Алтай (Өскемен)"
+        "en": "Altai",
+        "ru": "Алтай",
+        "kk": "Алтай"
       },
       "country": {
-        "en": "Kazakhstan",
-        "ru": "Казахстан",
-        "kk": "Қазақстан"
+        "en": "Russia",
+        "ru": "Россия",
+        "kk": "Ресей"
       },
-      "cc": "KZ",
+      "cc": "RU",
       "continent": "as",
-      "lat": 49.95,
-      "lon": 82.62,
+      "lat": 51.96,
+      "lon": 85.96,
       "photos": [
         "travel-altai",
         "travel-altai-sculpture"
       ],
       "text": {
-        "en": "Forested hills near Ust-Kamenogorsk in East Kazakhstan, and a mirror-ball sculpture in the mountains.",
-        "ru": "Лесистые холмы под Усть-Каменогорском в Восточном Казахстане и скульптура из зеркальных шаров в горах.",
-        "kk": "Шығыс Қазақстандағы Өскемен маңындағы орманды төбелер және таулардағы айна шарлардан жасалған мүсін."
-      }
+        "en": "Forested hills of the Altai mountains in Russia, and a mirror-ball sculpture in the mountains.",
+        "ru": "Лесистые холмы Горного Алтая в России и скульптура из зеркальных шаров в горах.",
+        "kk": "Ресейдегі Алтай тауларының орманды төбелері және таулардағы айна шарлардан жасалған мүсін."
+      },
+      "_where": "Russian Altai (Altai Republic), owner 2026-12-06. Point = Gorno-Altaysk, the region's capital, as a region-level marker (exact place not given)."
     }
   ]
 }
