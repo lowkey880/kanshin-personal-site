@@ -349,7 +349,7 @@ Owner decision: the short About page and the three-item Journey page become one 
 ┌ 01 — about ─ H1 "About & Journey" ───────────────┬ Quick facts card ───────┐
 │ p1 Almaty, Gymnasium No. 73                       │ city · uni · programme  │
 │ p2 ML, AI and data science first (as Home hero)   │ school · focus          │
-│ p3 sport and mountains                            │ In numbers 2·3680·3·11  │
+│ (p3 about sport removed, owner 2026-12-06)        │ In numbers 2·3680·3·11  │
 ├ 02 — journey ─ H2 "My journey" ───────────────────┴─────────────────────────┤
 │ ●─ 2013–2024 Gymnasium No. 73 … UNT, KBTU          [portrait 3:4, r 20px]    │
 │ │                                                   "Me in 11th grade"  🔍   │

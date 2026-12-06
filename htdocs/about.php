@@ -12,7 +12,6 @@ include ROOT . '/partials/head.php';
       <h1 data-reveal><?= e(t('about.title')) ?></h1>
       <p data-reveal><?= e(t('about.p1')) ?></p>
       <p data-reveal><?= e(t('about.p2')) ?></p>
-      <p data-reveal><?= e(t('about.p3')) ?></p>
     </div>
     <aside class="col-side" data-reveal>
       <div class="card">
