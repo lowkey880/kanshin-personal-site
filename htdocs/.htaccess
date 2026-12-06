@@ -1,23 +1,46 @@
-# Force HTTPS (InfinityFree supports free SSL for the subdomain)
+# Force HTTPS (InfinityFree supports free SSL for the subdomain; behind its proxy HTTPS shows up as
+# X-Forwarded-Proto, so redirect only when neither says https).
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Internal folders are never served directly (each also has its own "Require all denied" .htaccess).
+# Pages read them with PHP include / file_get_contents, which .htaccess does not affect.
+RewriteRule ^(lib|partials|content|i18n)(/|$) - [F,L]
+
 # Pretty 404 and no directory listings
 ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
 Options -Indexes
 DirectoryIndex index.php
 
-# Never serve config or hidden files
+# Never serve config, hidden files or stray source/dev files
 <FilesMatch "^(config\.php|config\.example\.php|\.ht.*)$">
   Require all denied
 </FilesMatch>
+<FilesMatch "\.(md|sql|sh|py|log|bak|swp|dist|lock|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Security headers for static files too (PHP pages also send them, incl. the full CSP, in lib/security.php;
+# "set" replaces, so nothing is duplicated).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+</IfModule>
 
 AddDefaultCharset UTF-8
+AddType application/javascript .js .mjs
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"

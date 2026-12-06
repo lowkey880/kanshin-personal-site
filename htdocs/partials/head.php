@@ -22,7 +22,7 @@ $cyr = LANG !== 'en';
 <meta property="og:type" content="website">
 <meta property="og:locale" content="<?= e(LANG_LOCALES[LANG]) ?>">
 <?php if ($base !== '' && !in_array($page, ['e404'], true)): ?>
-<link rel="canonical" href="<?= e($base . '/' . $self . (LANG !== 'en' ? '?lang=' . LANG : '')) ?>">
+<link rel="canonical" href="<?= e($base . '/' . $self . '?lang=' . LANG) ?>">
 <?php foreach (LANGS as $l): ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e($base . '/' . $self . '?lang=' . $l) ?>">
 <?php endforeach; ?>

@@ -1,6 +1,6 @@
 Software Engineering - TSIS #01 - Kanshin Arseniy
 
-Public HTTPS URL : TODO_FILL (after deployment)
+Public HTTPS URL : https://arseniykanshin.free.je
 Final commit     : TODO_FILL (git rev-parse --short HEAD) / tag v1.0
 Launch date      : TODO_FILL
 Repository       : TODO_FILL
