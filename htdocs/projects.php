@@ -15,7 +15,7 @@ include ROOT . '/partials/head.php';
 <section class="section">
   <div class="wrap cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
     <?php foreach ($list as $i => $p): ?>
-    <article class="card tilt" data-reveal style="--i:<?= $i ?>">
+    <article class="card" data-reveal style="--i:<?= $i ?>">
       <?php if (!empty($p['image'])): ?><div class="figure-ph project-img"><?= picture($p['image'], '(max-width: 700px) 100vw, 400px') ?></div><?php endif; ?>
       <span class="num"><?= e($p['n']) ?></span>
       <h2 style="font-size:1.6rem"><?= e(L($p['title'])) ?></h2>

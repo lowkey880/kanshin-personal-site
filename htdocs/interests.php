@@ -34,7 +34,7 @@ include ROOT . '/partials/head.php';
           <?php endforeach; ?>
         </ul>
         <div>
-          <div class="counter" style="margin-bottom:32px"><div class="n" data-count="2">2</div><div class="l"><?= e(t('home.counter_cycling')) ?></div></div>
+          <div class="counter" style="margin-bottom:32px"><div class="n" data-count="2">2</div><div class="l"><?= e(t('about.counter_cycling')) ?></div></div>
           <?php if (!empty($run['points'])): ?>
           <figure class="chart"><figcaption><?= e(t('interests.running_title')) ?></figcaption>
             <?= data_table(array_map(fn($p) => ['label' => $p['label'] ?? '', 'value' => $p['value'] ?? ''], $run['points']), ' km') ?></figure>

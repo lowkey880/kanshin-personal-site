@@ -24,6 +24,14 @@ include ROOT . '/partials/head.php';
           <?php endforeach; ?>
         </dl>
       </div>
+      <div class="about-numbers">
+        <h2 class="label" data-reveal><?= e(t('about.numbers_title')) ?></h2>
+        <div class="counters">
+          <?php foreach ([[2, 'counter_cycling'], [3680, 'counter_peak'], [3, 'counter_year'], [11, 'counter_school']] as $i => [$n, $k]): ?>
+          <div class="counter" data-reveal style="--i:<?= $i ?>"><div class="n" data-count="<?= $n ?>"><?= $n ?></div><div class="l"><?= e(t('about.' . $k)) ?></div></div>
+          <?php endforeach; ?>
+        </div>
+      </div>
     </aside>
   </div>
 </section>

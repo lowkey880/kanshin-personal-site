@@ -3,12 +3,7 @@ require __DIR__ . '/lib/bootstrap.php';
 require ROOT . '/partials/components.php';
 page_start('home');
 $roles = t('home.roles');
-$now = content('now')['text'] ?? null;
-$subjects = items('subjects');
-$tiles = [
-  ['sport', t('interests.tab_sport')], ['code', t('interests.tab_code')],
-  ['mountains', t('interests.tab_mountains')], ['movies', t('interests.tab_movies')],
-];
+$next = ['about', 'journey', 'subjects', 'interests', 'projects', 'activities', 'plans', 'contact'];
 include ROOT . '/partials/head.php';
 ?>
 <section class="hero">
@@ -41,60 +36,18 @@ include ROOT . '/partials/head.php';
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <?php for ($k = 0; $k < 2; $k++): foreach (explode('|', t('home.marquee')) as $w): ?>
-    <span><?= e($w) ?></span>
-    <?php endforeach; endfor; ?>
-  </div>
-</div>
-
-<section class="section">
+<section class="section alt next-section">
   <div class="wrap">
-    <?= section_head('02', t('home.interests_kicker')) ?>
-    <h2 data-reveal><?= e(t('home.interests_title')) ?></h2>
-    <div class="cards">
-      <?php foreach ($tiles as $i => [$id, $label]): ?>
-      <a class="card tilt" data-reveal style="--i:<?= $i ?>" href="interests.php#<?= e($id) ?>">
-        <span class="num">0<?= $i + 1 ?></span>
-        <h3><?= e($label) ?></h3>
-        <p class="mono more"><?= e(t('home.interests_more')) ?> →</p>
+    <?= section_head('02', t('home.explore_kicker')) ?>
+    <h2 data-reveal><?= e(t('home.explore_title')) ?></h2>
+    <div class="cards next-cards">
+      <?php foreach ($next as $i => $id): ?>
+      <a class="card next-card" data-reveal style="--i:<?= $i % 4 ?>" href="<?= e(url($id)) ?>">
+        <span class="card-icon"><?= icon('p-' . $id) ?></span>
+        <h3><?= e(t('nav.' . $id)) ?></h3>
+        <p><?= e(t('home.next_' . $id)) ?></p>
+        <span class="go" aria-hidden="true">→</span>
       </a>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
-
-<section class="section alt">
-  <div class="wrap">
-    <?= section_head('03', t('home.now_kicker')) ?>
-    <?php if ($now): ?>
-    <div class="card now-card" data-reveal>
-      <p class="mono"><span class="pulse"></span><?= e(t('home.now_title')) ?></p>
-      <p class="quote"><?= e(L($now)) ?></p>
-    </div>
-    <?php endif; ?>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <?= section_head('04', t('home.numbers_kicker')) ?>
-    <div class="counters">
-      <?php foreach ([[2, 'counter_cycling'], [3680, 'counter_peak'], [3, 'counter_year'], [11, 'counter_school']] as $i => [$n, $k]): ?>
-      <div class="counter" data-reveal style="--i:<?= $i ?>"><div class="n" data-count="<?= $n ?>"><?= $n ?></div><div class="l"><?= e(t('home.' . $k)) ?></div></div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <?= section_head('05', t('home.explore_kicker')) ?>
-    <div class="cards">
-      <?php foreach (['about', 'journey', 'subjects', 'projects', 'activities', 'plans'] as $i => $id): ?>
-      <a class="card tilt" data-reveal style="--i:<?= $i % 3 ?>" href="<?= e(url($id)) ?>"><h3><?= e(t('nav.' . $id)) ?></h3><p class="mono more">→</p></a>
       <?php endforeach; ?>
     </div>
   </div>

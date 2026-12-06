@@ -2,26 +2,100 @@
 
 ## 1. Sitemap
 
+Design iteration 3 (2026-12-06): Home is only an entry point — hero + one "Next" grid that
+links to all eight public pages. Content that used to be duplicated on Home moved to its own
+page: "Now" → Plans (first block), "In numbers" counters → About (under Quick facts);
+interest cards and the interests marquee were removed (the Interests page covers them).
+
 ```mermaid
 flowchart TD
-  H[Home /index.php] --> A[About]
+  H["Home /index.php<br/>01 hero · 02 Next (8 cards)"] --> A["About<br/>text · portrait · Quick facts · In numbers"]
   H --> J[Journey — education timeline]
   H --> S[Subjects]
   H --> I[Interests — Sport / Code / Mountains / Movies]
   H --> P[Projects]
   H --> AC[Activities & achievements]
-  H --> PL[Plans]
+  H --> PL["Plans<br/>Now (first) · goal"]
   H --> C[Contact + privacy statement]
-  C -. footer link .-> L[Login]
+  C -. footer / lock icon .-> L[Login]
   L --> PR[Private — gallery, messages]
   PR --> G[(gallery.php — image endpoint)]
   PR --> LO[Logout]
 ```
 
 Every page carries the same header (logo, navigation, KK/RU/EN switch, theme toggle,
-command-palette button) and footer (contact link, privacy note, login link).
+command-palette button, lock icon for login/logout) and footer (ornament line, contact link,
+privacy note, login link). Navigation collapses to a burger below 1280 px or whenever the
+links do not fit on one line (long Kazakh labels).
 
 ## 2. Low-fidelity wireframes
+
+### Iteration 3 — Desktop (1280 px, 12-column grid, max width 1200 px)
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [AK]   About Journey Subjects Interests Projects …  (КАЗ|РУС|ENG) ◐ ⌕ 🔒 │
+├──────────────────────────────────────────────────────────────────────────┤
+│ 01 — HELLO                                   ┌─────────────────────────┐ │
+│  Arseniy                                     │ Golden Gate photo 4:3,  │ │
+│  Kanshin  (huge, letter reveal)              │ radius 28, blue glow,   │ │
+│  ML enthusiast|   (typed, 2 s pause)         │ parallax                │ │
+│  Short intro paragraph …                     │ (📍 San Francisco) glass│ │
+│  [ About me → ]  [ Projects ]                └─────────────────────────┘ │
+│  (● Currently studying Machine Learning)  chip                           │
+├──────────────────────── light-blue band ─────────────────────────────────┤
+│ 02 — NEXT          Where to next                                         │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                      │
+│ │ ◯ icon   │ │ ◯ icon   │ │ ◯ icon   │ │ ◯ icon   │  About · Journey ·   │
+│ │ About    │ │ Journey  │ │ Subjects │ │Interests │  Subjects · Interests│
+│ │ one line │ │ one line │ │ one line │ │ one line │                      │
+│ │ →        │ │ →        │ │ →        │ │ →        │  arrow slides right  │
+│ └──────────┘ └──────────┘ └──────────┘ └──────────┘  on hover            │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐                      │
+│ │ Projects │ │Activities│ │  Plans   │ │ Contact  │  4 × 2 grid          │
+│ └──────────┘ └──────────┘ └──────────┘ └──────────┘                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│ ~~~~ ornament ~~~~  footer: © 2026 · Privacy · Contact · Login           │
+└──────────────────────────────────────────────────────────────────────────┘
+Tablet (768 px): Next grid 2 columns. About: Quick facts card, then "In numbers"
+counters (2 · 3680 · 3 · 11) in a 2 × 2 grid under it. Plans: "Now" card first, goal below.
+```
+
+### Iteration 3 — Mobile (360 px, single column)
+
+```
+┌──────────────────────────┐
+│ [AK]  (КАЗ|РУС|ENG) ◐ ☰  │
+├──────────────────────────┤
+│ ┌──────────────────────┐ │
+│ │ Golden Gate 4:3      │ │
+│ │ (📍 San Francisco)   │ │
+│ └──────────────────────┘ │
+│ 01 — HELLO               │
+│ Arseniy                  │
+│ Kanshin                  │
+│ Cyclist|                 │
+│ intro …                  │
+│ [ About me → ]           │
+│ [ Projects ]             │
+│ (● Currently studying …) │
+│ 02 — NEXT                │
+│ ┌──────────────────────┐ │
+│ │ ◯ About   one line → │ │
+│ ├──────────────────────┤ │
+│ │ ◯ Journey one line → │ │
+│ └──── … 8 cards ───────┘ │
+│ footer                   │
+└──────────────────────────┘
+☰ opens a full-screen panel sliding down: page list (staggered), login/logout link,
+Esc / ✕ closes. Search and lock buttons move into the panel below 480 px.
+```
+
+### Iteration 1 (superseded 2026-12-06, kept for the report)
+
+Home had five sections (hero, interests cards + marquee, "Now", "In numbers" counters,
+explore links). Feedback after the local preview: Home repeated the Interests page and felt
+long; the "explore" cards were empty (title + arrow only).
 
 ### Desktop (1280 px, 12-column grid, max width 1200 px)
 
@@ -174,23 +248,20 @@ rating numbers; the site makes no external API calls, which also lets the CSP us
 - *For:* InfinityFree free plan disables `mail()`; no third-party mail API keys needed.
 - *Against:* the owner must log in to read messages; no instant notification.
 
-## 5. Visual system ("Quiet Gallery")
+## 5. Visual system ("Clean Sky", D-08)
 
-Strict monochrome "white-gray" palette (owner decision 2026-12-05, D-07, replaces the
-earlier orange accent `#FF5A1F`). Only neutral grays: `#FFFFFF` surface, `#F5F5F4`
-background, `#E7E7E5` lines, `#A3A3A0` borders/decoration (never body text), `#525250`
-secondary and muted text (≈7.3:1 on `#F5F5F4`), `#111111` text. Accent = near-black `#111`
-(active language pill, section numbers, nav dot, active tab, buttons on hover); focus ring
-= 3 px solid `#111` outline with a white halo. Dark theme: background `#111`, text and
-accent near-white `#F5F5F4`, muted `#A3A3A0` (≈7.6:1), focus ring white with a black halo.
-Errors and notices use weight, thicker or dashed borders and text instead of red/green.
-Photos are grayscale by default (CSS `filter`) and fade to colour (700 ms) on hover/focus
-on pointer devices, or while ≥ 50 % in view on touch devices (`reveal.js`
-IntersectionObserver); under `prefers-reduced-motion` the change is instant.
-Type: Onest (headings), Inter (body), IBM Plex Mono (labels/numbers) — all with
-`cyrillic-ext` subsets covering Kazakh letters ә ғ қ ң ө ұ ү һ і. Motion: one dominant
-animation per viewport, 200–700 ms, `cubic-bezier(.2,.7,.2,1)`; disabled under
-`prefers-reduced-motion`.
+Tokens in `assets/css/tokens.css`. Light: background `#FFFFFF`, alternating sections
+`#F5F9FD`, highlighted cards/chips `#EEF5FC`, hairlines `#DCE7F3`, text deep navy `#0F1E33`
+(16.8:1), secondary `#4A5B70` (7.0:1), captions `#5F7189` (5.0:1 — the brief's `#7A8AA0` was
+3.5:1 and failed AA), accent `#2F6FB0` (5.2:1 on white; white text on it 5.2:1), hover
+`#255C94`, selection `#D6E8F9`, decorative glow `#7FB2E5` (never text). Dark "Night Sky":
+`#0B1626` / `#0F1D31` / `#12223A`, text `#EAF2FB`, accent `#6FA8E0` with navy text on it
+(white would be 2.5:1). Focus ring 2 px accent, 2 px offset. Photos in full colour, radius
+16–28 px. Type: Onest 700–800 headings (tight tracking), Inter body 17–18 px / 1.65,
+IBM Plex Mono 500 uppercase labels (Manrope and JetBrains Mono were rejected — missing Kazakh
+letters). Motion: 250–700 ms, `cubic-bezier(.2,.7,.2,1)`, one dominant animation per
+viewport, everything reduced under `prefers-reduced-motion`. Iteration 2 (monochrome,
+D-07) is superseded.
 
 ## 6. Reused components and licences
 
@@ -208,3 +279,17 @@ white-gray palette (§5), show photos in grayscale until hover/view, and use the
 Golden Gate photo (reclassified public, see `content-privacy.md` §3a) as the landscape
 4:3 Home hero; the studio portrait stays on About. Trade-off: less colour signal for
 states, compensated by weight, borders, the black pill and the text of messages.
+
+### D-08 "Clean Sky" palette (2026-12-05)
+Owner brief replacing the monochrome theme (D-07): white + light blue, glass header,
+blue accent, full-colour photos; two brief colours were adjusted for WCAG AA (§5).
+
+### D-09 Home as an entry point (2026-12-06)
+Owner decision after reviewing the Clean Sky prototype: Home = hero + "Next" navigation
+cards only (8 cards, icon + one-line description in kk/ru/en, arrow slides on hover; 4/2/1
+columns). "Now" moved to Plans, counters to About, interest cards and marquee removed.
+3D card tilt and the nav-text scramble were removed as well: tilt fought the CSS hover lift
+(both set `transform`, so cards jumped) and the scramble looked broken; replaced by a soft
+cursor-following glow inside the card. Trade-off: fewer flourishes, but no duplicated
+content, a shorter first page and calmer motion.
+

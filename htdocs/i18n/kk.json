@@ -7,7 +7,8 @@
     "interests.* — 'Қазақша: Үлкен Алматы шыңы' official peak name (TODO_REVIEW)",
     "contact.privacy_text — legal-ish tone, 'қайтымсыз хэш' (TODO_REVIEW)",
     "meta.*.description — length and style for search snippets (TODO_REVIEW)",
-    "Clean Sky redesign 2026-12-05: home.roles (new list), home.now_chip, home.marquee, footer.care ('ықыласпен'), subjects.area_* (ЖИ = жасанды интеллект), projects.github (TODO_REVIEW)"
+    "Clean Sky redesign 2026-12-05: home.roles (new list), home.now_chip, home.marquee, footer.care ('ықыласпен'), subjects.area_* (ЖИ = жасанды интеллект), projects.github (TODO_REVIEW)",
+    "Home 'Next' cards 2026-12-06: home.next_* descriptions, about.numbers_title (TODO_REVIEW)"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -117,23 +118,19 @@
     "intro": "Мен Алматыдағы ҚБТУ-дың «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығының 3-курс студентімін. Математика, алгоритмдер және машиналық оқыту бойынша берік негіз қалыптастырып жатырмын, ал қалған уақытымды велоспортқа, жүгіруге және тауға арнаймын.",
     "cta_journey": "Менің жолым",
     "cta_contact": "Байланысу",
-    "interests_kicker": "қызығушылықтар",
-    "interests_title": "Немен айналысамын",
-    "interests_more": "Барлық қызығушылықтар",
-    "now_kicker": "қазір",
-    "now_title": "Дәл қазір",
-    "numbers_kicker": "сандармен",
-    "numbers_title": "Бірнеше сан",
     "explore_kicker": "әрі қарай",
     "explore_title": "Әрі қарай қайда",
-    "counter_cycling": "жыл жарыстық велоспорт",
-    "counter_peak": "метр — Үлкен Алматы шыңы",
-    "counter_year": "ҚБТУ-дағы курс",
-    "counter_school": "жыл №73 гимназияда",
     "cta_about": "Мен туралы",
     "now_chip": "Қазір машиналық оқытуды оқып жатырмын",
     "photo_place": "Сан-Франциско",
-    "marquee": "Машиналық оқыту|Алгоритмдер|Велоспорт|Жүгіру|Таулар|Хакатондар|Codeforces"
+    "next_about": "Мен кіммін және қайдан шыққанмын",
+    "next_journey": "№73 гимназия → ҚБТУ → жоспарлар",
+    "next_subjects": "ҚБТУ-дағы сүйікті пәндер",
+    "next_interests": "Спорт, код, таулар және кино",
+    "next_projects": "ML және веб жобалары",
+    "next_activities": "Олимпиадалар, хакатондар, спорт",
+    "next_plans": "Қайда бет алып барамын",
+    "next_contact": "Маған хабарлама жазыңыз"
   },
   "about": {
     "kicker": "мен туралы",
@@ -151,7 +148,12 @@
     "fact_school": "Мектеп",
     "fact_school_v": "№73 гимназия, Алматы (2013–2024)",
     "fact_focus": "Бағыт",
-    "fact_focus_v": "Машиналық оқыту, алгоритмдер, математика"
+    "fact_focus_v": "Машиналық оқыту, алгоритмдер, математика",
+    "counter_cycling": "жыл жарыстық велоспорт",
+    "counter_school": "жыл №73 гимназияда",
+    "counter_year": "ҚБТУ-дағы курс",
+    "counter_peak": "метр — Үлкен Алматы шыңы",
+    "numbers_title": "Сандармен"
   },
   "journey": {
     "kicker": "жолым",
@@ -204,7 +206,8 @@
   "plans": {
     "kicker": "жоспарлар",
     "title": "Болашақ жоспарлары",
-    "now_title": "Қазір оқып жатқаным"
+    "now_title": "Қазір",
+    "goal_kicker": "мақсат"
   },
   "contact": {
     "kicker": "байланыс",

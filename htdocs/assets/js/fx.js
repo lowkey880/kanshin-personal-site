@@ -29,14 +29,13 @@ export function initFx(cfg) {
   if (par) addEventListener('scroll', () => { par.style.transform = `translateY(${scrollY * -0.06}px)`; }, { passive: true });
 
   if (fine) {
-    // 3D tilt on cards
-    document.querySelectorAll('.tilt').forEach((c) => {
+    // Soft blue glow inside a card that follows the cursor (no transform: the CSS lift stays smooth)
+    document.querySelectorAll('.card').forEach((c) => {
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-3px)`;
+        c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        c.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
     });
     // Magnetic buttons
     document.querySelectorAll('[data-magnetic]').forEach((b) => {
@@ -53,22 +52,6 @@ export function initFx(cfg) {
     addEventListener('pointermove', (e) => { g.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; g.classList.add('on'); }, { passive: true });
     document.addEventListener('pointerleave', () => g.classList.remove('on'));
   }
-
-  // Text scramble on nav hover
-  const chars = 'абвгдежзиклмнопрстуфхцчшэюяқғңүұәөһіabcdefghklmnoprstuvxyz';
-  document.querySelectorAll('.main-nav a').forEach((a) => {
-    const orig = a.textContent;
-    let busy = false;
-    a.addEventListener('pointerenter', () => {
-      if (busy || document.documentElement.classList.contains("nav-compact")) return;
-      busy = true;
-      let n = 0;
-      const id = setInterval(() => {
-        a.textContent = [...orig].map((ch, i) => (i < n ? ch : chars[Math.floor(Math.random() * chars.length)])).join('');
-        if (++n > orig.length) { clearInterval(id); a.textContent = orig; busy = false; }
-      }, 28);
-    });
-  });
 
   // Easter egg: click the ornament three times
   let clicks = 0;

@@ -30,7 +30,7 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-01 | Home page shows a short introduction, the hero photo (Golden Gate, owner decision 2026-12-05), a clearly visible language selector and a preview of interests. | Must |
+| FR-01 | Home page shows a short introduction, the hero photo (Golden Gate, owner decision 2026-12-05), a clearly visible language selector and navigation cards (icon + one-line description) to every public page, Interests included (iteration 3, 2026-12-06). | Must |
 | FR-02 | Every page offers switching between Kazakh, Russian and English; the switch keeps the current page and scroll position and the choice is remembered (cookie + localStorage; `?lang=`; browser default on first visit). | Must |
 | FR-03 | Journey page presents education as a timeline: Gymnasium No. 73 (Almaty, 2013–2024) → KBTU, Computing and Software Engineering, 3rd year → plans. | Must |
 | FR-04 | Subjects page lists favourite completed/ongoing KBTU subjects with an honest 1–2 line description each. | Must |
@@ -99,14 +99,14 @@ Status: baseline v1.0 (2026-12-05). IDs are stable: they are referenced from
 | # | Item | Stories / reqs | Priority | Iteration |
 |---|---|---|---|---|
 | B-01 | Skeleton, partials, i18n engine, theme, layout grid | FR-02, FR-12, NFR-07 | Must | I1 |
-| B-02 | Home + all public content pages from JSON | FR-01, FR-03–FR-08, FR-14 | Must | I1–I2 |
+| B-02 | Home (hero + "Next" cards, iteration 3) + all public content pages from JSON | FR-01, FR-03–FR-08, FR-14 | Must | I1–I2 |
 | B-03 | kk/ru/en texts + i18n checker | FR-02, NFR-07, US-08 | Must | I1–I2 |
 | B-04 | Responsive + accessibility pass | NFR-01, NFR-03, US-02, US-06 | Must | I2 |
 | B-05 | Contact form + DB storage | FR-09, US-03 | Must | I3 |
 | B-06 | Auth, private page, gallery endpoint | FR-10, FR-11, US-04, US-05 | Should | I3 |
 | B-07 | Animations (reveal, timeline, tabs, preloader, ornament) | NFR-03 (reduced motion) | Should | I2 |
 | B-08 | SVG charts (radar, donut, mountain illustration); Codeforces chart withdrawn | FR-05 | Should | I2 |
-| B-09 | Command palette, easter egg, tilt/magnetic effects | FR-13 | Could | I2 |
+| B-09 | Command palette, easter egg, magnetic buttons, card cursor glow (tilt and nav scramble removed 2026-12-06, D-09) | FR-13 | Could | I2 |
 | B-10 | Tests, traceability, agentic review, fixes | NFR-all | Must | I4 |
 | B-11 | Deploy to InfinityFree, deployed checks, tag v1.0 | NFR-05, NFR-09 | Must | I5 |
 | B-12 | Running chart in Interests → Sport (data from owner) | FR-05 | Could | last (after data) |
@@ -122,5 +122,5 @@ Record here what the teacher said and what changed. Do not invent feedback.
 | CP-01 Requirements approval | TODO_FILL | TODO_FILL | Owner decisions 2026-12-05: Codeforces handle/link/chart dropped (US-07/AC-15 withdrawn); PremiumDrive link published; film years confirmed; running chart postponed to last iteration (B-12) until real data exists; gym chart removed (no data); teammates' names omitted from the ML project; hackathon names pending. |
 | CP-02 Design approval | TODO_FILL | TODO_FILL | Owner decision 2026-12-05: PHP includes for shared header/footer and server-side language rendering (instead of JS-injected partials) — see `docs/design.md` D-01. |
 | CP-03 Prototype review | TODO_FILL | TODO_FILL | Owner decision 2026-12-05 after the first local preview: strict monochrome theme (orange accent removed), grayscale photos with colour on hover/in view, Golden Gate photo reclassified public and used as the Home hero (FR-01 wording updated); see `docs/design.md` D-07 and `docs/content-privacy.md` §3a. |
-| CP-04 Quality review | TODO_FILL | TODO_FILL | TODO_FILL |
+| CP-04 Quality review | TODO_FILL | TODO_FILL | Design iteration 3, owner decision 2026-12-06 (`docs/design.md` D-09): Home reduced to hero + "Next" cards (8 pages, icon + one-line description, 4/2/1 columns); "Now" moved to Plans, "In numbers" counters to About; interests cards and marquee removed from Home; card tilt and nav text scramble removed (jerky motion reported by the owner). Bug sweep D-001…D-007 recorded in `docs/tests.md`. |
 | CP-05 Launch review | TODO_FILL | TODO_FILL | TODO_FILL |

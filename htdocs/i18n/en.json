@@ -107,23 +107,19 @@
     "intro": "I am a 3rd-year Computing and Software Engineering student at KBTU in Almaty. I am building a strong base in mathematics, algorithms and machine learning — and the rest of my time goes to cycling, running and the mountains.",
     "cta_journey": "My journey",
     "cta_contact": "Get in touch",
-    "interests_kicker": "interests",
-    "interests_title": "What keeps me busy",
-    "interests_more": "All interests",
-    "now_kicker": "now",
-    "now_title": "Right now",
-    "numbers_kicker": "in numbers",
-    "numbers_title": "A few numbers",
-    "explore_kicker": "explore",
+    "explore_kicker": "next",
     "explore_title": "Where to next",
-    "counter_cycling": "years of competitive cycling",
-    "counter_peak": "metres — Big Almaty Peak",
-    "counter_year": "course at KBTU",
-    "counter_school": "years at Gymnasium No. 73",
     "cta_about": "About me",
     "now_chip": "Currently studying Machine Learning",
     "photo_place": "San Francisco",
-    "marquee": "Machine Learning|Algorithms|Cycling|Running|Mountains|Hackathons|Codeforces"
+    "next_about": "Who I am and where I come from",
+    "next_journey": "Gymnasium No. 73 → KBTU → plans",
+    "next_subjects": "Favourite KBTU courses",
+    "next_interests": "Sport, code, mountains and movies",
+    "next_projects": "ML and web projects",
+    "next_activities": "Olympiads, hackathons, sport",
+    "next_plans": "Where I am heading",
+    "next_contact": "Write me a message"
   },
   "about": {
     "kicker": "about",
@@ -141,7 +137,12 @@
     "fact_school": "School",
     "fact_school_v": "Gymnasium No. 73, Almaty (2013–2024)",
     "fact_focus": "Focus",
-    "fact_focus_v": "Machine learning, algorithms, mathematics"
+    "fact_focus_v": "Machine learning, algorithms, mathematics",
+    "counter_cycling": "years of competitive cycling",
+    "counter_school": "years at Gymnasium No. 73",
+    "counter_year": "course at KBTU",
+    "counter_peak": "metres — Big Almaty Peak",
+    "numbers_title": "In numbers"
   },
   "journey": {
     "kicker": "journey",
@@ -194,7 +195,8 @@
   "plans": {
     "kicker": "plans",
     "title": "Future plans",
-    "now_title": "Currently studying"
+    "now_title": "Now",
+    "goal_kicker": "goal"
   },
   "contact": {
     "kicker": "contact",
