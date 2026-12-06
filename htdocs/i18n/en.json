@@ -247,7 +247,9 @@
     "made": "Designed and built in Almaty as a Software Engineering project (KBTU, TSIS #01).",
     "privacy": "Privacy",
     "top": "Back to top",
-    "care": "Made with care in Almaty"
+    "care": "Made with care in Almaty",
+    "social": "Elsewhere",
+    "opens_new": "opens in a new tab"
   },
   "e404": {
     "kicker": "404",

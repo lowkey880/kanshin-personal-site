@@ -22,3 +22,7 @@
 9. san-francisco-golden-gate becomes PUBLIC and is the Home hero photo; the suit portrait stays on About.
    (Supersedes the PRIVATE classification of this one photo in decision 4.)
 
+# Owner decisions (2026-12-06)
+
+10. Publish GitHub https://github.com/lowkey880 and Telegram lowkey880 (t.me/lowkey880) in the footer
+    (supersedes "GitHub / Telegram not published" from the first answers). LinkedIn stays unpublished.

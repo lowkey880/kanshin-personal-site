@@ -54,7 +54,8 @@ No posters, logos or third-party photos are used. Film cards are text only.
 | Grades, GPA, transcripts, diplomas, olympiad places | Omitted | Required by brief; olympiads mentioned as participation only |
 | Email (arseniykanshin@gmail.com) | Public (obfuscated) | Assembled by JS; scrapers see no plain address |
 | Phone, home address, ID numbers, documents | Omitted | |
-| GitHub, Telegram, LinkedIn | Omitted (for now) | Owner's decision |
+| GitHub (github.com/lowkey880), Telegram (@lowkey880) | Public | Owner decision 2026-12-06 (was omitted); footer links from `content/social.json`, open in a new tab, no tracking or embeds (links only, no requests to third parties) |
+| LinkedIn | Omitted | Owner's decision |
 | Codeforces handle, rating, link | Omitted | Owner decision 2026-12-05; text only says the owner solves problems on Codeforces |
 | Teammates' names (ML project) | Omitted | No consent requested |
 | Studio portrait (About) | Public | |
@@ -67,6 +68,7 @@ No posters, logos or third-party photos are used. Film cards are text only.
 
 | Date | Item | From → To | Decided by | Reason and checks |
 |---|---|---|---|---|
+| 2026-12-06 | GitHub and Telegram handle `lowkey880` | Omitted → **Public** (footer) | Owner | Public profiles chosen by the owner; Telegram exposes a username only, not a phone number. Same handle is already public via the PremiumDrive repository link |
 | 2026-12-05 | `san-francisco-golden-gate` | Private → **Public** | Owner | Owner wants it as the Home hero photo. Checks: shows only the owner and a well-known public landmark; people in the background are distant and not identifiable; no home, school or routine location revealed; EXIF/GPS were stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved from `photos.private.json` to `content/photos.json`; alt text rewritten in third person. Photographer still TODO_FILL (O-3). |
 
 ## 4. Privacy and ethical risk assessment

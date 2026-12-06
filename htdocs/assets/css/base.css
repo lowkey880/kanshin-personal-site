@@ -88,6 +88,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .site-footer a { color: var(--ink-2); text-decoration: none; }
 .site-footer a:hover { color: var(--accent-ink); text-decoration: underline; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 500; text-decoration: none; transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+.social a:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; flex: none; }
+.social a svg path { fill: currentColor; }
+.social .handle { color: var(--muted); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .04em; }
 .site-footer .care { color: var(--accent-ink); font-family: var(--font-mono); font-weight: 500; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 
 /* Ornament divider (koshkar-muyiz inspired, original SVG) */

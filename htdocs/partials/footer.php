@@ -16,7 +16,17 @@
       <a href="#main"><?= e(t('footer.top')) ?></a>
     </nav>
     </div>
-    <p class="care" style="margin:0"><?= e(t('footer.care')) ?></p>
+    <div class="footer-row">
+      <ul class="social" aria-label="<?= e(t('footer.social')) ?>">
+        <?php foreach (content('social')['items'] ?? [] as $sl): ?>
+        <li><a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener noreferrer me">
+          <?= $sl['id'] === 'github' ? github_icon() : icon($sl['id']) ?>
+          <span><?= e($sl['label']) ?></span> <span class="handle"><?= e($sl['handle']) ?></span>
+          <span class="sr-only">(<?= e(t('footer.opens_new')) ?>)</span></a></li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="care" style="margin:0"><?= e(t('footer.care')) ?></p>
+    </div>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>

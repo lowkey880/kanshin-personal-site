@@ -1,0 +1,17 @@
+{
+  "_note": "Public social links, owner decision 2026-12-06. LinkedIn is still not published.",
+  "items": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "lowkey880",
+      "url": "https://github.com/lowkey880"
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "handle": "@lowkey880",
+      "url": "https://t.me/lowkey880"
+    }
+  ]
+}
