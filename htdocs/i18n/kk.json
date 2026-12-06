@@ -9,7 +9,8 @@
     "meta.*.description — length and style for search snippets (TODO_REVIEW)",
     "Clean Sky redesign 2026-12-05: home.roles (new list), home.now_chip, home.marquee, footer.care ('ықыласпен'), subjects.area_* (ЖИ = жасанды интеллект), projects.github (TODO_REVIEW)",
     "Home 'Next' cards 2026-12-06: home.next_* descriptions, about.numbers_title (TODO_REVIEW)",
-    "home.intro (new text from owner 2026-12-06) and home.roles (ML first): full native-speaker check (TODO_REVIEW)"
+    "home.intro (new text from owner 2026-12-06) and home.roles (ML first): full native-speaker check (TODO_REVIEW)",
+    "Mountains 2026-12-06: content/peaks.json (Күмбел, Шымбұлақ, Талғар names), interests.peaks_*/skyline_*/ladder_*/progress_*, plans.talgar_* (TODO_REVIEW)"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -61,7 +62,8 @@
     "next": "Келесі фото",
     "zoom": "Фотоны ашу",
     "chart_table": "Графиктің деректері кесте түрінде",
-    "value": "Мәні"
+    "value": "Мәні",
+    "unit_m": "м"
   },
   "meta": {
     "home": {
@@ -183,10 +185,23 @@
     "week_title": "Менің аптам қалай өтеді",
     "week_desc": "Аптадағы уақыттың шамамен үлесі.",
     "running_title": "Жүгіру, аптасына км",
-    "peak_title": "Үлкен Алматы шыңы",
-    "peak_desc": "Тауды схемалық бейнелеу, өлшенген биіктік профилі емес.",
     "movies_title": "Менің үздік 3 фильмім",
-    "empty_sport": "Жақында көбірек болады."
+    "empty_sport": "Жақында көбірек болады.",
+    "peaks_title": "Мен шыққан шыңдар",
+    "goal_title": "Келесі мақсат",
+    "goal_label": "Мақсат",
+    "status_climbed": "бағындырылды",
+    "status_goal": "мақсат",
+    "col_peak": "Шың",
+    "col_height": "Биіктігі",
+    "col_status": "Мәртебесі",
+    "skyline_title": "Шыңдарымның сұлбасы",
+    "skyline_desc": "Әр сұлбаның биіктігі шыңның нақты биіктігіне пропорционал. Талғар шыңы (үзік сызық) — мақсат.",
+    "ladder_title": "Биіктік баспалдағы",
+    "ladder_desc": "0–5000 м шкала, барлық шыңдармен; нүкте — менің ең биік нүктем.",
+    "my_highest": "менің ең биік нүктем",
+    "progress_title": "Талғарға дейінгі жол",
+    "progress_desc": "Ең биік шыңым Талғар шыңымен салыстырғанда."
   },
   "projects": {
     "kicker": "жобалар",
@@ -207,7 +222,10 @@
     "kicker": "жоспарлар",
     "title": "Болашақ жоспарлары",
     "now_title": "Қазір",
-    "goal_kicker": "мақсат"
+    "goal_kicker": "мақсат",
+    "talgar_title": "Талғар шыңына шығу (4979 м)",
+    "talgar_text": "Іле Алатауының ең биік нүктесі және таудағы келесі үлкен мақсатым.",
+    "talgar_link": "Таулар және жетістік"
   },
   "contact": {
     "kicker": "байланыс",

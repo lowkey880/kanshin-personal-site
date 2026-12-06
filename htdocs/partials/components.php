@@ -50,6 +50,7 @@ function icon(string $name): string
         'p-activities' => '<path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8.5 20h7M10 16h4v4h-4z"/>',
         'p-plans'      => '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
         'p-contact'    => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+        'p-mountain'   => '<path d="M2.5 20 9 8l4 6.5 2.5-3.5L21.5 20z"/><path d="m7.3 11 1.7 1.5 1.6-1.4"/>',
         'telegram'     => '<path d="M21 4 3 11.2l6 2.1L18 7l-6.8 7.6.3 5.4 3-3.7 4 3z"/>',
         'pin'  => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     ];
@@ -189,15 +190,132 @@ function data_table(array $items, string $valueSuffix = ''): string
     return '<details class="chart-data"><summary>' . e(t('ui.chart_table')) . '</summary><table class="data-table"><thead><tr><th>' . e(t('ui.value')) . '</th><th>#</th></tr></thead><tbody>' . $rows . '</tbody></table></details>';
 }
 
-/** Mountain silhouette illustration (decorative; labelled schematic). */
-function peak_illustration(): string
+/** Peaks with a real numeric height (TODO_VERIFY heights are never drawn). */
+function peaks_with_height(array $peaks): array
 {
-    return '<svg viewBox="0 0 480 220" role="img" aria-labelledby="peak-t peak-d"><title id="peak-t">' . e(t('interests.peak_title')) . ' — 3680 m</title><desc id="peak-d">' . e(t('interests.peak_desc')) . '</desc>'
-        . '<path class="grid-line" d="M0 200 H480"/>'
-        . '<path class="area" d="M0 200 L60 150 L110 165 L190 80 L240 40 L290 85 L340 70 L400 130 L440 120 L480 160 L480 200 Z"/>'
-        . '<path class="line area-line" pathLength="1" d="M0 200 L60 150 L110 165 L190 80 L240 40 L290 85 L340 70 L400 130 L440 120 L480 160"/>'
-        . '<circle class="dot" cx="240" cy="40" r="5"/>'
-        . '<text x="252" y="34">3680 m</text></svg>';
+    return array_values(array_filter($peaks, fn($p) => is_int($p['height'] ?? null)));
+}
+
+/** "3680 m" / "≈ 3200 m" in the current language. */
+function peak_height(array $p): string
+{
+    return (!empty($p['approx']) ? '≈ ' : '') . $p['height'] . ' ' . t('ui.unit_m');
+}
+
+/** Visually hidden data table shared by the mountain charts (accessible alternative). */
+function peaks_table(array $peaks, string $caption): string
+{
+    $out = '<table class="sr-only"><caption>' . e($caption) . '</caption><thead><tr><th scope="col">' . e(t('interests.col_peak'))
+        . '</th><th scope="col">' . e(t('interests.col_height')) . '</th><th scope="col">' . e(t('interests.col_status')) . '</th></tr></thead><tbody>';
+    foreach (peaks_with_height($peaks) as $p) {
+        $out .= '<tr><th scope="row">' . e(L($p['name'])) . '</th><td>' . e(peak_height($p)) . '</td><td>'
+            . e(t('interests.status_' . $p['status'])) . '</td></tr>';
+    }
+    return $out . '</tbody></table>';
+}
+
+/**
+ * Skyline: one silhouette per summit, height proportional to altitude (0–5000 m → 0–220 px),
+ * snow cap on top, sorted low → high, the goal drawn as a dashed outline.
+ */
+function skyline_chart(array $peaks): string
+{
+    $list = peaks_with_height($peaks);
+    usort($list, fn($a, $b) => $a['height'] <=> $b['height']);
+    $n = count($list);
+    if ($n === 0) {
+        return '';
+    }
+    $W = 900; $base = 262; $scale = 220 / 5000; $axis = 64;
+    $slot = ($W - $axis - 16) / $n;
+    $svg = '<svg viewBox="0 0 ' . $W . ' 290" role="img" aria-labelledby="sky-t sky-d"><title id="sky-t">' . e(t('interests.skyline_title'))
+        . '</title><desc id="sky-d">' . e(t('interests.skyline_desc')) . '</desc>'
+        . '<defs><linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-g1"/><stop offset="1" class="sky-g2"/></linearGradient>'
+        . '<clipPath id="sky-clip"><rect x="' . $axis . '" y="0" width="' . ($W - $axis) . '" height="' . $base . '"/></clipPath></defs>';
+    foreach ([1000, 2000, 3000, 4000, 5000] as $h) {
+        $y = round($base - $h * $scale, 1);
+        $svg .= '<path class="grid-line" d="M' . $axis . ' ' . $y . ' H' . $W . '"/><text x="' . ($axis - 8) . '" y="' . ($y + 4) . '" text-anchor="end">' . $h . '</text>';
+    }
+    $svg .= '<g clip-path="url(#sky-clip)">';
+    foreach ($list as $i => $p) {
+        $cx = round($axis + $slot * ($i + 0.5), 1);
+        $top = round($base - $p['height'] * $scale, 1);
+        $w = $slot * (0.5 + 0.12 * $p['height'] / 5000);   // neighbours may overlap a little, like a real ridge
+        $l = round($cx - $w, 1); $r = round($cx + $w, 1);
+        // gentle asymmetric silhouette with a shoulder on each side
+        $sh = round($base - $p['height'] * $scale * 0.55, 1);
+        $d = "M$l $base L" . round($cx - $w * 0.45, 1) . " $sh L$cx $top L" . round($cx + $w * 0.38, 1) . ' ' . round($sh + 10, 1) . " L$r $base Z";
+        // Snow cap: points 35 % down each upper slope, zig-zag lower edge
+        $lx1 = $cx - $w * 0.45; $ly1 = $sh; $rx1 = $cx + $w * 0.38; $ry1 = $sh + 10; $f = 0.35;
+        $pl = [$cx + ($lx1 - $cx) * $f, $top + ($ly1 - $top) * $f];
+        $pr = [$cx + ($rx1 - $cx) * $f, $top + ($ry1 - $top) * $f];
+        $mid = $top + ($ly1 - $top) * $f * 0.7;
+        $cap = 'M' . $cx . ' ' . $top . ' L' . round($pl[0], 1) . ' ' . round($pl[1], 1)
+            . ' L' . round(($pl[0] + $cx) / 2, 1) . ' ' . round($mid, 1) . ' L' . round($cx + 3, 1) . ' ' . round($pl[1] - 2, 1)
+            . ' L' . round(($pr[0] + $cx) / 2 + 4, 1) . ' ' . round($mid + 2, 1) . ' L' . round($pr[0], 1) . ' ' . round($pr[1], 1) . ' Z';
+        $goal = $p['status'] === 'goal';
+        $label = L($p['name']) . ' — ' . peak_height($p) . ($goal ? ' (' . t('interests.goal_label') . ')' : '');
+        $svg .= '<g class="peak' . ($goal ? ' goal' : '') . '" tabindex="0" style="--i:' . $i . '" aria-label="' . e($label) . '">'
+            . '<title>' . e($label) . '</title>'
+            . '<path class="peak-shape" fill="url(#sky-g)" d="' . $d . '"/>'
+            . ($goal ? '' : '<path class="peak-cap" d="' . $cap . '"/>')
+            . '<g class="peak-tip"><text class="peak-name" x="' . $cx . '" y="' . round($top - 26, 1) . '" text-anchor="middle">' . e(L($p['name'])) . '</text>'
+            . '<text class="peak-h" x="' . $cx . '" y="' . round($top - 10, 1) . '" text-anchor="middle">' . e(peak_height($p)) . ($goal ? ' · ' . e(t('interests.goal_label')) : '') . '</text></g>'
+            . '</g>';
+    }
+    return $svg . '</g><path class="baseline" d="M' . $axis . ' ' . $base . ' H' . $W . '"/></svg>' . peaks_table($peaks, t('interests.skyline_title'));
+}
+
+/** Vertical 0–5000 m scale with a marker per summit; a dot climbs to the highest climbed point. */
+function altitude_ladder(array $peaks): string
+{
+    $list = peaks_with_height($peaks);
+    if (!$list) {
+        return '';
+    }
+    $top = 20; $bot = 330; $x = 70;
+    $y = fn(int $h) => round($bot - ($bot - $top) * $h / 5000, 1);
+    $best = max(array_map(fn($p) => $p['status'] === 'climbed' ? $p['height'] : 0, $list));
+    $svg = '<svg viewBox="0 0 340 350" role="img" aria-labelledby="lad-t lad-d"><title id="lad-t">' . e(t('interests.ladder_title'))
+        . '</title><desc id="lad-d">' . e(t('interests.ladder_desc')) . ' ' . e($best . ' ' . t('ui.unit_m')) . '</desc>';
+    for ($h = 0; $h <= 5000; $h += 1000) {
+        $svg .= '<path class="grid-line" d="M' . ($x - 8) . ' ' . $y($h) . ' H' . ($x + 8) . '"/><text x="' . ($x - 14) . '" y="' . ($y($h) + 4) . '" text-anchor="end">' . $h . '</text>';
+    }
+    $svg .= '<path class="ladder-rail" d="M' . $x . ' ' . $y(0) . ' V' . $y(5000) . '"/>'
+        . '<path class="line ladder-done" pathLength="1" d="M' . $x . ' ' . $y(0) . ' V' . $y($best) . '"/>';
+    usort($list, fn($a, $b) => $a['height'] <=> $b['height']);
+    $prevY = 9999;
+    foreach ($list as $i => $p) {
+        $py = $y($p['height']);
+        $ty = min($py + 4, $prevY - 16);   // keep labels apart when heights are close
+        $prevY = $ty;
+        $goal = $p['status'] === 'goal';
+        $isBest = !$goal && $p['height'] === $best;
+        $svg .= '<g class="rung' . ($goal ? ' goal' : '') . '"><path d="M' . ($x + 12) . ' ' . $py . ' H' . ($x + 34) . '"/>'
+            . '<text x="' . ($x + 42) . '" y="' . $ty . '"><tspan class="lbl">' . e(L($p['name'])) . '</tspan> ' . e(peak_height($p)) . '</text>'
+            . ($isBest ? '<text class="climber-note" x="' . ($x + 42) . '" y="' . ($ty - 16) . '">↑ ' . e(t('interests.my_highest')) . '</text>' : '')
+            . '</g>';
+    }
+    $svg .= '<g class="climber" style="--rise:' . round($y($best) - $y(0), 1) . 'px"><circle cx="' . $x . '" cy="' . $y(0) . '" r="7"/></g>';
+    return $svg . '</svg>';
+}
+
+/** Ring: best climbed height / goal height, animated fill. */
+function goal_progress(array $peaks): string
+{
+    $list = peaks_with_height($peaks);
+    $goal = array_values(array_filter($list, fn($p) => $p['status'] === 'goal'))[0] ?? null;
+    $climbed = array_filter($list, fn($p) => $p['status'] === 'climbed');
+    if (!$goal || !$climbed) {
+        return '';
+    }
+    $best = max(array_map(fn($p) => $p['height'], $climbed));
+    $pct = (int) round(100 * $best / $goal['height']);
+    $m = t('ui.unit_m');
+    return '<div class="progress-ring" style="--pct:' . $pct . '">'
+        . '<svg viewBox="0 0 120 120" role="img" aria-labelledby="pg-t"><title id="pg-t">' . e(t('interests.progress_title') . ': ' . $best . ' / ' . $goal['height'] . ' ' . $m . ' = ' . $pct . '%') . '</title>'
+        . '<circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fill" cx="60" cy="60" r="50" pathLength="100" transform="rotate(-90 60 60)"/></svg>'
+        . '<div class="ring-text" aria-hidden="true"><strong>' . $pct . '%</strong><span>' . $best . ' / ' . $goal['height'] . ' ' . e($m) . '</span></div></div>';
 }
 
 /** Obfuscated email: the address never appears in the HTML source (reversed, built by JS). */

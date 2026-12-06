@@ -1,0 +1,65 @@
+{
+  "_note": "Owner data 2026-12-06. Heights only as given by the owner; no routes or GPS data. An item whose height is TODO_VERIFY is hidden in production. status: climbed | goal.",
+  "items": [
+    {
+      "id": "big-almaty",
+      "status": "climbed",
+      "height": 3680,
+      "approx": false,
+      "photo": "big-almaty-peak-3680",
+      "name": {
+        "en": "Big Almaty Peak",
+        "ru": "Пик Большой Алматинский",
+        "kk": "Үлкен Алматы шыңы"
+      },
+      "note": {
+        "en": "My highest summit so far.",
+        "ru": "Моя самая высокая вершина на сегодня.",
+        "kk": "Әзірге ең биік шыңым."
+      }
+    },
+    {
+      "id": "kumbel",
+      "status": "climbed",
+      "height": 3200,
+      "approx": true,
+      "name": {
+        "en": "Kumbel Peak",
+        "ru": "Пик Кумбель",
+        "kk": "Күмбел шыңы"
+      },
+      "note": {
+        "en": "Sources give 3180–3230 m.",
+        "ru": "Источники дают 3180–3230 м.",
+        "kk": "Дереккөздерде 3180–3230 м."
+      }
+    },
+    {
+      "id": "chimbulak",
+      "status": "climbed",
+      "height": "TODO_VERIFY",
+      "approx": false,
+      "name": {
+        "en": "Chimbulak Peak",
+        "ru": "Пик Чимбулак",
+        "kk": "Шымбұлақ шыңы"
+      }
+    },
+    {
+      "id": "talgar",
+      "status": "goal",
+      "height": 4979,
+      "approx": false,
+      "name": {
+        "en": "Talgar Peak",
+        "ru": "Пик Талгар",
+        "kk": "Талғар шыңы"
+      },
+      "note": {
+        "en": "The highest point of the Trans-Ili Alatau. My next big goal.",
+        "ru": "Высшая точка Заилийского Алатау. Моя следующая большая цель.",
+        "kk": "Іле Алатауының ең биік нүктесі. Менің келесі үлкен мақсатым."
+      }
+    }
+  ]
+}

@@ -26,3 +26,8 @@
 
 10. Publish GitHub https://github.com/lowkey880 and Telegram lowkey880 (t.me/lowkey880) in the footer
     (supersedes "GitHub / Telegram not published" from the first answers). LinkedIn stays unpublished.
+11. big-almaty-peak-3680 becomes PUBLIC: main image of Interests > Mountains with a "3680 m" badge.
+12. Summits climbed: Big Almaty Peak 3680 m; Kumbel Peak ≈ 3200 m (sources 3180–3230 m); Chimbulak Peak —
+    height TODO_VERIFY (hidden until confirmed). Goal: Talgar Peak 4979 m, highest point of the Trans-Ili Alatau
+    (shown in Mountains and on Plans). Charts use only these heights — no GPS tracks or invented routes.
+

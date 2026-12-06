@@ -31,7 +31,7 @@ and marked `"kk_review": true` in content files.
 | Studio portrait on About (navy pinstripe suit, school years) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
 | ML project title slide | `project-ml-student-success-*.{webp,jpg}` | Owner's team slide; teammates' names removed (checked visually); cartoon illustration source **TODO_FILL** | Illustration licence **TODO_FILL** — published by owner's decision; **open item**, replace the image if the licence cannot be confirmed | Public |
 | PremiumDrive screenshot | `project-premiumdrive-*.{webp,jpg}` | Owner's own screenshot | Owner | Public |
-| Big Almaty Peak summit | private | Photographer **TODO_FILL** | Owner | **Private** |
+| Big Almaty Peak summit (Interests → Mountains, badge "3680 m") — reclassified private → public, see §3a | `assets/img/public/big-almaty-peak-3680-*.{webp,jpg}` (480/960) | Photographer **TODO_FILL** | Owner is the subject; only the owner in the frame; EXIF/GPS stripped | **Public** |
 | San Francisco — Golden Gate (**Home hero**) — reclassified private → public, see §3a | `assets/img/public/san-francisco-golden-gate-*.{webp,jpg}` (480/960/1600) | Photographer **TODO_FILL** | Owner is the subject; EXIF/GPS stripped; only distant, unidentifiable people in the background | **Public** |
 | San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
 | Mirror-ball sculpture in the mountains (place TODO_FILL) | private | **TODO_FILL** | Owner | **Private** |
@@ -60,7 +60,9 @@ No posters, logos or third-party photos are used. Film cards are text only.
 | Teammates' names (ML project) | Omitted | No consent requested |
 | Studio portrait (About) | Public | |
 | Golden Gate photo (Home hero) | Public | Reclassified 2026-12-05, see §3a |
-| Other travel / mountain photos (4) | Private | Behind authentication |
+| Big Almaty Peak summit photo | Public | Reclassified 2026-12-06, see §3a |
+| Summits climbed (names + heights) and the Talgar goal | Public | Owner data 2026-12-06 (`content/peaks.json`); unverified heights hidden (TODO_VERIFY); no routes, dates or GPS tracks |
+| Other travel photos (3) | Private | Behind authentication |
 | Bystanders in Istanbul photo | Private | Behind authentication, not shown publicly |
 | Contact form messages (visitors' name/email) | Private | Stored in DB, visible only to the owner; IP stored only as salted hash |
 
@@ -68,6 +70,7 @@ No posters, logos or third-party photos are used. Film cards are text only.
 
 | Date | Item | From → To | Decided by | Reason and checks |
 |---|---|---|---|---|
+| 2026-12-06 | `big-almaty-peak-3680` | Private → **Public** | Owner | Main image of Interests → Mountains. Checks: only the owner in the frame (no bystanders), summit sign of a public peak, no date/route/home location; EXIF/GPS stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved to `content/photos.json`; alt text in third person. Photographer still TODO_FILL (O-3) |
 | 2026-12-06 | GitHub and Telegram handle `lowkey880` | Omitted → **Public** (footer) | Owner | Public profiles chosen by the owner; Telegram exposes a username only, not a phone number. Same handle is already public via the PremiumDrive repository link |
 | 2026-12-05 | `san-francisco-golden-gate` | Private → **Public** | Owner | Owner wants it as the Home hero photo. Checks: shows only the owner and a well-known public landmark; people in the background are distant and not identifiable; no home, school or routine location revealed; EXIF/GPS were stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved from `photos.private.json` to `content/photos.json`; alt text rewritten in third person. Photographer still TODO_FILL (O-3). |
 
@@ -94,7 +97,7 @@ no messenger IDs.
 |---|---|---|
 | O-1 | Portrait photographer name and permission to publish | Fill `author`/`permission_note` in `htdocs/content/photos.json` |
 | O-2 | Licence/source of the cartoon illustration on the ML title slide | Confirm or replace the image |
-| O-3 | Photographer of the 4 private photos and of the Golden Gate photo; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
+| O-3 | Photographer of the 3 private photos and of the Golden Gate and Big Almaty Peak photos; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
 | O-4 | ML project metrics | Publish only after the owner verifies exact values |
 | O-5 | Hackathon names | Optional; participation is already stated |
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |

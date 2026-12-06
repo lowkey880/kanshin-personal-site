@@ -7,6 +7,8 @@ $movies = items('movies');
 $skills = array_values(array_filter(content('skills')['items'] ?? [], 'publishable'));
 $week = content('week')['items'] ?? [];
 $run = content('running');
+$peaks = items('peaks');
+$goalPeak = array_values(array_filter($peaks, fn($p) => $p['status'] === 'goal'))[0] ?? null;
 $tabs = ['sport', 'code', 'mountains', 'movies'];
 include ROOT . '/partials/head.php';
 ?>
@@ -63,16 +65,47 @@ include ROOT . '/partials/head.php';
     </div>
 
     <div role="tabpanel" id="panel-mountains" aria-labelledby="tab-mountains" class="tab-panel" hidden>
-      <div class="split">
-        <ul class="list-rows">
-          <?php foreach ($in['mountains'] as $it): if (!publishable($it)) continue; ?>
-          <li><h3><?= e(L($it['label'])) ?></h3><p><?= e(L($it['text'])) ?></p></li>
-          <?php endforeach; ?>
-        </ul>
-        <figure class="chart"><?= peak_illustration() ?><figcaption><?= e(t('interests.peak_desc')) ?></figcaption></figure>
+      <div class="mtn-grid">
+        <figure class="mtn-photo">
+          <div class="portrait"><?= picture('big-almaty-peak-3680', '(max-width: 900px) 92vw, 440px') ?></div>
+          <span class="glass-badge">3680 <?= e(t('ui.unit_m')) ?></span>
+          <figcaption class="sr-only"><?= e(L(photo('big-almaty-peak-3680')['caption'] ?? '')) ?></figcaption>
+        </figure>
+        <div>
+          <h2 class="h-sub"><?= e(t('interests.peaks_title')) ?></h2>
+          <ul class="list-rows peaks-list">
+            <?php foreach ($peaks as $p): if ($p['status'] !== 'climbed') continue; ?>
+            <li<?= todo_class($p) ? ' class="is-todo"' : '' ?>>
+              <div class="peak-row"><h3><?= e(L($p['name'])) ?></h3>
+                <?php if (is_int($p['height'])): ?><span class="chip"><?= e(peak_height($p)) ?></span><?php endif; ?></div>
+              <?php if (!empty($p['note'])): ?><p><?= e(L($p['note'])) ?></p><?php endif; ?>
+            </li>
+            <?php endforeach; ?>
+          </ul>
+          <?php if ($goalPeak): ?>
+          <div class="card goal-card">
+            <p class="label" style="margin-bottom:10px"><?= e(t('interests.goal_title')) ?></p>
+            <h3><?= e(L($goalPeak['name'])) ?> — <?= e(peak_height($goalPeak)) ?></h3>
+            <p><?= e(L($goalPeak['note'])) ?></p>
+          </div>
+          <?php endif; ?>
+        </div>
+      </div>
+      <figure class="chart skyline" data-reveal>
+        <figcaption class="chart-head"><strong><?= e(t('interests.skyline_title')) ?></strong> <span><?= e(t('interests.skyline_desc')) ?></span></figcaption>
+        <?= skyline_chart($peaks) ?>
+      </figure>
+      <div class="split mtn-charts">
+        <figure class="chart ladder" data-reveal>
+          <figcaption class="chart-head"><strong><?= e(t('interests.ladder_title')) ?></strong> <span><?= e(t('interests.ladder_desc')) ?></span></figcaption>
+          <?= altitude_ladder($peaks) ?>
+        </figure>
+        <figure class="chart progress-chart" data-reveal>
+          <figcaption class="chart-head"><strong><?= e(t('interests.progress_title')) ?></strong> <span><?= e(t('interests.progress_desc')) ?></span></figcaption>
+          <?= goal_progress($peaks) ?>
+        </figure>
       </div>
     </div>
-
     <div role="tabpanel" id="panel-movies" aria-labelledby="tab-movies" class="tab-panel" hidden>
       <h2 style="font-size:1.4rem"><?= e(t('interests.movies_title')) ?></h2>
       <div class="cards">

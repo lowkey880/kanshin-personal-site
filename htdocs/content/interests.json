@@ -55,19 +55,5 @@
       }
     }
   ],
-  "mountains": [
-    {
-      "id": "peak",
-      "label": {
-        "en": "Big Almaty Peak, 3680 m",
-        "ru": "Пик Большой Алматинский, 3680 м",
-        "kk": "Үлкен Алматы шыңы, 3680 м"
-      },
-      "text": {
-        "en": "I hike in the mountains and have summited Big Almaty Peak.",
-        "ru": "Хожу в горы и поднимался на пик Большой Алматинский.",
-        "kk": "Тауға шығамын және Үлкен Алматы шыңына көтерілдім."
-      }
-    }
-  ]
+  "mountains": []
 }

@@ -274,3 +274,74 @@ a.next-card { display: flex; flex-direction: column; min-height: 220px; }
 
 /* Plans: "Now" block */
 .now-text { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.5; color: var(--ink); max-width: 52ch; margin: 0; }
+
+/* Mountains tab */
+.mtn-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-bottom: clamp(48px, 7vw, 88px); }
+.mtn-photo { position: relative; margin: 0; }
+.mtn-photo .portrait { border-radius: var(--radius-hero); }
+.mtn-photo .portrait img { object-position: 50% 40%; }
+.glass-badge { position: absolute; left: 18px; bottom: 18px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.72); backdrop-filter: blur(12px) saturate(1.6); -webkit-backdrop-filter: blur(12px) saturate(1.6); border: 1px solid rgba(255,255,255,.8); color: #0F1E33; font: 700 1rem var(--font-head); letter-spacing: -.01em; box-shadow: 0 8px 24px -8px rgba(15,30,51,.3); }
+.h-sub { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.peak-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.peaks-list h3 { font-size: 1.2rem; }
+.goal-card { margin-top: 28px; border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--surface-blue); }
+.goal-card h3 { font-size: 1.3rem; }
+.chart-head { display: grid; gap: 4px; margin: 0 0 18px !important; }
+.chart-head strong { font-family: var(--font-head); font-size: 1.15rem; color: var(--ink); }
+.chart-head span { color: var(--muted); font-size: .9375rem; }
+.skyline { margin-bottom: clamp(40px, 6vw, 72px); }
+.mtn-charts { align-items: start; }
+
+/* Skyline: silhouettes rise one by one (clipped at the baseline) */
+.sky-g1 { stop-color: var(--accent); }
+.sky-g2 { stop-color: var(--glow); stop-opacity: .55; }
+.skyline .peak-shape { stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; transition: filter var(--dur-2) var(--ease); }
+.skyline .peak-cap { fill: #FFFFFF; stroke: none; }
+[data-theme="dark"] .skyline .peak-cap { fill: #EAF2FB; }
+.skyline .peak.goal .peak-shape { fill: color-mix(in srgb, var(--accent) 6%, transparent); stroke-dasharray: 7 6; stroke-width: 2; }
+.skyline .baseline { stroke: var(--line-strong); stroke-width: 2; }
+.skyline .peak { cursor: default; outline: none; }
+.skyline .peak-tip { opacity: 0; transition: opacity var(--dur-1) var(--ease); }
+.skyline .peak-name { font-family: var(--font-head) !important; font-weight: 700; font-size: 14px !important; fill: var(--ink) !important; }
+.skyline .peak-h { font-weight: 500; font-size: 12px !important; fill: var(--accent-ink) !important; }
+.skyline .peak:hover .peak-tip, .skyline .peak:focus .peak-tip, .skyline .peak.goal .peak-tip { opacity: 1; }
+.skyline .peak:hover .peak-shape, .skyline .peak:focus .peak-shape { filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.skyline .peak:focus-visible .peak-shape { stroke: var(--focus); stroke-width: 3; }
+.js .skyline .peak { transform: translateY(240px); transition: transform 1100ms var(--ease); transition-delay: calc(var(--i, 0) * 260ms + 120ms); }
+.js .skyline.in .peak { transform: none; }
+
+/* Altitude ladder: the climber dot rises to the highest climbed point */
+.ladder svg { max-width: 420px; }
+.ladder .ladder-rail { stroke: var(--line-strong); stroke-width: 4; stroke-linecap: round; }
+.ladder .ladder-done { stroke-width: 4 !important; }
+.ladder .rung path { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.ladder .rung.goal path { stroke-dasharray: 4 4; }
+.ladder .rung text { font-size: 12px; fill: var(--ink-2); }
+.ladder .rung .lbl { font-family: var(--font-head); font-weight: 700; font-size: 13px; fill: var(--ink); }
+.ladder .climber circle { fill: var(--accent); stroke: var(--surface); stroke-width: 3; filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.ladder .climber { transform: translateY(var(--rise)); }
+.js .ladder .climber { transform: none; transition: transform 1800ms var(--ease) 400ms; }
+.js .ladder.in .climber { transform: translateY(var(--rise)); }
+.ladder .climber-note { font-size: 11px; fill: var(--accent-ink) !important; }
+
+/* Progress ring to the goal */
+.progress-ring { position: relative; width: min(260px, 100%); margin-inline: auto; }
+.progress-ring svg { transform: none; }
+.progress-ring .ring-bg { fill: none; stroke: var(--surface-blue); stroke-width: 10; }
+.progress-ring .ring-fill { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--pct)); }
+.js .progress-chart .ring-fill { stroke-dashoffset: 100; transition: stroke-dashoffset 1600ms var(--ease) 300ms; }
+.js .progress-chart.in .ring-fill { stroke-dashoffset: calc(100 - var(--pct)); }
+.ring-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
+.ring-text strong { font-family: var(--font-head); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+.ring-text span { font-family: var(--font-mono); font-weight: 500; font-size: .75rem; letter-spacing: .06em; color: var(--muted); }
+
+/* Plans: link card to the Talgar goal */
+.goal-link { display: flex !important; gap: 20px; align-items: flex-start; margin-top: clamp(32px, 5vw, 56px); max-width: 760px; }
+.goal-link .card-icon { margin: 0; flex: none; }
+.goal-body { display: grid; gap: 6px; }
+.goal-title { font-family: var(--font-head); font-size: 1.35rem; letter-spacing: -.02em; color: var(--ink); }
+.goal-body > span:not(.mono) { color: var(--ink-2); }
+.goal-link .more { color: var(--accent-ink); margin-top: 6px; }
+.goal-link .go { display: inline-block; transition: transform var(--dur-2) var(--ease); }
+.goal-link:hover .go { transform: translateX(8px); }
+@media (max-width: 900px) { .mtn-grid { grid-template-columns: 1fr; } .mtn-photo { max-width: 460px; } }

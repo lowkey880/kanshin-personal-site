@@ -50,6 +50,30 @@
       "privacy_note": "Reclassified private → public by owner decision 2026-12-05 (hero photo on Home). EXIF/GPS stripped. Only distant, unidentifiable people in the background."
     },
     {
+      "id": "big-almaty-peak-3680",
+      "visibility": "public",
+      "file": "big-almaty-peak-3680",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "On the summit of Big Almaty Peak, 3680 m",
+        "ru": "На вершине пика Большой Алматинский, 3680 м",
+        "kk": "Үлкен Алматы шыңының басында, 3680 м"
+      },
+      "alt": {
+        "en": "Arseniy Kanshin at the summit sign of Big Almaty Peak, making a peace sign, with snowy mountains and clouds below",
+        "ru": "Арсений Каньшин у таблички на вершине пика Большой Алматинский, показывает знак мира, вокруг заснеженные горы и облака",
+        "kk": "Арсений Каньшин Үлкен Алматы шыңының басындағы тақтайшаның қасында бейбітшілік белгісін көрсетіп тұр, айналада қарлы таулар мен бұлттар"
+      },
+      "author": "TODO_FILL",
+      "permission_note": "Owner is the subject; photographer TODO_FILL",
+      "widths": [
+        480,
+        960
+      ],
+      "privacy_note": "Reclassified private → public by owner decision 2026-12-06 (Interests > Mountains). Only the owner in the frame; EXIF/GPS stripped."
+    },
+    {
       "id": "project-ml-student-success",
       "visibility": "public",
       "file": "project-ml-student-success",

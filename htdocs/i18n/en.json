@@ -49,7 +49,8 @@
     "next": "Next photo",
     "zoom": "Open photo",
     "chart_table": "Chart data as a table",
-    "value": "Value"
+    "value": "Value",
+    "unit_m": "m"
   },
   "meta": {
     "home": {
@@ -171,10 +172,23 @@
     "week_title": "How my week goes",
     "week_desc": "Approximate share of my week.",
     "running_title": "Running, km per week",
-    "peak_title": "Big Almaty Peak",
-    "peak_desc": "Schematic illustration of the mountain, not a measured elevation profile.",
     "movies_title": "My top 3 films",
-    "empty_sport": "More soon."
+    "empty_sport": "More soon.",
+    "peaks_title": "Summits I have climbed",
+    "goal_title": "Next goal",
+    "goal_label": "Goal",
+    "status_climbed": "climbed",
+    "status_goal": "goal",
+    "col_peak": "Summit",
+    "col_height": "Height",
+    "col_status": "Status",
+    "skyline_title": "Skyline of my summits",
+    "skyline_desc": "Each mountain's height is proportional to its real altitude. Talgar Peak (dashed) is the goal.",
+    "ladder_title": "Altitude ladder",
+    "ladder_desc": "Scale 0–5000 m with every summit; the dot marks my highest point.",
+    "my_highest": "my highest point",
+    "progress_title": "Progress to Talgar",
+    "progress_desc": "My highest summit compared with Talgar Peak."
   },
   "projects": {
     "kicker": "projects",
@@ -195,7 +209,10 @@
     "kicker": "plans",
     "title": "Future plans",
     "now_title": "Now",
-    "goal_kicker": "goal"
+    "goal_kicker": "goal",
+    "talgar_title": "Climb Talgar Peak (4979 m)",
+    "talgar_text": "The highest point of the Trans-Ili Alatau and my next big mountain goal.",
+    "talgar_link": "Mountains and progress"
   },
   "contact": {
     "kicker": "contact",

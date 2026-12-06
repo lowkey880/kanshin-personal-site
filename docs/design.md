@@ -293,3 +293,15 @@ columns). "Now" moved to Plans, counters to About, interest cards and marquee re
 cursor-following glow inside the card. Trade-off: fewer flourishes, but no duplicated
 content, a shorter first page and calmer motion.
 
+### D-10 Mountain charts from real heights only (2026-12-06)
+Interests → Mountains: public summit photo (badge "3680 m"), list of climbed summits and the Talgar goal
+from `content/peaks.json`, and three pure-SVG charts rendered in PHP (`partials/components.php`):
+**skyline** (silhouette height ∝ altitude, snow caps, rise one by one, clipped at the baseline;
+goal dashed; hover/focus shows name + height; each summit is keyboard-focusable), **altitude ladder**
+(0–5000 m, a dot climbs to 3680 m) and **progress ring** (3680 / 4979 m = 74 %). Each SVG has
+`<title>/<desc>`; the skyline also carries a visually hidden data table. Animations start when the
+chart enters the viewport (`reveal.js` adds `.in`); under reduced motion and without JS the final
+state is shown. A height marked TODO_VERIFY is never drawn and the item is hidden in production.
+Replaces the earlier schematic "peak illustration". Rejected: a GPS/elevation-profile chart — no real
+track data exists, and inventing one would be a false claim (R-P03).
+
