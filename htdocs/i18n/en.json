@@ -149,7 +149,11 @@
     "area_design": "Software design",
     "area_algo": "Algorithms",
     "area_math": "Mathematics",
-    "area_web": "Web"
+    "area_web": "Web",
+    "anim_browser": "Browser",
+    "anim_server": "Server",
+    "anim_test": "Test",
+    "anim_accepted": "Accepted"
   },
   "interests": {
     "kicker": "interests",

@@ -652,3 +652,110 @@ a.poster:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .letterboxd-row { margin-top: 26px; }
 @media (max-width: 900px) { .posters { grid-template-columns: 1fr; } .poster { min-height: 300px; } }
 .about-numbers .counter .l { hyphens: auto; overflow-wrap: break-word; }
+
+/* ---------- Subjects: rows with a small looping illustration (D-15) ---------- */
+.subject-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.subject-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(18px, 3vw, 40px); align-items: center; }
+.subject-row:hover { border-color: var(--accent); transform: none; }
+.subject-text h3 { margin: 4px 0 6px; }
+.subject-text p { margin: 0; color: var(--ink-2); max-width: 60ch; }
+.subject-anim { width: 100%; }
+.subj { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; overflow: visible;
+  --sa: var(--accent); --sb: color-mix(in srgb, var(--accent) 42%, var(--surface)); --sf: color-mix(in srgb, var(--accent) 7%, var(--surface)); --st: var(--ink-2); }
+.subj text { font-family: var(--font-mono); font-size: 12px; fill: var(--st); }
+.subj .frame, .subj .win, .subj .term { fill: var(--sf); stroke: var(--line); }
+.subj .sep { stroke: var(--line); fill: none; }
+.subj .lbl { font-size: 11px; }
+.subj .d { fill: var(--sb); }
+@media (max-width: 760px) {
+  .subject-row { grid-template-columns: minmax(0, 1fr); }
+  .subject-anim { max-width: 260px; }
+}
+/* paused until the row is in view (JS adds .js-anim to the list and .playing to visible rows) */
+.js-anim .subject-row:not(.playing) .subj * { animation-play-state: paused !important; }
+
+/* 1. ML: points fade in, decision line rotates into place, loss curve draws */
+.subj-ml .pt { transform-box: fill-box; transform-origin: center; animation: sj-pt 9s var(--ease) calc(var(--i) * .12s) infinite both; }
+.subj-ml .ca { fill: var(--sa); }
+.subj-ml .cb { fill: var(--sb); stroke: var(--sa); stroke-width: 1.2; }
+.subj-ml .ml-line { stroke: var(--sa); stroke-width: 2.5; stroke-dasharray: 7 5; transform-box: fill-box; transform-origin: center; animation: sj-line 9s var(--ease) infinite both; }
+.subj-ml .axis { fill: none; stroke: var(--ink-2); stroke-width: 1.2; opacity: .6; }
+.subj-ml .loss-c { fill: none; stroke: var(--sa); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; animation: sj-loss 9s ease-out infinite both; }
+@keyframes sj-pt { 0% { opacity: 0; transform: scale(.3); } 8%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes sj-line { 0%, 22% { opacity: 0; transform: rotate(-70deg); } 28% { opacity: 1; transform: rotate(-70deg); } 46%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes sj-loss { 0%, 34% { stroke-dashoffset: 1; opacity: 1; } 64%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* 2. OOP: class boxes assemble, inheritance arrows draw, members appear */
+.subj-oop .box { fill: var(--sf); stroke: var(--sa); stroke-width: 1.5; }
+.subj-oop .sep { stroke: var(--sb); }
+.subj-oop .nm { font-family: var(--font-head); font-weight: 700; font-size: 14px; fill: var(--sa); text-anchor: middle; }
+.subj-oop .tri { fill: var(--surface); stroke: var(--sa); stroke-width: 1.2; }
+.subj-oop .inh line { stroke: var(--sa); stroke-width: 1.6; stroke-dasharray: 1; animation: sj-draw 8s var(--ease) infinite both; }
+.subj-oop .inh { animation: sj-inh 8s linear infinite both; }
+.subj-oop .cls { animation: sj-cls 8s var(--ease) calc(var(--i) * .35s) infinite both; }
+.subj-oop .mb { animation: sj-mb 8s var(--ease) calc(var(--i) * .2s) infinite both; }
+@keyframes sj-cls { 0% { opacity: 0; transform: translateY(14px); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes sj-inh { 0%, 22% { opacity: 0; } 24%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes sj-draw { 0%, 24% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+@keyframes sj-mb { 0%, 42% { opacity: 0; } 52%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* 3. Algorithms: bars sort (JS steps), then become a binary tree.
+   Default (no JS / reduced motion) = final frame: the tree. JS adds .bars-phase while sorting. */
+.subj-ads .bar { transition: transform .3s var(--ease), opacity .5s var(--ease); }
+.subj-ads .bar rect { fill: var(--sb); transition: fill .2s; }
+.subj-ads .bar text { text-anchor: middle; }
+.subj-ads .bar.cmp rect { fill: var(--sa); }
+.subj-ads .bar.done rect { fill: color-mix(in srgb, var(--accent) 70%, var(--surface)); }
+.subj-ads .bars { opacity: 0; transition: opacity .5s var(--ease); }
+.subj-ads .edge { stroke: var(--sb); stroke-width: 2; }
+.subj-ads .node circle { fill: var(--sf); stroke: var(--sa); stroke-width: 2; }
+.subj-ads .node text { text-anchor: middle; fill: var(--sa); font-weight: 700; }
+.subj-ads .node, .subj-ads .edge { transform-box: fill-box; transform-origin: center; transition: opacity .4s var(--ease) calc(var(--i) * .28s), transform .4s var(--ease) calc(var(--i) * .28s); }
+.subj-ads.bars-phase .bars { opacity: 1; }
+.subj-ads.bars-phase .node, .subj-ads.bars-phase .edge { opacity: 0; transform: scale(.3); transition-delay: 0s; }
+
+/* 4. Linear algebra: the grid and basis vectors transform by A and back */
+.subj-la .gl { stroke: var(--sb); stroke-width: 1; opacity: .7; }
+.subj-la .ax { stroke: var(--ink-2); stroke-width: 1.2; opacity: .55; }
+.subj-la .vi { stroke: var(--sa); stroke-width: 3; fill: none; }
+.subj-la .vj { stroke: color-mix(in srgb, var(--accent) 55%, var(--ink)); stroke-width: 3; fill: none; }
+.subj-la .head { stroke-width: 1; }
+.subj-la .vi.head { fill: var(--sa); }
+.subj-la .vj.head { fill: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.subj-la .la-t { animation: sj-la 8s ease-in-out infinite both; }
+.subj-la .m-a { font-size: 14px; }
+.subj-la .br { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+.subj-la .m-id text, .subj-la .m-x text { font-size: 12px; fill: var(--sa); text-anchor: end; }
+.subj-la .m-id { animation: sj-mid 8s ease-in-out infinite both; }
+.subj-la .m-x { animation: sj-mx 8s ease-in-out infinite both; }
+.subj-la .leg { font-weight: 700; font-size: 13px; }
+.subj-la .vi-t { fill: var(--sa); }
+.subj-la .vj-t { fill: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+@keyframes sj-la { 0%, 12% { transform: none; } 38%, 64% { transform: matrix(.94, .34, .04, 1.08, 0, 0); } 90%, 100% { transform: none; } }
+@keyframes sj-mid { 0%, 14% { opacity: 1; } 22%, 82% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes sj-mx { 0%, 14% { opacity: 0; } 22%, 82% { opacity: 1; } 90%, 100% { opacity: 0; } }
+
+/* 5. Web: code is typed, request/response travel, the page renders */
+.subj-web .url { fill: var(--surface); stroke: var(--line); }
+.subj-web .code { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.subj-web .src { fill: var(--sa); font-size: 13px; }
+.subj-web .cover { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); transform-box: fill-box; transform-origin: 100% 50%; transform: scaleX(0); animation: sj-type 9s steps(14) infinite both; }
+.subj-web .page .h1 { font-family: var(--font-head); font-weight: 800; font-size: 26px; fill: var(--ink); }
+.subj-web .page rect { fill: var(--sb); }
+.subj-web .page { animation: sj-page 9s var(--ease) infinite both; }
+.subj-web .wire { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.subj-web .req { fill: var(--sa); animation: sj-req 9s ease-in-out infinite both; }
+.subj-web .res { fill: var(--sb); stroke: var(--sa); animation: sj-res 9s ease-in-out infinite both; }
+@keyframes sj-type { 0%, 4% { transform: scaleX(1); } 26%, 100% { transform: scaleX(0); } }
+@keyframes sj-req { 0%, 28% { opacity: 0; transform: none; } 30% { opacity: 1; transform: none; } 44% { opacity: 1; transform: translateX(168px); } 46%, 100% { opacity: 0; transform: translateX(168px); } }
+@keyframes sj-res { 0%, 46% { opacity: 0; transform: none; } 48% { opacity: 1; transform: none; } 62% { opacity: 1; transform: translateX(-168px); } 64%, 100% { opacity: 0; transform: translateX(-168px); } }
+@keyframes sj-page { 0%, 62% { opacity: 0; transform: translateY(6px); } 70%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+
+/* 6. Competitive programming: tests pass one by one, then "Accepted" */
+.subj-icpc .cmd { fill: var(--ink); }
+.subj-icpc .ok { fill: none; stroke: var(--sa); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: sj-ok 8s var(--ease) calc(var(--i) * .7s) infinite both; }
+.subj-icpc .tl text { animation: sj-tl 8s var(--ease) calc(var(--i) * .7s) infinite both; }
+.subj-icpc .acc { font-weight: 700; font-size: 14px; fill: var(--sa); animation: sj-acc 8s var(--ease) infinite both; }
+@keyframes sj-tl { 0% { opacity: 0; } 3%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes sj-ok { 0%, 5% { stroke-dashoffset: 1; opacity: 1; } 10%, 76% { stroke-dashoffset: 0; opacity: 1; } 84%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sj-acc { 0%, 60% { opacity: 0; } 66%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }

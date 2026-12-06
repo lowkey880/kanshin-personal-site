@@ -68,6 +68,13 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .js .timeline.journey li .tl-photo { opacity: 1 !important; transform: none !important; }
   .js-cards .dest-card { transform: none !important; }
   a.poster:hover, a.poster:focus-visible { transform: none; }
+  /* Subjects: every illustration shows its static final frame */
+  .subj, .subj * { animation: none !important; }
+  .subj .loss-c, .subj .inh line, .subj .ok { stroke-dashoffset: 0 !important; }
+  .subj-web .cover { transform: scaleX(0) !important; }
+  .subj-web .req, .subj-web .res { opacity: 0 !important; }
+  .subj-la .m-id { opacity: 0 !important; }
+  .subj-la .la-t { transform: matrix(.94, .34, .04, 1.08, 0, 0) !important; }
   a.poster:hover .strip, a.poster:focus-visible .strip { transform: translateX(0); transition: none; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }

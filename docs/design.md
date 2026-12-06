@@ -401,3 +401,17 @@ with soft gold; Sound of Metal — maroon to charcoal with off-white. Hover/focu
 film's Letterboxd page (new tab, `rel="noopener noreferrer"`). Reduced motion: no lift/tilt, strip shown
 without sliding. A "My films on Letterboxd" button (and a Contact link) appears once the profile URL exists.
 
+
+### D-15 Subjects: one small illustration per subject (2026-12-06)
+Each subject row is a card: text on the left, a ~320×200 inline SVG on the right (below the text,
+max 260 px, on mobile). Own designs in the blue accent palette, decorative only (`aria-hidden`; the text
+describes the subject). ML: two classes of points appear, a dashed decision line rotates into place,
+a loss curve draws downward. OOP: Vehicle → Car/Bike boxes assemble, inheritance arrows draw, members
+appear. Algorithms: 8 bars bubble-sorted step by step by `subjects.js` (compared pair highlighted,
+swap = slide), then the bars fade and a binary search tree grows node by node. Linear algebra: grid and
+basis vectors i, j transform by A = R(20°)·shear(0.4) ≈ [[.94 .04] [.34 1.08]] and back, matrix shown
+beside. Web: `<h1>Hello</h1>` is typed, a request/response dot travels Browser ↔ Server, the page renders.
+Competitive programming: generic terminal, Test 1…5 get check marks, "Accepted · 0.12 s".
+CSS keyframe loops are paused until the row is in view (IntersectionObserver) and pause again out of
+view; hover speeds the row up ×1.3 (`playbackRate`) and turns the card border blue. Reduced motion or
+no JS: static final frame of every illustration.

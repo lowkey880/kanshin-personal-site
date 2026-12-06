@@ -562,3 +562,88 @@ function ml_scatter(): string
     }
     return $s . $legend . '</ul>';
 }
+
+/* ---------- Subjects: small looping illustrations (decorative, aria-hidden; own designs) ---------- */
+function subject_anim(string $id): string
+{
+    $open = '<svg class="subj subj-' . e($id) . '" viewBox="0 0 320 200" aria-hidden="true" focusable="false">';
+    switch ($id) {
+        case 'ml':
+            $a = [[34, 44], [60, 36], [42, 78], [76, 62], [30, 112], [96, 40]];
+            $b = [[120, 160], [150, 130], [170, 96], [140, 172], [176, 150], [110, 140]];
+            $s = '<rect class="frame" x="8" y="12" width="190" height="176" rx="12"/>';
+            foreach ($a as $i => [$x, $y]) { $s .= "<circle class=\"pt ca\" style=\"--i:$i\" cx=\"$x\" cy=\"$y\" r=\"6\"/>"; }
+            foreach ($b as $i => [$x, $y]) { $s .= '<rect class="pt cb" style="--i:' . ($i + 6) . '" x="' . ($x - 5.5) . '" y="' . ($y - 5.5) . '" width="11" height="11" rx="2"/>'; }
+            $s .= '<line class="ml-line" x1="29" y1="161" x2="177" y2="38"/>'
+                . '<rect class="frame" x="208" y="12" width="104" height="176" rx="12"/>'
+                . '<path class="axis" d="M222 32V158H302"/><path class="loss-c" pathLength="1" d="M226 40C238 100 252 128 298 142"/>'
+                . '<text class="lbl" x="226" y="176">' . e(t('learn.loss')) . '</text>';
+            break;
+        case 'oop':
+            $box = fn($x, $y, $w, $name, $m1, $m2, $i) => "<g class=\"cls\" style=\"--i:$i\"><rect class=\"box\" x=\"$x\" y=\"$y\" width=\"$w\" height=\"66\" rx=\"8\"/>"
+                . '<text class="nm" x="' . ($x + $w / 2) . '" y="' . ($y + 19) . '">' . $name . '</text><path class="sep" d="M' . $x . ' ' . ($y + 27) . 'h' . $w . '"/>'
+                . '<text class="mb" x="' . ($x + 10) . '" y="' . ($y + 43) . '">' . $m1 . '</text><text class="mb" x="' . ($x + 10) . '" y="' . ($y + 58) . '">' . $m2 . '</text></g>';
+            $s = '<defs><marker id="subj-tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path class="tri" d="M1 1L9 5L1 9z"/></marker></defs>'
+                . $box(110, 8, 100, 'Vehicle', '+ speed', '+ move()', 0)
+                . $box(14, 124, 122, 'Car', '+ doors', '+ park()', 1)
+                . $box(184, 124, 122, 'Bike', '+ gears', '+ ring()', 2)
+                . '<g class="inh"><line pathLength="1" x1="75" y1="124" x2="138" y2="76" marker-end="url(#subj-tri)"/><line pathLength="1" x1="245" y1="124" x2="182" y2="76" marker-end="url(#subj-tri)"/></g>';
+            break;
+        case 'ads':
+            $vals = [5, 2, 7, 1, 8, 3, 6, 4];
+            $s = '<g class="bars">';
+            foreach ($vals as $k => $v) {
+                $h = $v * 15;
+                $s .= '<g class="bar" data-v="' . $v . '" style="transform:translateX(' . (22 + $k * 36) . 'px)"><rect x="0" y="' . (150 - $h) . '" width="26" height="' . $h . '" rx="4"/><text x="13" y="168">' . $v . '</text></g>';
+            }
+            $s .= '</g><g class="tree">';
+            $n = [4 => [160, 26], 2 => [90, 76], 6 => [230, 76], 1 => [55, 126], 3 => [125, 126], 5 => [195, 126], 7 => [265, 126], 8 => [292, 174]];
+            foreach ([[4, 2], [4, 6], [2, 1], [2, 3], [6, 5], [6, 7], [7, 8]] as $i => [$p, $c]) {
+                $s .= '<line class="edge" style="--i:' . ($i + 1) . '" x1="' . $n[$p][0] . '" y1="' . $n[$p][1] . '" x2="' . $n[$c][0] . '" y2="' . $n[$c][1] . '"/>';
+            }
+            $i = 0;
+            foreach ($n as $v => [$x, $y]) {
+                $s .= '<g class="node" style="--i:' . $i++ . '"><circle cx="' . $x . '" cy="' . $y . '" r="13"/><text x="' . $x . '" y="' . ($y + 4) . '">' . $v . '</text></g>';
+            }
+            $s .= '</g>';
+            break;
+        case 'la':
+            $g = '';
+            for ($k = -3; $k <= 3; $k++) {
+                $c = $k === 0 ? 'ax' : 'gl';
+                $g .= '<line class="' . $c . '" x1="' . ($k * 40) . '" y1="-130" x2="' . ($k * 40) . '" y2="130"/><line class="' . $c . '" x1="-130" y1="' . ($k * 40) . '" x2="130" y2="' . ($k * 40) . '"/>';
+            }
+            $s = '<defs><clipPath id="subj-la-clip"><rect x="8" y="10" width="196" height="180" rx="12"/></clipPath></defs>'
+                . '<rect class="frame" x="8" y="10" width="196" height="180" rx="12"/>'
+                . '<g clip-path="url(#subj-la-clip)"><g transform="translate(96 120) scale(1 -1)"><g class="la-t">' . $g
+                . '<path class="vi" d="M0 0H33"/><path class="vi head" d="M40 0l-9 -5v10z"/>'
+                . '<path class="vj" d="M0 0V33"/><path class="vj head" d="M0 40l-5 -9h10z"/></g></g></g>'
+                . '<text class="m-a" x="212" y="104">A =</text>'
+                . '<path class="br" d="M248 76h-5v40h5M314 76h5v40h-5"/>'
+                . '<g class="m-id"><text x="272" y="93">1</text><text x="308" y="93">0</text><text x="272" y="111">0</text><text x="308" y="111">1</text></g>'
+                . '<g class="m-x"><text x="272" y="93">.94</text><text x="308" y="93">.04</text><text x="272" y="111">.34</text><text x="308" y="111">1.08</text></g>'
+                . '<text class="leg vi-t" x="214" y="150">i</text><text class="leg vj-t" x="226" y="150">j</text><text class="lbl" x="240" y="150">rot+shear</text>';
+            break;
+        case 'web':
+            $s = '<rect class="win" x="8" y="8" width="304" height="136" rx="10"/><path class="sep" d="M8 30h304"/>'
+                . '<circle class="d" cx="22" cy="19" r="3.5"/><circle class="d" cx="34" cy="19" r="3.5"/><circle class="d" cx="46" cy="19" r="3.5"/>'
+                . '<rect class="url" x="64" y="13" width="236" height="12" rx="6"/>'
+                . '<rect class="code" x="16" y="38" width="140" height="98" rx="6"/>'
+                . '<text class="src" x="24" y="62">&lt;h1&gt;Hello&lt;/h1&gt;</text><rect class="cover" x="22" y="50" width="130" height="18"/>'
+                . '<g class="page"><text class="h1" x="174" y="70">Hello</text><rect x="174" y="84" width="110" height="6" rx="3"/><rect x="174" y="98" width="84" height="6" rx="3"/></g>'
+                . '<text class="lbl" x="40" y="182" text-anchor="middle">' . e(t('subjects.anim_browser')) . '</text><text class="lbl" x="280" y="182" text-anchor="middle">' . e(t('subjects.anim_server')) . '</text>'
+                . '<path class="wire" d="M76 178H244"/><circle class="req" cx="76" cy="172" r="4.5"/><circle class="res" cx="244" cy="184" r="4.5"/>';
+            break;
+        case 'icpc':
+        default:
+            $s = '<rect class="term" x="8" y="10" width="304" height="180" rx="10"/><path class="sep" d="M8 30h304"/>'
+                . '<circle class="d" cx="22" cy="20" r="3.5"/><circle class="d" cx="34" cy="20" r="3.5"/><circle class="d" cx="46" cy="20" r="3.5"/>'
+                . '<text class="cmd" x="22" y="50">$ ./solve &lt; tests</text>';
+            for ($k = 1; $k <= 5; $k++) {
+                $y = 50 + $k * 20;
+                $s .= '<g class="tl" style="--i:' . $k . '"><text x="22" y="' . $y . '">' . e(t('subjects.anim_test')) . ' ' . $k . '</text><path class="ok" pathLength="1" d="M96 ' . ($y - 5) . 'l4 4 8-9"/></g>';
+            }
+            $s .= '<text class="acc" x="22" y="178">' . e(t('subjects.anim_accepted')) . ' · 0.12 s</text>';
+    }
+    return $open . $s . '</svg>';
+}

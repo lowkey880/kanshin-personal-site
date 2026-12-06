@@ -14,12 +14,15 @@ include ROOT . '/partials/head.php';
 </section>
 <section class="section">
   <div class="wrap">
-    <ul class="list-rows">
+    <ul class="subject-list">
       <?php foreach ($list as $i => $s): ?>
-      <li data-reveal<?= todo_class($s) ? ' class="is-todo"' : '' ?>>
-        <span class="mono">0<?= $i + 1 ?></span>
-        <h3><?= e(L($s['name'])) ?></h3>
-        <p><?= e(L($s['text'])) ?></p>
+      <li class="card subject-row<?= todo_class($s) ?>" data-reveal data-subj="<?= e($s['id']) ?>">
+        <div class="subject-text">
+          <span class="mono">0<?= $i + 1 ?></span>
+          <h3><?= e(L($s['name'])) ?></h3>
+          <p><?= e(L($s['text'])) ?></p>
+        </div>
+        <div class="subject-anim"><?= subject_anim($s['id']) ?></div>
       </li>
       <?php endforeach; ?>
     </ul>

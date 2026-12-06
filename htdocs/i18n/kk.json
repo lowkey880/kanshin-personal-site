@@ -166,7 +166,11 @@
     "area_design": "БҚ жобалау",
     "area_algo": "Алгоритмдер",
     "area_math": "Математика",
-    "area_web": "Веб"
+    "area_web": "Веб",
+    "anim_browser": "Браузер",
+    "anim_server": "Сервер",
+    "anim_test": "Тест",
+    "anim_accepted": "Accepted"
   },
   "interests": {
     "kicker": "қызығушылықтар",
