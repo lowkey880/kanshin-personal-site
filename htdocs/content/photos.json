@@ -48,7 +48,8 @@
         960,
         1600
       ],
-      "privacy_note": "Reclassified private → public by owner decision 2026-12-05 (hero photo on Home). EXIF/GPS stripped. Only distant, unidentifiable people in the background."
+      "privacy_note": "Reclassified private → public by owner decision 2026-12-05 (hero photo on Home). EXIF/GPS stripped. Only distant, unidentifiable people in the background.",
+      "_used_on": "index.php hero; interests.php — Travel gallery (San Francisco)"
     },
     {
       "id": "big-almaty-peak-3680",
@@ -73,6 +74,198 @@
         960
       ],
       "privacy_note": "Reclassified private → public by owner decision 2026-12-06 (Interests > Mountains). Only the owner in the frame; EXIF/GPS stripped."
+    },
+    {
+      "id": "travel-new-york",
+      "visibility": "public",
+      "file": "travel-new-york",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "Night view over Manhattan",
+        "ru": "Ночной вид на Манхэттен",
+        "kk": "Манхэттенге түнгі көрініс"
+      },
+      "alt": {
+        "en": "Arseniy at a glass-walled observation deck above Manhattan at night, city lights and skyscrapers behind",
+        "ru": "Арсений на смотровой площадке со стеклянным ограждением над ночным Манхэттеном, позади огни города и небоскрёбы",
+        "kk": "Арсений түнгі Манхэттен үстіндегі шыны қоршаулы шолу алаңында, артында қала шамдары мен зәулім ғимараттар"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-san-francisco-twin-peaks",
+      "visibility": "public",
+      "file": "travel-san-francisco-twin-peaks",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "Twin Peaks at sunset",
+        "ru": "Твин-Пикс на закате",
+        "kk": "Күн батқанда Твин-Пикс"
+      },
+      "alt": {
+        "en": "Arseniy on Twin Peaks in San Francisco at sunset, pink clouds over the city",
+        "ru": "Арсений на холме Твин-Пикс в Сан-Франциско на закате, розовые облака над городом",
+        "kk": "Арсений күн батқанда Сан-Францискодағы Твин-Пикс төбесінде, қала үстінде қызғылт бұлттар"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-los-angeles",
+      "visibility": "public",
+      "file": "travel-los-angeles",
+      "width": 1600,
+      "height": 1200,
+      "caption": {
+        "en": "City lights at dusk",
+        "ru": "Огни города в сумерках",
+        "kk": "Ымыртта қала шамдары"
+      },
+      "alt": {
+        "en": "Arseniy at a viewpoint above Los Angeles at dusk, the lit-up city stretching to the horizon",
+        "ru": "Арсений на смотровой площадке над Лос-Анджелесом в сумерках, огни города до горизонта",
+        "kk": "Арсений ымыртта Лос-Анджелес үстіндегі шолу алаңында, қала шамдары көкжиекке дейін"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-toronto",
+      "visibility": "public",
+      "file": "travel-toronto",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "The skyline from the water",
+        "ru": "Город с воды",
+        "kk": "Судан көрінетін қала"
+      },
+      "alt": {
+        "en": "Arseniy by the lake in Toronto, the CN Tower and downtown skyline behind him",
+        "ru": "Арсений у озера в Торонто, позади телебашня Си-Эн Тауэр и небоскрёбы центра",
+        "kk": "Арсений Торонтодағы көл жағасында, артында Си-Эн Тауэр мұнарасы мен орталықтағы зәулім ғимараттар"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-istanbul",
+      "visibility": "public",
+      "file": "travel-istanbul",
+      "width": 714,
+      "height": 1600,
+      "caption": {
+        "en": "The Blue Mosque",
+        "ru": "Голубая мечеть",
+        "kk": "Көк мешіт"
+      },
+      "alt": {
+        "en": "Arseniy in front of the Blue Mosque in Istanbul on a sunny day; faces of passers-by are blurred",
+        "ru": "Арсений перед Голубой мечетью в Стамбуле в солнечный день; лица прохожих размыты",
+        "kk": "Арсений шуақты күні Ыстамбұлдағы Көк мешіттің алдында; өтіп бара жатқандардың беттері бұлдыратылған"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py; bystanders' faces blurred by the owner (checked)",
+      "widths": [
+        480
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-da-nang",
+      "visibility": "public",
+      "file": "travel-da-nang",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "Mountains and cable cars",
+        "ru": "Горы и канатная дорога",
+        "kk": "Таулар мен аспалы жол"
+      },
+      "alt": {
+        "en": "Arseniy with a backpack looking over green mountains near Da Nang, yellow cable cars and the coast in the distance",
+        "ru": "Арсений с рюкзаком смотрит на зелёные горы под Дананг, вдали жёлтые кабинки канатной дороги и побережье",
+        "kk": "Арсений арқа сөмкемен Дананг маңындағы жасыл тауларға қарап тұр, алыста сары аспалы жол кабиналары мен жағалау"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-altai",
+      "visibility": "public",
+      "file": "travel-altai",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "Forested hills of the Altai",
+        "ru": "Лесистые холмы Алтая",
+        "kk": "Алтайдың орманды төбелері"
+      },
+      "alt": {
+        "en": "Arseniy seen from behind on a hillside, looking over forested hills and fields under a blue sky",
+        "ru": "Арсений со спины на склоне смотрит на лесистые холмы и поля под голубым небом",
+        "kk": "Арсений арқасынан, беткейде тұрып, көк аспан астындағы орманды төбелер мен егістікке қарап тұр"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "travel-altai-sculpture",
+      "visibility": "public",
+      "file": "travel-altai-sculpture",
+      "width": 1200,
+      "height": 1600,
+      "caption": {
+        "en": "Mirror-ball sculpture in the mountains",
+        "ru": "Скульптура из зеркальных шаров в горах",
+        "kk": "Таулардағы айна шарлардан жасалған мүсін"
+      },
+      "alt": {
+        "en": "Arseniy with arms crossed in front of a tall sculpture of mirror balls, flower beds and mountains behind",
+        "ru": "Арсений со скрещёнными руками перед высокой скульптурой из зеркальных шаров, позади клумбы и горы",
+        "kk": "Арсений қолын айқастырып, айна шарлардан жасалған биік мүсіннің алдында тұр, артында гүлзарлар мен таулар"
+      },
+      "author": "Owner (own photo)",
+      "permission_note": "Owner decision 2026-12-06: public; EXIF/GPS stripped by owner and again by make_images.py",
+      "widths": [
+        480,
+        960
+      ],
+      "_used_on": "interests.php — Travel tab (globe card + gallery)"
     }
   ]
 }

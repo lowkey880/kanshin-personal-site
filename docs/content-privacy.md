@@ -30,9 +30,7 @@ and marked `"kk_review": true` in content files.
 | Studio portrait in 11th grade — About & Journey, school node of the timeline, opens in a lightbox; caption "Me in 11th grade" (navy pinstripe suit) — **OPEN ITEM: photographer name and publication permission are TODO_FILL** | `assets/img/public/portrait-main-*.{webp,jpg}` | Studio photographer: **TODO_FILL** | Permission to publish: **TODO_FILL** (obtain before launch; the owner is the subject) | Public |
 | Big Almaty Peak summit (Interests → Mountains, badge "3680 m") — reclassified private → public, see §3a | `assets/img/public/big-almaty-peak-3680-*.{webp,jpg}` (480/960) | Photographer **TODO_FILL** | Owner is the subject; only the owner in the frame; EXIF/GPS stripped | **Public** |
 | San Francisco — Golden Gate (**Home hero**) — reclassified private → public, see §3a | `assets/img/public/san-francisco-golden-gate-*.{webp,jpg}` (480/960/1600) | Photographer **TODO_FILL** | Owner is the subject; EXIF/GPS stripped; only distant, unidentifiable people in the background | **Public** |
-| San Francisco — Twin Peaks | private | **TODO_FILL** | Owner | **Private** |
-| Mirror-ball sculpture in the mountains (place TODO_FILL) | private | **TODO_FILL** | Owner | **Private** |
-| Istanbul — Blue Mosque | private | **TODO_FILL** | Owner; **contains bystanders** (see R-P05) | **Private** |
+| Travel photos (Interests → Travel, globe card + gallery): New York, San Francisco Twin Peaks, Los Angeles, Toronto, Istanbul Blue Mosque, Da Nang, Altai, Altai mirror-ball sculpture | `assets/img/public/travel-*-{480,960[,1600]}.{webp,jpg}` | Owner's own photos | Owner; prepared by the owner (EXIF/geotags removed, resized; Istanbul cropped and bystanders' faces blurred), re-encoded by `make_images.py` (no EXIF/GPS — verified with Pillow: 0 EXIF tags) and reviewed visually 2026-12-06 | **Public** (see §3a) |
 | Kazakh ornament (koshkar-muyiz inspired) | `assets/svg/ornament.svg` + inline | Drawn for this site (original SVG paths) | Project licence | Public |
 | Icons | inline SVG | Drawn for this site | Project licence | Public |
 | Fonts: Onest, Inter, IBM Plex Mono | `assets/fonts/*.woff2` | Google Fonts via Fontsource | SIL OFL 1.1 — see `docs/third-party.md` | Public |
@@ -65,14 +63,16 @@ Project descriptions are written from the public code of `github.com/lowkey880/p
 | Running data (Interests → Sport) | Public | Owner data 2026-12-06 (`content/running.json`). **Source: the owner's own running app**, copied by hand. Weekly km for 12 weeks (approx. ±0.5 km, two weeks exact) and one half marathon (13 May 2025, Da Nang, 21.20 km, moving time 2:11:34, pace 6:12/km, PR badges). **Not published:** heart rate, calories, GPS routes/maps, start/end locations, the app's name, logo or screen design (the chart is drawn by the site) |
 | Next half-marathon goal | Public | Target "beat 2:11:34"; race name/date TODO_FILL (hidden in production) |
 | Strava profile link | Public (link only) — **not shown yet** | Owner decision 2026-12-06. URL not provided yet → `TODO_FILL` in `content/social.json`, so the button is not rendered. Shown **only** in Interests → Sport (owner decision 2026-12-06: not in Contact, footer or Home). Plain text link + generic icon, `target="_blank" rel="noopener noreferrer"`; no Strava logo, widget, iframe or script (CSP stays `'self'`). Owner's statement: **Strava map privacy zones are enabled (start/end of routes hidden), so the link does not reveal the home location** |
-| Other travel photos (3) | Private | Behind authentication |
-| Bystanders in Istanbul photo | Private | Behind authentication, not shown publicly |
+| Original (unblurred) copies of Twin Peaks, sculpture and Istanbul photos | Private | Still only in the private gallery (`private_store/`, behind login); the public site shows the owner's blurred/cropped versions |
+| Bystanders in the Istanbul photo | Public **only blurred** | Owner blurred all faces of passers-by and cropped the edges; checked at 100 % zoom 2026-12-06. Los Angeles: people at the viewpoint are distant and unidentifiable (backs / a few pixels high) |
+| Places visited (7 cities/regions) and home base Almaty | Public | City-level coordinates only (`content/travel.json`): no addresses, hotels, dates or routes; arcs are generic great circles, not real flight tracks |
 | Contact form messages (visitors' name/email) | Private | Stored in DB, visible only to the owner; IP stored only as salted hash |
 
 ## 3a. Classification change log
 
 | Date | Item | From → To | Decided by | Reason and checks |
 |---|---|---|---|---|
+| 2026-12-06 | Travel photos: `travel-san-francisco-twin-peaks`, `travel-istanbul`, `travel-altai-sculpture` (new copies of the private photos) + 5 new photos | Private / new → **Public** | Owner | Owner prepared the files (EXIF/geotags removed, Istanbul edges cropped and passers-by blurred) and asked to publish them in Interests → Travel. Checks by Claude: 0 EXIF tags in all 8 sources (Pillow), re-encoded without metadata, every photo viewed; Istanbul faces blurred (checked zoomed); Los Angeles background people distant and unidentifiable; captions have no dates or addresses. Altai = Ust-Kamenogorsk (owner, 2026-12-06). The private originals stay in the private gallery |
 | 2026-12-06 | `big-almaty-peak-3680` | Private → **Public** | Owner | Main image of Interests → Mountains. Checks: only the owner in the frame (no bystanders), summit sign of a public peak, no date/route/home location; EXIF/GPS stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved to `content/photos.json`; alt text in third person. Photographer still TODO_FILL (O-3) |
 | 2026-12-06 | GitHub and Telegram handle `lowkey880` | Omitted → **Public** (footer) | Owner | Public profiles chosen by the owner; Telegram exposes a username only, not a phone number. Same handle is already public via the PremiumDrive repository link |
 | 2026-12-05 | `san-francisco-golden-gate` | Private → **Public** | Owner | Owner wants it as the Home hero photo. Checks: shows only the owner and a well-known public landmark; people in the background are distant and not identifiable; no home, school or routine location revealed; EXIF/GPS were stripped by `tools/make_images.py`. Files moved from `private_store/` to `assets/img/public/`; entry moved from `photos.private.json` to `content/photos.json`; alt text rewritten in third person. Photographer still TODO_FILL (O-3). |
@@ -85,7 +85,7 @@ Project descriptions are written from the public code of `github.com/lowkey880/p
 | R-P02 | **Copyright** — studio portrait belongs to the photographer; ML slide illustration of unknown origin | Medium | Photographer + permission recorded before launch; ML illustration hidden until source/licence known; fonts OFL; no posters | Portrait permission still TODO_FILL |
 | R-P03 | **False claims** — AI may "improve" achievements (places, metrics, ratings) | High | Content only from owner's answers; olympiads as participation; ML metrics hidden until verified; Codeforces chart only from real API/JSON; skills labelled "self-assessment" | Self-assessment is subjective by nature |
 | R-P04 | **Bias in generated text** — AI tone may exaggerate, translate with cultural shifts, or produce unnatural Kazakh | Medium | English base written by owner; translations reviewed; uncertain Kazakh marked `TODO_REVIEW` for a native speaker | Until review is done, some Kazakh phrasing may be unnatural |
-| R-P05 | **Third-party privacy** — bystanders in the Istanbul photo; teammates | Medium | Photo private only; teammates not named; no photos of other identifiable people published publicly | Viewers of the private area can see bystanders |
+| R-P05 | **Third-party privacy** — bystanders in the Istanbul / Los Angeles photos; teammates | Medium | Istanbul: faces blurred by the owner before publishing (unblurred original stays private); LA: only distant, unidentifiable people; teammates not named; no photos of other identifiable people published publicly | Viewers of the private area can see bystanders |
 | R-P06 | **Account security** — hosting, email, GitHub, site login | Medium | Unique strong passwords + 2FA on email/GitHub/InfinityFree; site passwords hashed; demo viewer account has a throwaway password and viewer-only role; no personal passwords in submission | Free hosting control panel security is outside owner's control |
 | R-P07 | **Contact-form data** of visitors | Low | Minimal fields; privacy statement on contact page; no third-party processors; messages deletable | Stored on free hosting |
 
@@ -99,7 +99,7 @@ no messenger IDs.
 | # | Item | Owner action |
 |---|---|---|
 | O-1 | Portrait photographer name and permission to publish | Fill `author`/`permission_note` in `htdocs/content/photos.json` |
-| O-3 | Photographer of the 3 private photos and of the Golden Gate and Big Almaty Peak photos; location of the sculpture photo | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
+| O-3 | Photographer of the Golden Gate and Big Almaty Peak photos (travel photos: owner's own; sculpture photo placed in Altai/Ust-Kamenogorsk by the owner) | Fill `htdocs/private_store/photos.private.json` (git-ignored) and `htdocs/content/photos.json` |
 | O-4 | ML project metrics | Publish only after the owner verifies exact values |
 | O-5 | Hackathon names | Optional; participation is already stated |
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |

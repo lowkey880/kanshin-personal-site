@@ -12,7 +12,8 @@
     "Mountains 2026-12-06: content/peaks.json (Күмбел, Шымбұлақ, Талғар names), interests.peaks_*/skyline_*/ladder_*/progress_*, plans.talgar_* (TODO_REVIEW)",
     "Running 2026-12-06: interests.run_*, half_*, pr_*, goal_half_*, strava, ui.months / months_full (TODO_REVIEW)",
     "projects.*, learn.*, activities.* and content/projects.json (2026-12-06 Projects & Activities merge) — technical wording (TODO_REVIEW)",
-    "about.title, about.p2, journey.*, content/timeline.json, photos.json portrait-main caption '11-сыныпта' (2026-12-06 About & Journey merge) (TODO_REVIEW)"
+    "about.title, about.p2, journey.*, content/timeline.json, photos.json portrait-main caption '11-сыныпта' (2026-12-06 About & Journey merge) (TODO_REVIEW)",
+    "interests.tab_travel, travel.*, content/travel.json, travel photo captions/alt in photos.json (2026-12-06 Travel tab) (TODO_REVIEW)"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -170,7 +171,7 @@
   "interests": {
     "kicker": "қызығушылықтар",
     "title": "Қызығушылықтар",
-    "lead": "Спорт, код, тау және кино — сабақтан тыс уақытта істейтін ісім.",
+    "lead": "Спорт, код, таулар, кино және саяхат — сабақтан тыс айналысатын істерім.",
     "tabs_label": "Қызығушылық санаттары",
     "tab_sport": "Спорт",
     "tab_code": "Код",
@@ -220,7 +221,8 @@
     "goal_half_title": "Келесі жартылай марафон",
     "goal_half_text": "Мақсат: {time} нәтижесінен жылдам",
     "goal_half_track": "Бос трасса: жүгіруші келесі жартылай марафонның стартында күтіп тұр.",
-    "strava": "Strava-дағы жүгірістерім"
+    "strava": "Strava-дағы жүгірістерім",
+    "tab_travel": "Саяхат"
   },
   "projects": {
     "kicker": "жобалар мен белсенділік",
@@ -351,5 +353,23 @@
     "y": "2-белгі",
     "toy": "Демо үшін жасалған ойыншық деректер, нақты деректер жиыны емес.",
     "scatter_desc": "Нүктелік диаграмма: екі белгі бойынша үш класқа (әрқайсысында 12) жататын 36 жасалған нүкте. Үйретуден кейін жазықтық ең жақын класс ортасы бойынша боялады."
+  },
+  "travel": {
+    "kicker": "саяхат",
+    "title": "Мен болған жерлер",
+    "lead": "Әр сапар Алматыдан басталады. Глобусты айналдырыңыз немесе тізімнен орын таңдаңыз.",
+    "home": "Үй: Алматы",
+    "list_label": "Бағыттар",
+    "prev": "Алдыңғы орын",
+    "next": "Келесі орын",
+    "to_sport": "Жартылай марафонға",
+    "gallery": "Сапарлардағы барлық фото",
+    "globe_alt": "Алматыдан әр орынға ұшу доғалары бар безендіру глобусы; сол орындар батырмалар ретінде тізілген.",
+    "from": "Алматыдан"
+  },
+  "plural": {
+    "places": "орын",
+    "countries": "ел",
+    "continents": "құрлық"
   }
 }

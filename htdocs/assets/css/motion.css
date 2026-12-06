@@ -66,6 +66,8 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .js .scatter .pts .pt { opacity: 1 !important; transform: none !important; }
   .ml-steps li.active { transform: none; }
   .js .timeline.journey li .tl-photo { opacity: 1 !important; transform: none !important; }
+  .js .dest-card:not([hidden]) { animation: none; }
+  .travel-strip button:hover img { transform: none; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }
 }

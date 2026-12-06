@@ -583,3 +583,40 @@ html:not(.js) .race .mover { left: calc(100% - 56px); }
   .js .timeline.journey li .tl-photo { transform: translateY(24px); }
 }
 .lightbox [hidden] { display: none; }
+
+/* ---------- Interests → Travel ---------- */
+.travel h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
+.travel .lead { margin-top: 0; }
+.travel-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+.travel-stats li { display: inline-flex; font: 500 .74rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 13px; border-radius: 999px; background: var(--surface-blue); color: var(--accent-ink); border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+.travel-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: 28px; }
+.globe-wrap { position: relative; width: 100%; max-width: 560px; margin-inline: auto; aspect-ratio: 1; }
+.globe { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; border-radius: 50%; }
+.globe:active { cursor: grabbing; }
+.globe-home { position: absolute; left: 0; bottom: 0; font: 500 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dest-card { padding: 0; overflow: hidden; }
+.dest-card > :not(.dest-photo) { margin-inline: clamp(18px, 2.6vw, 26px); }
+.dest-card .mono { margin-top: 16px; margin-bottom: 0; }
+.dest-card h3 { margin: 4px 0 6px; font-size: 1.4rem; }
+.dest-card p:last-child { margin-bottom: 22px; }
+.dest-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-blue); }
+.dest-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+.js .dest-card:not([hidden]) { animation: dest-in 420ms var(--ease); }
+@keyframes dest-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.dest-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.dest-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dest-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 26px 0 0; }
+.dest-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 .92rem var(--font-body); cursor: pointer; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.dest-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.dest-btn:hover { border-color: var(--accent); }
+.dest-btn[aria-pressed="true"] { background: var(--surface-blue); border-color: var(--accent); color: var(--accent-ink); }
+.gallery-title { margin: 40px 0 14px; font-size: 1.1rem; }
+.travel-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; margin: 0; }
+.travel-strip button { display: block; width: 100%; padding: 0; border: 0; background: var(--surface-blue); border-radius: 14px; overflow: hidden; cursor: zoom-in; aspect-ratio: 3 / 4; }
+.travel-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-2) var(--ease); }
+.travel-strip button:hover img, .travel-strip button:focus-visible img { transform: scale(1.04); }
+@media (max-width: 900px) { .travel-grid { grid-template-columns: 1fr; } }
+.travel-strip picture, .dest-photo picture { display: block; width: 100%; height: 100%; }
+.dest-photo { aspect-ratio: 1 / 1; }
+.dest-photo img { object-position: 50% 62%; }
+@media (max-width: 600px) { .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .tabs [role="tab"] { flex: none; } }

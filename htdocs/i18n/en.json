@@ -155,7 +155,7 @@
   "interests": {
     "kicker": "interests",
     "title": "Interests",
-    "lead": "Sport, code, mountains and movies — the things I do when I am not in class.",
+    "lead": "Sport, code, mountains, movies and travel — the things I do when I am not in class.",
     "tabs_label": "Interest categories",
     "tab_sport": "Sport",
     "tab_code": "Code",
@@ -205,7 +205,8 @@
     "goal_half_title": "Next half marathon",
     "goal_half_text": "Goal: beat {time}",
     "goal_half_track": "Empty track: the runner waits at the start of the next half marathon.",
-    "strava": "My runs on Strava"
+    "strava": "My runs on Strava",
+    "tab_travel": "Travel"
   },
   "projects": {
     "kicker": "projects & activities",
@@ -336,5 +337,23 @@
     "y": "feature 2",
     "toy": "Toy data generated for this demo, not a real dataset.",
     "scatter_desc": "Scatter plot of 36 generated points in three classes (12 each) on two features. After training, the plane is coloured by the nearest class centre."
+  },
+  "travel": {
+    "kicker": "travel",
+    "title": "Places I have been",
+    "lead": "Every trip starts from Almaty. Drag the globe, or pick a place from the list.",
+    "home": "Home: Almaty",
+    "list_label": "Destinations",
+    "prev": "Previous place",
+    "next": "Next place",
+    "to_sport": "See the half marathon",
+    "gallery": "All travel photos",
+    "globe_alt": "Decorative globe with flight arcs from Almaty to each place; the same places are listed as buttons.",
+    "from": "from Almaty"
+  },
+  "plural": {
+    "places": "place|places",
+    "countries": "country|countries",
+    "continents": "continent|continents"
   }
 }

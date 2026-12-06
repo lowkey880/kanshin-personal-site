@@ -1,0 +1,163 @@
+{
+  "_note": "Coordinates are city-level (public landmarks), never addresses. No dates. Photos are listed in content/photos.json.",
+  "home": {
+    "name": {
+      "en": "Almaty",
+      "ru": "Алматы",
+      "kk": "Алматы"
+    },
+    "lat": 43.24,
+    "lon": 76.89
+  },
+  "items": [
+    {
+      "id": "new-york",
+      "city": {
+        "en": "New York",
+        "ru": "Нью-Йорк",
+        "kk": "Нью-Йорк"
+      },
+      "country": {
+        "en": "USA",
+        "ru": "США",
+        "kk": "АҚШ"
+      },
+      "cc": "US",
+      "continent": "na",
+      "lat": 40.71,
+      "lon": -74.01,
+      "photos": [
+        "travel-new-york"
+      ]
+    },
+    {
+      "id": "san-francisco",
+      "city": {
+        "en": "San Francisco",
+        "ru": "Сан-Франциско",
+        "kk": "Сан-Франциско"
+      },
+      "country": {
+        "en": "USA",
+        "ru": "США",
+        "kk": "АҚШ"
+      },
+      "cc": "US",
+      "continent": "na",
+      "lat": 37.77,
+      "lon": -122.42,
+      "photos": [
+        "travel-san-francisco-twin-peaks",
+        "san-francisco-golden-gate"
+      ]
+    },
+    {
+      "id": "los-angeles",
+      "city": {
+        "en": "Los Angeles",
+        "ru": "Лос-Анджелес",
+        "kk": "Лос-Анджелес"
+      },
+      "country": {
+        "en": "USA",
+        "ru": "США",
+        "kk": "АҚШ"
+      },
+      "cc": "US",
+      "continent": "na",
+      "lat": 34.05,
+      "lon": -118.24,
+      "photos": [
+        "travel-los-angeles"
+      ]
+    },
+    {
+      "id": "toronto",
+      "city": {
+        "en": "Toronto",
+        "ru": "Торонто",
+        "kk": "Торонто"
+      },
+      "country": {
+        "en": "Canada",
+        "ru": "Канада",
+        "kk": "Канада"
+      },
+      "cc": "CA",
+      "continent": "na",
+      "lat": 43.65,
+      "lon": -79.38,
+      "photos": [
+        "travel-toronto"
+      ]
+    },
+    {
+      "id": "istanbul",
+      "city": {
+        "en": "Istanbul",
+        "ru": "Стамбул",
+        "kk": "Ыстамбұл"
+      },
+      "country": {
+        "en": "Turkey",
+        "ru": "Турция",
+        "kk": "Түркия"
+      },
+      "cc": "TR",
+      "continent": "eu",
+      "lat": 41.01,
+      "lon": 28.98,
+      "photos": [
+        "travel-istanbul"
+      ],
+      "_continent": "Blue Mosque is on the European side"
+    },
+    {
+      "id": "da-nang",
+      "city": {
+        "en": "Da Nang",
+        "ru": "Дананг",
+        "kk": "Дананг"
+      },
+      "country": {
+        "en": "Vietnam",
+        "ru": "Вьетнам",
+        "kk": "Вьетнам"
+      },
+      "cc": "VN",
+      "continent": "as",
+      "lat": 16.05,
+      "lon": 108.2,
+      "photos": [
+        "travel-da-nang"
+      ],
+      "link": "sport",
+      "note": {
+        "en": "I also ran my half marathon here.",
+        "ru": "Здесь же я пробежал свой полумарафон.",
+        "kk": "Жартылай марафонымды да осында жүгірдім."
+      }
+    },
+    {
+      "id": "altai",
+      "city": {
+        "en": "Altai (Ust-Kamenogorsk)",
+        "ru": "Алтай (Усть-Каменогорск)",
+        "kk": "Алтай (Өскемен)"
+      },
+      "country": {
+        "en": "Kazakhstan",
+        "ru": "Казахстан",
+        "kk": "Қазақстан"
+      },
+      "cc": "KZ",
+      "continent": "as",
+      "lat": 49.95,
+      "lon": 82.62,
+      "photos": [
+        "travel-altai",
+        "travel-altai-sculpture"
+      ]
+    }
+  ]
+}

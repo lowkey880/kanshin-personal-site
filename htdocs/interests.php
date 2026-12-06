@@ -14,7 +14,13 @@ $totalKm = array_sum(array_map(fn($p) => (float) $p['km'], $run['points'] ?? [])
 $strava = array_values(array_filter(content('social')['items'] ?? [], fn($l) => $l['id'] === 'strava' && !has_todo($l['url']) && str_starts_with($l['url'], 'https://www.strava.com/')))[0] ?? null;
 $dec = LANG === 'en' ? '.' : ',';
 $goalPeak = array_values(array_filter($peaks, fn($p) => $p['status'] === 'goal'))[0] ?? null;
-$tabs = ['sport', 'code', 'mountains', 'movies'];
+$tabs = ['sport', 'code', 'mountains', 'movies', 'travel'];
+$travel = content('travel');
+$dests = array_values(array_filter($travel['items'] ?? [], fn($d) => publishable($d) && is_numeric($d['lat'] ?? null) && is_numeric($d['lon'] ?? null)));
+$nCountries = count(array_unique(array_column($dests, 'cc')));
+$nContinents = count(array_unique(array_column($dests, 'continent')));
+$globeData = ['home' => ['lat' => $travel['home']['lat'], 'lon' => $travel['home']['lon'], 'name' => L($travel['home']['name'])],
+    'items' => array_map(fn($d) => ['id' => $d['id'], 'lat' => (float) $d['lat'], 'lon' => (float) $d['lon'], 'name' => L($d['city'])], $dests)];
 include ROOT . '/partials/head.php';
 ?>
 <section class="section page-title">
@@ -165,6 +171,57 @@ include ROOT . '/partials/head.php';
         <?php endforeach; ?>
       </div>
     </div>
+    <div role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" class="tab-panel" hidden>
+      <div class="travel" data-travel>
+        <p class="label"><?= e(t('travel.kicker')) ?></p>
+        <h2><?= e(t('travel.title')) ?></h2>
+        <p class="lead"><?= e(t('travel.lead')) ?></p>
+        <ul class="chips travel-stats">
+          <li><?= e(plural(count($dests), 'places')) ?></li>
+          <li><?= e(plural($nCountries, 'countries')) ?></li>
+          <li><?= e(plural($nContinents, 'continents')) ?></li>
+        </ul>
+        <div class="travel-grid">
+          <div class="globe-wrap" aria-hidden="true">
+            <canvas class="globe" width="560" height="560" title="<?= e(t('travel.globe_alt')) ?>"></canvas>
+            <span class="globe-home"><?= e(t('travel.home')) ?></span>
+            <script type="application/json" class="globe-data"><?= json_encode($globeData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+          </div>
+          <div class="dest-side">
+            <div class="dest-cards" aria-live="polite">
+              <?php foreach ($dests as $i => $d): $p0 = photo($d['photos'][0]); ?>
+              <article class="card dest-card" data-dest="<?= $i ?>"<?= $i ? ' hidden' : '' ?>>
+                <div class="dest-photo"><?= picture($d['photos'][0], '(max-width: 900px) 92vw, 420px') ?></div>
+                <p class="mono"><?= e(L($d['country'])) ?> · <?= e(t('travel.from')) ?></p>
+                <h3><?= e(L($d['city'])) ?></h3>
+                <p><?= e($p0 ? L($p0['caption']) : '') ?><?php if (!empty($d['note'])): ?> <?= e(L($d['note'])) ?><?php endif; ?></p>
+                <?php if (($d['link'] ?? '') === 'sport'): ?><p><a class="more-link" href="#sport" data-go-tab="sport"><?= e(t('travel.to_sport')) ?> →</a></p><?php endif; ?>
+              </article>
+              <?php endforeach; ?>
+            </div>
+            <div class="dest-nav">
+              <button class="icon-btn" type="button" data-step="-1" aria-label="<?= e(t('travel.prev')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <span class="dest-count mono" aria-hidden="true">1 / <?= count($dests) ?></span>
+              <button class="icon-btn" type="button" data-step="1" aria-label="<?= e(t('travel.next')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <ul class="dest-list" aria-label="<?= e(t('travel.list_label')) ?>">
+          <?php foreach ($dests as $i => $d): ?>
+          <li><button type="button" class="dest-btn" data-go="<?= $i ?>" aria-pressed="<?= $i ? 'false' : 'true' ?>"><span class="dot" aria-hidden="true"></span><?= e(L($d['city'])) ?><span class="sr-only">, <?= e(L($d['country'])) ?></span></button></li>
+          <?php endforeach; ?>
+        </ul>
+        <h3 class="gallery-title"><?= e(t('travel.gallery')) ?></h3>
+        <ul class="travel-strip">
+          <?php foreach ($dests as $d): foreach ($d['photos'] as $pid): $ph = photo($pid); if (!$ph || ($ph['visibility'] ?? '') !== 'public') { continue; }
+            $full = PUBLIC_IMG_URL . $ph['file'] . '-' . max($ph['widths']) . '.jpg'; ?>
+          <li><button type="button" data-lightbox data-full="<?= e($full) ?>" data-alt="<?= e(L($ph['alt'])) ?>" data-caption="<?= e(L($d['city']) . ' — ' . L($ph['caption'])) ?>" aria-label="<?= e(t('ui.zoom')) ?>: <?= e(L($d['city']) . ' — ' . L($ph['caption'])) ?>">
+            <?= picture($pid, '(max-width: 700px) 45vw, 220px') ?></button></li>
+          <?php endforeach; endforeach; ?>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
+<?php include ROOT . '/partials/lightbox.php'; ?>
 <?php include ROOT . '/partials/footer.php'; ?>

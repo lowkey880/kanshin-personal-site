@@ -80,6 +80,13 @@ def check_lists_and_scripts():
     flat = {lang: flatten(json.loads((ROOT / "i18n" / f"{lang}.json").read_text("utf-8"))) for lang in LANGS}
     for key in sorted(flat["en"]):
         vals = {lang: flat[lang].get(key) for lang in LANGS}
+        if key.startswith("plural."):
+            # plural forms: en one|other, ru one|few|many, kk one form (see plural() in lib/i18n.php)
+            need = {"en": 2, "ru": 3, "kk": 1}
+            for lang, v in vals.items():
+                if not isinstance(v, str) or len(v.split("|")) != need[lang]:
+                    problems.append(f"plural {key} ({lang}): needs {need[lang]} form(s) separated by |")
+            continue
         if all(isinstance(v, str) for v in vals.values()) and any("|" in v for v in vals.values()):
             counts = {lang: len(v.split("|")) for lang, v in vals.items()}
             if len(set(counts.values())) > 1:

@@ -2,7 +2,8 @@
 """Offline link/asset checker for htdocs (works on PHP sources, no server needed).
 
 Verifies: local href/src targets exist, #anchors used on a page exist in that page or
-are known tab ids, CSS url() assets exist, and font files referenced exist.
+are known tab ids, CSS url() assets exist, font files referenced exist, vendor files loaded
+by JS exist and have a licence copy, and nothing loads scripts/styles/fonts from another origin.
 Exit code 1 on any broken reference.
 """
 import re
@@ -43,6 +44,30 @@ for js in (ROOT / "assets/js").glob("*.js"):
         checked += 1
         if not (js.parent / ref).exists():
             problems.append(f"{js.name}: missing module {ref}")
+
+# Self-hosted vendor files used by JS (VENDOR + 'file') must exist, and every vendor file needs a
+# licence copy in assets/vendor/licenses/ (third-party.md lists versions).
+for js in (ROOT / "assets/js").glob("*.js"):
+    src = js.read_text("utf-8")
+    m = re.search(r"const VENDOR = '([^']+)'", src)
+    if m:
+        for ref in re.findall(r"VENDOR \+ '([^']+)'", src):
+            checked += 1
+            if not (ROOT / m.group(1) / ref).exists():
+                problems.append(f"{js.name}: missing vendor file {m.group(1)}{ref}")
+vendor = ROOT / "assets/vendor"
+if vendor.exists():
+    for f in vendor.glob("*.*"):
+        lic = "world-atlas" if f.name.startswith("land-") else f.name.split(".")[0]
+        checked += 1
+        if not (vendor / "licenses" / f"{lic}-LICENSE.txt").exists():
+            problems.append(f"assets/vendor/{f.name}: no licence file licenses/{lic}-LICENSE.txt")
+
+# CSP is 'self': no external script, stylesheet, font or fetch URLs in pages, partials or JS.
+ext = re.compile(r"""<script[^>]+src="https?://|<link[^>]+href="https?://[^"]+\.(?:css|woff2?)|import\s*\(?\s*['"]https?://|fetch\(\s*['"]https?://""")
+for f in pages + sorted((ROOT / "partials").glob("*.php")) + sorted((ROOT / "assets/js").glob("*.js")):
+    for hit in ext.findall(f.read_text("utf-8")):
+        problems.append(f"{f.name}: external reference '{hit}' (CSP is 'self': self-host it)")
 
 print(f"references checked: {checked}")
 for p in problems:

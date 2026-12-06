@@ -55,6 +55,7 @@
   --focus: #2F6FB0;
   --header-glass: rgba(255,255,255,.72);
   --c1: #2F6FB0; --c2: #7FB2E5; --c3: #0F1E33; --c4: #D6E8F9;   /* chart series */
+  --globe-ocean: #EEF5FC; --globe-land: #CFE0F3; --globe-grid: rgba(47,111,176,.18); --globe-edge: rgba(127,178,229,.45);
   --shadow: 0 1px 2px rgba(15,30,51,.04), 0 12px 32px -12px rgba(47,111,176,.18);
   --shadow-lift: 0 2px 4px rgba(15,30,51,.05), 0 24px 48px -16px rgba(47,111,176,.28);
 
@@ -95,6 +96,7 @@
   --focus: #6FA8E0;
   --header-glass: rgba(11,22,38,.72);
   --c1: #6FA8E0; --c2: #2F6FB0; --c3: #EAF2FB; --c4: #1F3350;
+  --globe-ocean: #10223A; --globe-land: #24456C; --globe-grid: rgba(111,168,224,.2); --globe-edge: rgba(47,111,176,.5);
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6);
   --shadow-lift: 0 2px 4px rgba(0,0,0,.5), 0 24px 48px -16px rgba(47,111,176,.35);
   color-scheme: dark;

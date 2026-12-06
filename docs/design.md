@@ -17,7 +17,7 @@ flowchart TD
   H["Home /index.php<br/>01 hero · 02 Next (6 cards)"] --> A["About & Journey /about.php<br/>01 intro (3 paragraphs) · Quick facts · In numbers<br/>02 journey timeline (school node with portrait + lightbox)"]
   OLDJ["/journey.php (old URL)"] -. 301 .-> A
   H --> S[Subjects]
-  H --> I[Interests — Sport / Code / Mountains / Movies]
+  H --> I[Interests — Sport / Code / Mountains / Movies / Travel globe]
   H --> P["Projects & Activities /projects.php<br/>01 title · 02 projects (Details) · 03 How a model learns · 04 activities timeline"]
   OLD["/activities.php (old URL)"] -. 301 .-> P
   H --> PL["Plans<br/>Now (first) · goal"]
@@ -364,4 +364,26 @@ Mobile (≤ 700 px): one column, the photo goes under the school text (max 260 p
   has one photo). Reduced motion: shown in place, no slide.
 * The rail draws itself on scroll and nodes light up (existing `.timeline` logic, now on `about.php`).
 * UNT is mentioned without a score (grades are never published).
+
+### D-13 Interests → Travel: globe (2026-12-06)
+Fifth tab "Travel / Путешествия / Саяхат". Layout: heading + count chips ("7 places · 5 countries ·
+3 continents", recomputed from `content/travel.json` with real plural forms); globe (left, 7/12) and a
+destination card (right, 5/12; below the globe ≤ 900 px) with prev/next; a row of destination buttons;
+a photo gallery (all travel photos, lightbox).
+* **Globe:** canvas, `d3.geoOrthographic`, Natural Earth 110m land, graticule, soft edge glow; colours from
+  tokens (`--globe-ocean #EEF5FC`, `--globe-land #CFE0F3`, dark variants), re-read on theme change.
+  Almaty pulses; great-circle arcs (`d3.geoInterpolate`) draw one by one while an original SVG plane flies
+  at the tip, rotated along the projected path direction; the view follows the plane. Then a slow spin;
+  pointer/touch drag rotates (`touch-action: none` on the canvas only), hover pauses, tap/click picks the
+  nearest visible place. Picking a place (list, arrows, globe) shows its card and re-flies its arc.
+* **Why canvas + d3-geo, not hand-written SVG:** correct spherical clipping and great circles for ~10 KB of
+  maths we would otherwise re-implement; canvas redraws 60 fps cheaply. Cost: first JS libraries on the
+  site — self-hosted, ISC, loaded lazily (only when the globe nears the viewport), ≈ 26 KB gzip JS total.
+* **Accessibility:** the canvas is `aria-hidden` (decorative); the button list (`aria-pressed`), the card
+  (`aria-live="polite"`) and prev/next buttons give the same information by keyboard / screen reader.
+* **Performance:** draws only while on screen (IntersectionObserver) and the browser tab is visible;
+  DPR capped at 2.
+* **Reduced motion:** no spin, no flight, no pulse: a static globe centred on Almaty with all arcs drawn;
+  drag still works (user-initiated).
+* Privacy: city-level coordinates only, no dates/addresses; arcs are illustrative, not real flight routes.
 

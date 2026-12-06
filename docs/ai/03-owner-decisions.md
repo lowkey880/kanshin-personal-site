@@ -49,3 +49,8 @@
     No big photo in the intro; the suit portrait is attached to the Gymnasium No. 73 node with caption
     "Me in 11th grade / Я в 11 классе / 11-сыныпта" (kk TODO_REVIEW) and opens in a lightbox.
     New fact from the owner: graduated in 2024, passed the UNT (no score) and entered KBTU.
+17. Interests → Travel tab with an animated globe (home base Almaty). Places: New York, San Francisco
+    (Twin Peaks + Golden Gate), Los Angeles, Toronto, Istanbul (Blue Mosque; passers-by blurred by the owner),
+    Da Nang (half marathon), Altai = Ust-Kamenogorsk, East Kazakhstan (49.95, 82.62), with travel-altai and the
+    mirror-ball sculpture photo. All 8 travel photos public (owner removed geotags, resized, cropped/blurred
+    Istanbul). Captions one line, no dates or addresses. Self-hosted d3-geo / topojson-client / world-atlas allowed.

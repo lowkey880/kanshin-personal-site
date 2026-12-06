@@ -95,3 +95,16 @@ function url(string $page): string
 {
     return $page === 'index' ? './' : $page . '.php';
 }
+
+/** "7 places" with the right plural form: plural.<key> holds en one|other, ru one|few|many, kk one form. */
+function plural(int $n, string $key): string
+{
+    $f = explode('|', t('plural.' . $key));
+    if (LANG === 'ru') {
+        $m10 = $n % 10; $m100 = $n % 100;
+        $i = ($m10 === 1 && $m100 !== 11) ? 0 : (($m10 >= 2 && $m10 <= 4 && ($m100 < 12 || $m100 > 14)) ? 1 : 2);
+    } else {
+        $i = $n === 1 ? 0 : 1;
+    }
+    return $n . ' ' . ($f[min($i, count($f) - 1)] ?? '');
+}
