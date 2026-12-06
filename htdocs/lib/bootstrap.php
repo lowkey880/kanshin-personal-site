@@ -24,8 +24,11 @@ function is_dev(): bool
     return cfg('env') === 'dev';
 }
 
-// Never leak stack traces to visitors (graceful failure, NFR-09).
+// Never leak stack traces to visitors (graceful failure, NFR-09). Errors always go to the log;
+// they are printed into the page only in the local dev environment.
 ini_set('display_errors', is_dev() ? '1' : '0');
+ini_set('display_startup_errors', is_dev() ? '1' : '0');
+ini_set('log_errors', '1');
 error_reporting(E_ALL);
 set_exception_handler(function (Throwable $e): void {
     error_log('[site] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
@@ -53,6 +56,15 @@ require ROOT . '/lib/auth.php';
 function page_start(string $page): void
 {
     $GLOBALS['PAGE'] = $page;
+    // Buffer the page so a stray notice can never "send headers" before the session cookie.
+    if (ob_get_level() === 0) {
+        ob_start();
+    }
+    // Resume an existing session BEFORE any output: header.php calls is_logged_in(), which
+    // needs session_start(). Anonymous visitors without the cookie get no session (no cookie set).
+    if (has_session_cookie()) {
+        session_boot();
+    }
     i18n_init();
     send_security_headers();
     header('Content-Type: text/html; charset=utf-8');

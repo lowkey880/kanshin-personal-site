@@ -15,12 +15,13 @@ export function initFx(cfg) {
       const w = roles[r];
       c += del ? -1 : 1;
       out.textContent = w.slice(0, c);
-      let wait = del ? 28 : 55;
-      if (!del && c === w.length) { del = true; wait = 1700; }
-      else if (del && c === 0) { del = false; r = (r + 1) % roles.length; wait = 350; }
+      let wait = del ? 22 : 48;
+      if (!del && c === w.length) { del = true; wait = 2000; }      // full phrase stays 2 s
+      else if (del && c === 0) { del = false; r = (r + 1) % roles.length; wait = 400; }
       setTimeout(tick, wait);
     };
-    tick();
+    c = roles[0].length; del = true;                                    // first phrase is already shown
+    setTimeout(tick, 2000);
   }
 
   // Parallax on large type
@@ -59,7 +60,7 @@ export function initFx(cfg) {
     const orig = a.textContent;
     let busy = false;
     a.addEventListener('pointerenter', () => {
-      if (busy || innerWidth < 1180) return;
+      if (busy || document.documentElement.classList.contains("nav-compact")) return;
       busy = true;
       let n = 0;
       const id = setInterval(() => {

@@ -103,7 +103,7 @@
   },
   "home": {
     "kicker": "hello",
-    "roles": "Software engineering student|Aspiring ML engineer|Problem solver on Codeforces|Cyclist and hiker",
+    "roles": "Computing & Software Engineering student|ML enthusiast|Cyclist|Mountain hiker",
     "intro": "I am a 3rd-year Computing and Software Engineering student at KBTU in Almaty. I am building a strong base in mathematics, algorithms and machine learning — and the rest of my time goes to cycling, running and the mountains.",
     "cta_journey": "My journey",
     "cta_contact": "Get in touch",
@@ -119,7 +119,11 @@
     "counter_cycling": "years of competitive cycling",
     "counter_peak": "metres — Big Almaty Peak",
     "counter_year": "course at KBTU",
-    "counter_school": "years at Gymnasium No. 73"
+    "counter_school": "years at Gymnasium No. 73",
+    "cta_about": "About me",
+    "now_chip": "Currently studying Machine Learning",
+    "photo_place": "San Francisco",
+    "marquee": "Machine Learning|Algorithms|Cycling|Running|Mountains|Hackathons|Codeforces"
   },
   "about": {
     "kicker": "about",
@@ -147,7 +151,12 @@
   "subjects": {
     "kicker": "subjects",
     "title": "Favourite subjects",
-    "lead": "Courses at KBTU that shaped how I think, with an honest line about what I learned in each."
+    "lead": "Courses at KBTU that shaped how I think, with an honest line about what I learned in each.",
+    "area_ai": "AI & Data",
+    "area_design": "Software design",
+    "area_algo": "Algorithms",
+    "area_math": "Mathematics",
+    "area_web": "Web"
   },
   "interests": {
     "kicker": "interests",
@@ -174,7 +183,8 @@
     "course": "Course",
     "team": "Team",
     "stack": "Methods",
-    "open": "Open project"
+    "open": "Open project",
+    "github": "View on GitHub"
   },
   "activities": {
     "kicker": "activities",
@@ -235,7 +245,8 @@
   "footer": {
     "made": "Designed and built in Almaty as a Software Engineering project (KBTU, TSIS #01).",
     "privacy": "Privacy",
-    "top": "Back to top"
+    "top": "Back to top",
+    "care": "Made with care in Almaty"
   },
   "e404": {
     "kicker": "404",

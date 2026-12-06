@@ -8,4 +8,6 @@
   }
   d.setAttribute('data-theme', t);
   d.classList.add('js');
+  // Burger menu below 1280px from the first paint (ui.js re-checks whether the links fit).
+  if (window.innerWidth < 1280) d.classList.add('nav-compact');
 })();

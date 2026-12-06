@@ -3,6 +3,8 @@
 
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
 .js [data-reveal].in { opacity: 1; transform: none; }
+.js .timeline li[data-reveal] { transform: translateX(-32px); }
+.js .timeline li[data-reveal].in { transform: none; }
 
 .js .hero h1 .line > span { transform: translateY(110%); transition: transform var(--dur-3) var(--ease); transition-delay: calc(var(--i, 0) * 110ms + 150ms); }
 .js.loaded .hero h1 .line > span { transform: none; }
@@ -21,24 +23,24 @@
 
 /* Preloader (fast, skippable) */
 .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--bg); transition: opacity var(--dur-2) var(--ease), visibility 0s var(--dur-2); }
-.preloader .mark { font-family: var(--font-mono); letter-spacing: .3em; font-size: .9rem; color: var(--ink); }
+.preloader .mark { font-family: var(--font-mono); font-weight: 500; letter-spacing: .3em; font-size: .9rem; color: var(--accent-ink); }
 .preloader .mark::after { content: ""; display: block; height: 2px; margin-top: 10px; background: var(--accent); transform-origin: 0 50%; animation: load 700ms var(--ease) forwards; }
 @keyframes load { from { transform: scaleX(0); } }
 .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* Subtle grain (static, cheap) */
-.grain::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .035; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* Page transitions (View Transitions API, fallback = none) */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: 200ms var(--ease) both fadeOut; }
 ::view-transition-new(root) { animation: 400ms var(--ease) both fadeIn; }
+/* Theme toggle: 400 ms colour cross-fade */
+html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { transition: background-color 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease), fill 400ms var(--ease), stroke 400ms var(--ease) !important; }
 @keyframes fadeOut { to { opacity: 0; } }
 @keyframes fadeIn { from { opacity: 0; } }
 
 /* Text scramble target + magnetic */
 [data-magnetic] { transition: transform var(--dur-1) var(--ease); }
-.glow { position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 7%, transparent), transparent 65%); opacity: 0; transition: opacity var(--dur-2) var(--ease); }
+.glow { position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, color-mix(in srgb, var(--glow) 16%, transparent), transparent 65%); opacity: 0; transition: opacity var(--dur-2) var(--ease); }
 .glow.on { opacity: 1; }
 .egg { position: fixed; inset: 0; z-index: 700; pointer-events: none; }
 .egg i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: burst 1100ms var(--ease) forwards; }
@@ -50,7 +52,10 @@
   .js [data-reveal], .js .hero h1 .line > span, .js .bar .fill, .js .chart .radar-poly { opacity: 1 !important; transform: none !important; }
   .js .ornament path, .js .chart .line, .js .chart .area-line { stroke-dashoffset: 0 !important; }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-  .preloader, .glow, .grain::before { display: none !important; }
+  .preloader, .glow { display: none !important; }
+  .blobs i, .glass-badge { animation: none !important; }
+  .role-line .caret { display: none; }
+  .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }
 }
 @media (hover: none), (pointer: coarse) { .glow { display: none; } }

@@ -11,7 +11,8 @@
         "en": "How models learn from data, how to evaluate them honestly and why a good score can still hide overfitting. The subject that set my direction.",
         "ru": "Как модели учатся на данных, как честно их оценивать и почему хорошая метрика всё равно может скрывать переобучение. Предмет, который определил моё направление.",
         "kk": "Модельдер деректерден қалай үйренеді, оларды қалай адал бағалау керек және жақсы көрсеткіштің өзі неге шамадан тыс үйренуді жасыруы мүмкін. Менің бағытымды айқындаған пән."
-      }
+      },
+      "area": "ai"
     },
     {
       "id": "oop",
@@ -24,7 +25,8 @@
         "en": "Designing code as objects with clear responsibilities. It changed how I structure projects.",
         "ru": "Проектирование кода как объектов с чёткими обязанностями. Это изменило то, как я структурирую проекты.",
         "kk": "Кодты нақты жауапкершілігі бар объектілер ретінде жобалау. Бұл жобаларды құрылымдау тәсілімді өзгертті."
-      }
+      },
+      "area": "design"
     },
     {
       "id": "ads",
@@ -37,7 +39,8 @@
         "en": "Thinking about complexity and choosing the right structure. Directly connected to my Codeforces practice.",
         "ru": "Мышление через сложность и выбор подходящей структуры. Напрямую связан с моей практикой на Codeforces.",
         "kk": "Күрделілік туралы ойлау және дұрыс құрылымды таңдау. Codeforces-тағы жаттығуыммен тікелей байланысты."
-      }
+      },
+      "area": "algo"
     },
     {
       "id": "la",
@@ -50,7 +53,8 @@
         "en": "Vectors, matrices and transformations: the language that ML is written in.",
         "ru": "Векторы, матрицы и преобразования — язык, на котором написано машинное обучение.",
         "kk": "Векторлар, матрицалар және түрлендірулер — машиналық оқыту жазылған тіл."
-      }
+      },
+      "area": "math"
     },
     {
       "id": "web",
@@ -63,7 +67,8 @@
         "en": "Building full websites from layout to backend. PremiumDrive came from this course.",
         "ru": "Создание полноценных сайтов — от вёрстки до бэкенда. Из этого курса вырос PremiumDrive.",
         "kk": "Толыққанды сайттарды жасау — беттеуден бэкендке дейін. PremiumDrive осы курстан шықты."
-      }
+      },
+      "area": "web"
     },
     {
       "id": "icpc",
@@ -77,7 +82,8 @@
         "ru": "Решение задач в условиях ограниченного времени и в команде.",
         "kk": "Уақыт қысымында және командада есептер шығару."
       },
-      "_course_name": "TODO_FILL exact course name — not rendered"
+      "_course_name": "TODO_FILL exact course name — not rendered",
+      "area": "algo"
     }
   ]
 }

@@ -50,6 +50,55 @@ export function initUI(cfg) {
   });
   nav?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
+  // Burger vs. inline nav: burger below 1280px, or whenever the links do not fit in one row.
+  const header = document.querySelector('.site-header');
+  const fit = () => {
+    const wrap = header?.querySelector('.wrap');
+    if (!wrap) return;
+    doc.classList.remove('nav-compact', 'nav-tight');
+    let compact = innerWidth < 1280, tight = false;
+    if (!compact) {
+      const cs = getComputedStyle(wrap);
+      const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const gap = parseFloat(cs.columnGap) || 16;
+      const brandText = wrap.querySelector('.brand-text');
+      const need = wrap.querySelector('.brand').offsetWidth + nav.querySelector('ul').scrollWidth
+        + wrap.querySelector('.header-tools').offsetWidth + gap * 2;
+      const saved = brandText ? brandText.offsetWidth + 12 : 0;   // step 1: drop the name next to "AK"
+      if (need > avail) { tight = need - saved <= avail; compact = !tight; }  // step 2: burger
+    }
+    doc.classList.toggle('nav-compact', compact);
+    doc.classList.toggle('nav-tight', tight);
+    if (!compact && nav.classList.contains('open')) setMenu(false);
+    line();
+  };
+
+  // Nav underline that slides between items (inline mode only)
+  const navLine = nav?.querySelector('.nav-line');
+  const current = nav?.querySelector('a[aria-current="page"]');
+  const line = (a = current) => {
+    if (!navLine) return;
+    if (!a || doc.classList.contains('nav-compact')) { navLine.style.opacity = '0'; return; }
+    const pad = 9;
+    navLine.style.width = (a.offsetWidth - pad * 2) + 'px';
+    navLine.style.transform = `translateX(${a.parentElement.offsetLeft + pad}px)`;
+    navLine.style.opacity = '1';
+  };
+  nav?.querySelectorAll('li:not(.nav-auth) > a').forEach((a) => {
+    a.addEventListener('pointerenter', () => line(a));
+    a.addEventListener('focus', () => line(a));
+  });
+  nav?.querySelector('ul')?.addEventListener('pointerleave', () => line());
+  nav?.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) line(); });
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener('resize', fit);
+
+  // Hairline under the glass header only after scrolling
+  const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // Language pill: slide under the active link
   const sw = document.querySelector('.lang-switch');
   const place = () => {

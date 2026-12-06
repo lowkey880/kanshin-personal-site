@@ -12,12 +12,14 @@ $logged = is_logged_in();
 
     <nav class="main-nav" id="main-nav" aria-label="<?= e(t('nav.label')) ?>">
       <ul>
-        <?php foreach ($nav as $id): if ($id === 'home') { continue; } ?>
-        <li><a href="<?= e(url($id)) ?>"<?= $page === $id ? ' aria-current="page"' : '' ?>><?= e(t('nav.' . $id)) ?></a></li>
+        <?php $ni = 0; foreach ($nav as $id): if ($id === 'home') { continue; } ?>
+        <li style="--i:<?= $ni++ ?>"><a href="<?= e(url($id)) ?>"<?= $page === $id ? ' aria-current="page"' : '' ?>><?= e(t('nav.' . $id)) ?></a></li>
         <?php endforeach; ?>
         <?php if ($logged): ?>
-        <li><a href="private.php"<?= $page === 'private' ? ' aria-current="page"' : '' ?>><?= e(t('nav.private')) ?></a></li>
+        <li style="--i:<?= $ni++ ?>"><a href="private.php"<?= $page === 'private' ? ' aria-current="page"' : '' ?>><?= e(t('nav.private')) ?></a></li>
         <?php endif; ?>
+        <li class="nav-auth" style="--i:<?= $ni ?>"><a href="<?= $logged ? 'logout.php' : 'login.php' ?>"><?= e(t($logged ? 'nav.logout' : 'nav.login')) ?></a></li>
+        <span class="nav-line" aria-hidden="true"></span>
       </ul>
     </nav>
 
@@ -35,6 +37,9 @@ $logged = is_logged_in();
       <button class="icon-btn palette-btn" type="button" aria-label="<?= e(t('ui.palette_open')) ?>" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
+      <a class="icon-btn auth-btn<?= $logged ? ' on' : '' ?>" href="<?= $logged ? 'logout.php' : 'login.php' ?>" aria-label="<?= e(t($logged ? 'nav.logout' : 'nav.login')) ?>" title="<?= e(t($logged ? 'nav.logout' : 'nav.login')) ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="<?= $logged ? 'M8 11V7a4 4 0 0 1 7.6-1.8' : 'M8 11V7a4 4 0 0 1 8 0v4' ?>"/></svg>
+      </a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"
               aria-label="<?= e(t('ui.menu_open')) ?>" data-open="<?= e(t('ui.menu_open')) ?>" data-close="<?= e(t('ui.menu_close')) ?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/></svg>

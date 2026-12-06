@@ -12,8 +12,8 @@ $cyr = LANG !== 'en';
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e(t($titleKey . '.title')) ?></title>
 <meta name="description" content="<?= e(t($titleKey . '.description')) ?>">
-<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
 <?php if (in_array($page, ['login', 'private', 'e404'], true)): ?>
 <meta name="robots" content="noindex">
 <?php endif; ?>
@@ -30,6 +30,7 @@ $cyr = LANG !== 'en';
 <?php endif; ?>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/onest-<?= $cyr ? 'cyrillic' : 'latin' ?>.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-<?= $cyr ? 'cyrillic' : 'latin' ?>.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-<?= $cyr ? 'cyrillic' : 'latin' ?>.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
@@ -37,7 +38,7 @@ $cyr = LANG !== 'en';
 <link rel="stylesheet" href="assets/css/motion.css">
 <script src="assets/js/theme-init.js"></script>
 </head>
-<body class="grain page-<?= e($page) ?>">
+<body class="page-<?= e($page) ?>">
 <div class="preloader" aria-hidden="true"><div class="mark"><?= e(t('site.short')) ?></div></div>
 <a class="skip-link" href="#main"><?= e(t('ui.skip')) ?></a>
 <div class="progress" role="progressbar" aria-label="<?= e(t('ui.progress')) ?>" aria-hidden="true"></div>

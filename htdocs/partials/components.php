@@ -29,7 +29,34 @@ function ornament(): string
 
 function section_head(string $num, string $kicker): string
 {
-    return '<div class="section-head"><span class="num">' . e($num) . '</span><span class="kicker">' . e($kicker) . '</span></div>';
+    return '<p class="label section-head" data-reveal><span class="num">' . e($num) . '</span> — <span class="kicker">' . e($kicker) . '</span></p>';
+}
+
+/** Small line icons (original, drawn for this site). */
+function icon(string $name): string
+{
+    $paths = [
+        'ml'   => '<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M8.2 6.6 15.8 11.4M8.2 17.4l7.6-4.8M6 8.2v7.6"/>',
+        'oop'  => '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M11 7h4a2 2 0 0 1 2 2v4M13 17H9a2 2 0 0 1-2-2v-4"/>',
+        'ads'  => '<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M11 7 7 16M13 7l4 9"/>',
+        'la'   => '<path d="M7 4H5v16h2M17 4h2v16h-2"/><path d="M9.5 9h1.5M13 9h1.5M9.5 15h1.5M13 15h1.5"/>',
+        'web'  => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+        'icpc' => '<path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8.5 20h7M10 16h4v4h-4z"/>',
+        'pin'  => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    ];
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' . ($paths[$name] ?? $paths['web']) . '</svg>';
+}
+
+/** Lock icon; the shackle is a separate path so CSS can animate it open. */
+function lock_icon(): string
+{
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="14" rx="3.5"/><path class="shackle" d="M11 14V10a5 5 0 0 1 10 0v4"/><path d="M16 20v3"/></svg>';
+}
+
+/** GitHub mark (simplified, filled). */
+function github_icon(): string
+{
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
 }
 
 /** Neutral grey placeholder with the right aspect ratio (no layout shift). */

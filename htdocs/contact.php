@@ -2,6 +2,7 @@
 require __DIR__ . '/lib/bootstrap.php';
 require ROOT . '/partials/components.php';
 page_start('contact');
+session_boot(); // before any output: csrf_field() needs the session
 
 /** Validate + store a message. Returns [ok(bool), errors(array)]. */
 function handle_contact(): array

@@ -1,7 +1,9 @@
 </main>
 <footer class="site-footer">
+  <?= ornament() ?>
   <div class="wrap">
-    <p><?= e(t('footer.made')) ?> © 2026 <?= e(t('site.name')) ?></p>
+    <div class="footer-row">
+    <p style="margin:0">© 2026 <?= e(t('site.name')) ?> · <?= e(t('footer.made')) ?></p>
     <nav aria-label="<?= e(t('footer.privacy')) ?>">
       <a href="contact.php#privacy"><?= e(t('footer.privacy')) ?></a>
       <a href="contact.php"><?= e(t('nav.contact')) ?></a>
@@ -13,6 +15,8 @@
       <?php endif; ?>
       <a href="#main"><?= e(t('footer.top')) ?></a>
     </nav>
+    </div>
+    <p class="care" style="margin:0"><?= e(t('footer.care')) ?></p>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
