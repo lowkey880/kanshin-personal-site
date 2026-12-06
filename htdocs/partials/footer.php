@@ -18,8 +18,8 @@
     </div>
     <div class="footer-row">
       <ul class="social" aria-label="<?= e(t('footer.social')) ?>">
-        <?php foreach (content('social')['items'] ?? [] as $sl): ?>
-        <li><a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener noreferrer me">
+        <?php foreach (content('social')['items'] ?? [] as $sl): if (empty($sl['footer']) || has_todo($sl['url'])) { continue; } ?>
+        <li><a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener noreferrer">
           <?= $sl['id'] === 'github' ? github_icon() : icon($sl['id']) ?>
           <span><?= e($sl['label']) ?></span> <span class="handle"><?= e($sl['handle']) ?></span>
           <span class="sr-only">(<?= e(t('footer.opens_new')) ?>)</span></a></li>

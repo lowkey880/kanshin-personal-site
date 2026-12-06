@@ -10,7 +10,8 @@
     "Clean Sky redesign 2026-12-05: home.roles (new list), home.now_chip, home.marquee, footer.care ('ықыласпен'), subjects.area_* (ЖИ = жасанды интеллект), projects.github (TODO_REVIEW)",
     "Home 'Next' cards 2026-12-06: home.next_* descriptions, about.numbers_title (TODO_REVIEW)",
     "home.intro (new text from owner 2026-12-06) and home.roles (ML first): full native-speaker check (TODO_REVIEW)",
-    "Mountains 2026-12-06: content/peaks.json (Күмбел, Шымбұлақ, Талғар names), interests.peaks_*/skyline_*/ladder_*/progress_*, plans.talgar_* (TODO_REVIEW)"
+    "Mountains 2026-12-06: content/peaks.json (Күмбел, Шымбұлақ, Талғар names), interests.peaks_*/skyline_*/ladder_*/progress_*, plans.talgar_* (TODO_REVIEW)",
+    "Running 2026-12-06: interests.run_*, half_*, pr_*, goal_half_*, strava, ui.months / months_full (TODO_REVIEW)"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -63,7 +64,12 @@
     "zoom": "Фотоны ашу",
     "chart_table": "Графиктің деректері кесте түрінде",
     "value": "Мәні",
-    "unit_m": "м"
+    "unit_m": "м",
+    "months": "қаң|ақп|нау|сәу|мам|мау|шіл|там|қыр|қаз|қар|жел",
+    "months_full": "қаңтар|ақпан|наурыз|сәуір|мамыр|маусым|шілде|тамыз|қыркүйек|қазан|қараша|желтоқсан",
+    "unit_km": "км",
+    "per_km": "/км",
+    "opens_new": "жаңа бетте ашылады"
   },
   "meta": {
     "home": {
@@ -184,7 +190,6 @@
     "skills_title": "Дағдылар радары",
     "week_title": "Менің аптам қалай өтеді",
     "week_desc": "Аптадағы уақыттың шамамен үлесі.",
-    "running_title": "Жүгіру, аптасына км",
     "movies_title": "Менің үздік 3 фильмім",
     "empty_sport": "Жақында көбірек болады.",
     "peaks_title": "Мен шыққан шыңдар",
@@ -201,7 +206,32 @@
     "ladder_desc": "0–5000 м шкала, барлық шыңдармен; нүкте — менің ең биік нүктем.",
     "my_highest": "менің ең биік нүктем",
     "progress_title": "Талғарға дейінгі жол",
-    "progress_desc": "Ең биік шыңым Талғар шыңымен салыстырғанда."
+    "progress_desc": "Ең биік шыңым Талғар шыңымен салыстырғанда.",
+    "run_kicker": "жүгіру",
+    "run_title": "Жүгіру",
+    "run_weeks_title": "12 апта жүгіру",
+    "run_weeks_desc": "Апталық қашықтық, 2026 ж. 14 қыр – 30 қар басталған апталар.",
+    "run_caption": "Шамамен, жүгіру қосымшамның деректері бойынша (±0,5 км; екі апта нақты).",
+    "run_week": "{date} басталған апта — {km}",
+    "run_peak": "шың",
+    "col_week": "Апта басы",
+    "run_total_l": "км 12 аптада",
+    "run_longest_l": "км — ең ұзақ жүгіріс",
+    "run_pace_l": "/км — жартылай марафондағы қарқын",
+    "half_title": "Жартылай марафон",
+    "half_time": "қозғалыс уақыты",
+    "half_pace": "орташа қарқын",
+    "half_track": "Старттан 21,1 км мәреге дейінгі трасса, 5, 10, 15 және 20 км белгілерімен.",
+    "prs": "Жеке рекордтар",
+    "pr_20k": "PR 20 км",
+    "pr_10mi": "PR 10 миля",
+    "pr_half": "PR жартылай марафон",
+    "start": "Старт",
+    "finish": "Мәре",
+    "goal_half_title": "Келесі жартылай марафон",
+    "goal_half_text": "Мақсат: {time} нәтижесінен жылдам",
+    "goal_half_track": "Бос трасса: жүгіруші келесі жартылай марафонның стартында күтіп тұр.",
+    "strava": "Strava-дағы жүгірістерім"
   },
   "projects": {
     "kicker": "жобалар",

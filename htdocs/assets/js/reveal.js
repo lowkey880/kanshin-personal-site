@@ -27,12 +27,18 @@ export function initReveal() {
   // Counters
   document.querySelectorAll('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
+    const dec = Number(el.dataset.decimals || 0);
+    // data-format="mss": value in seconds shown as m:ss (pace); data-dec: decimal separator
+    const fmt = (v) => {
+      if (el.dataset.format === 'mss') { const t = Math.round(v); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+      return dec ? v.toFixed(dec).replace('.', el.dataset.dec || '.') : String(Math.round(v));
+    };
     const run = () => {
-      if (RM) { el.textContent = end; return; }
+      if (RM) { el.textContent = fmt(end); return; }
       const t0 = performance.now(), dur = 1400;
       const tick = (t) => {
         const k = Math.min(1, (t - t0) / dur);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = fmt(end * (1 - Math.pow(1 - k, 3)));
         if (k < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);

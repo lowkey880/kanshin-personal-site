@@ -62,6 +62,9 @@ No posters, logos or third-party photos are used. Film cards are text only.
 | Golden Gate photo (Home hero) | Public | Reclassified 2026-12-05, see §3a |
 | Big Almaty Peak summit photo | Public | Reclassified 2026-12-06, see §3a |
 | Summits climbed (names + heights) and the Talgar goal | Public | Owner data 2026-12-06 (`content/peaks.json`); unverified heights hidden (TODO_VERIFY); no routes, dates or GPS tracks |
+| Running data (Interests → Sport) | Public | Owner data 2026-12-06 (`content/running.json`). **Source: the owner's own running app**, copied by hand. Weekly km for 12 weeks (approx. ±0.5 km, two weeks exact) and one half marathon (13 May 2025, Da Nang, 21.20 km, moving time 2:11:34, pace 6:12/km, PR badges). **Not published:** heart rate, calories, GPS routes/maps, start/end locations, the app's name, logo or screen design (the chart is drawn by the site) |
+| Next half-marathon goal | Public | Target "beat 2:11:34"; race name/date TODO_FILL (hidden in production) |
+| Strava profile link | Public (link only) — **not shown yet** | Owner decision 2026-12-06. URL not provided yet → `TODO_FILL` in `content/social.json`, so the button (Sport tab) and the Contact link are not rendered. Plain text link + generic icon, `target="_blank" rel="noopener noreferrer"`; no Strava logo, widget, iframe or script (CSP stays `'self'`). Owner's statement: **Strava map privacy zones are enabled (start/end of routes hidden), so the link does not reveal the home location** |
 | Other travel photos (3) | Private | Behind authentication |
 | Bystanders in Istanbul photo | Private | Behind authentication, not shown publicly |
 | Contact form messages (visitors' name/email) | Private | Stored in DB, visible only to the owner; IP stored only as salted hash |
@@ -101,6 +104,8 @@ no messenger IDs.
 | O-4 | ML project metrics | Publish only after the owner verifies exact values |
 | O-5 | Hackathon names | Optional; participation is already stated |
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |
+| O-7 | Strava profile URL (`https://www.strava.com/athletes/…`) | Put it in `htdocs/content/social.json` (`strava.url`); the Sport button and Contact link appear automatically. Owner confirms privacy zones are on before launch |
+| O-8 | Name and date of the next half marathon | `htdocs/content/running.json` → `goal.race`, `goal.date` |
 
 ## 7. Where private data lives
 Private photos and their manifest (captions, alt text, authors) are stored only in `htdocs/private_store/`

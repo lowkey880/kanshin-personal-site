@@ -51,6 +51,7 @@ function icon(string $name): string
         'p-plans'      => '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
         'p-contact'    => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
         'p-mountain'   => '<path d="M2.5 20 9 8l4 6.5 2.5-3.5L21.5 20z"/><path d="m7.3 11 1.7 1.5 1.6-1.4"/>',
+        'p-run'        => '<circle cx="14" cy="4.5" r="2"/><path d="M13 8 9.5 13l4 2.5-1.5 6M9.5 13l-3 1M13 8l4 3.5 3-1M11.5 15.5 7 19"/>',
         'telegram'     => '<path d="M21 4 3 11.2l6 2.1L18 7l-6.8 7.6.3 5.4 3-3.7 4 3z"/>',
         'pin'  => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     ];
@@ -324,3 +325,98 @@ function email_markup(): string
     $rev = strrev('arseniykanshin@gmail.com');
     return '<span class="addr" data-email-rev="' . e($rev) . '"><noscript>' . e(t('ui.email_noscript')) . '</noscript></span>';
 }
+
+/** Localised date: short "2 Nov" or full "13 May 2025" (kk: "2025 ж. 13 мамыр"). */
+function fmt_date(string $ymd, bool $full = false): string
+{
+    [$y, $m, $d] = array_map('intval', explode('-', $ymd));
+    $names = explode('|', t($full ? 'ui.months_full' : 'ui.months'));
+    $mon = $names[$m - 1] ?? (string) $m;
+    if ($full) {
+        return LANG === 'kk' ? "$y ж. $d $mon" : "$d $mon $y";
+    }
+    return "$d $mon";
+}
+
+/** "34.91 km" for exact weeks, "≈ 10 km" otherwise (decimal comma in kk/ru). */
+function km_label(float $km, bool $exact): string
+{
+    $num = $exact ? number_format($km, 2, LANG === 'en' ? '.' : ',', '') : rtrim(rtrim(number_format($km, 1, LANG === 'en' ? '.' : ',', ''), '0'), '.,');
+    return ($exact || $km == 0 ? '' : '≈ ') . $num . ' ' . t('ui.unit_km');
+}
+
+/** Weekly running distance: area + line that draws itself, points pop in, peak labelled. */
+function running_chart(array $points): string
+{
+    $n = count($points);
+    if ($n < 2) {
+        return '';
+    }
+    $W = 720; $H = 280; $l = 44; $r = 16; $top = 30; $bot = 240; $max = 40;
+    $x = fn(int $i) => round($l + ($W - $l - $r) * $i / ($n - 1), 1);
+    $y = fn(float $v) => round($bot - ($bot - $top) * $v / $max, 1);
+    $peak = 0;
+    foreach ($points as $i => $p) { if ($p['km'] > $points[$peak]['km']) { $peak = $i; } }
+    $svg = '<svg viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-labelledby="run-t run-d"><title id="run-t">' . e(t('interests.run_weeks_title'))
+        . '</title><desc id="run-d">' . e(t('interests.run_weeks_desc') . ' ' . t('interests.run_caption')) . '</desc>'
+        . '<defs><linearGradient id="run-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="run-g1"/><stop offset="1" class="run-g2"/></linearGradient></defs>';
+    foreach ([0, 10, 20, 30, 40] as $v) {
+        $svg .= '<path class="grid-line" d="M' . $l . ' ' . $y($v) . ' H' . ($W - $r) . '"/><text x="' . ($l - 8) . '" y="' . ($y($v) + 4) . '" text-anchor="end">' . $v . '</text>';
+    }
+    $line = '';
+    foreach ($points as $i => $p) { $line .= ($i ? ' L' : 'M') . $x($i) . ' ' . $y((float) $p['km']); }
+    $svg .= '<path class="run-area" fill="url(#run-g)" d="' . $line . ' L' . $x($n - 1) . ' ' . $bot . ' L' . $x(0) . ' ' . $bot . ' Z"/>'
+        . '<path class="line" pathLength="1" d="' . $line . '"/>';
+    foreach ($points as $i => $p) {
+        if ($i % 2 === 0 || $i === $n - 1) {
+            $svg .= '<text class="x-lbl" x="' . $x($i) . '" y="' . ($bot + 20) . '" text-anchor="' . ($i === $n - 1 ? 'end' : ($i === 0 ? 'start' : 'middle')) . '">' . e(fmt_date($p['week'])) . '</text>';
+        }
+    }
+    foreach ($points as $i => $p) {
+        $tip = t('interests.run_week', ['date' => fmt_date($p['week']), 'km' => km_label((float) $p['km'], !empty($p['exact']))]);
+        $px = $x($i); $py = $y((float) $p['km']);
+        $tw = 12 + mb_strlen($tip) * 6.6; $tx = max($l, min($W - $r - $tw, $px - $tw / 2)); $ty = $py - 44;
+        $isPeak = $i === $peak;
+        $svg .= '<g class="pt' . ($isPeak ? ' peak' : '') . '" tabindex="0" style="--i:' . $i . '" aria-label="' . e($tip) . '">'
+            . '<circle class="hit" cx="' . $px . '" cy="' . $py . '" r="14"/>'
+            . '<circle class="dot" cx="' . $px . '" cy="' . $py . '" r="' . ($isPeak ? 6 : 4.5) . '"/>'
+            . ($isPeak ? '<text class="peak-lbl" x="' . $px . '" y="' . ($py - 14) . '" text-anchor="middle">' . e(km_label((float) $p['km'], true)) . ' · ' . e(t('interests.run_peak')) . '</text>' : '')
+            . '<g class="tip"><rect x="' . round($tx, 1) . '" y="' . $ty . '" width="' . round($tw, 1) . '" height="26" rx="8"/>'
+            . '<text x="' . round($tx + $tw / 2, 1) . '" y="' . ($ty + 17) . '" text-anchor="middle">' . e($tip) . '</text></g></g>';
+    }
+    $svg .= '</svg>';
+    $tbl = '<table class="sr-only"><caption>' . e(t('interests.run_weeks_title')) . '</caption><thead><tr><th scope="col">' . e(t('interests.col_week'))
+        . '</th><th scope="col">' . e(t('ui.unit_km')) . '</th></tr></thead><tbody>';
+    foreach ($points as $p) {
+        $tbl .= '<tr><th scope="row">' . e(fmt_date($p['week'], true)) . '</th><td>' . e(km_label((float) $p['km'], !empty($p['exact']))) . '</td></tr>';
+    }
+    return $svg . $tbl . '</tbody></table>';
+}
+
+/** Original stick runner (head, torso, two arms, two legs as rotatable groups). */
+function runner_svg(string $class = 'runner'): string
+{
+    return '<svg class="' . e($class) . '" viewBox="0 0 40 56" aria-hidden="true" focusable="false">'
+        . '<circle class="r-head" cx="22" cy="8" r="5"/>'
+        . '<path class="r-body" d="M21 14 L18 32"/>'
+        . '<g class="r-arm r-arm-b"><path d="M20.5 17 L18.5 25 L19 31"/></g>'
+        . '<g class="r-leg r-leg-b"><path d="M18 32 L17 42 L16.5 51"/></g>'
+        . '<g class="r-leg r-leg-f"><path d="M18 32 L19.5 42 L20 51"/></g>'
+        . '<g class="r-arm r-arm-f"><path d="M20.5 17 L22.5 25 L23 31"/></g>'
+        . '</svg>';
+}
+
+/** Half-marathon track 0 → 21.1 km with km ticks and a finish flag; runner travels along it. */
+function race_track(bool $goal = false): string
+{
+    $ticks = '';
+    foreach ([5, 10, 15, 20] as $k) {
+        $ticks .= '<span class="tick" style="--at:' . round($k / 21.1 * 100, 2) . '%"><i></i><span>' . $k . '</span></span>';
+    }
+    return '<div class="track' . ($goal ? ' goal' : '') . '" role="img" aria-label="' . e(t($goal ? 'interests.goal_half_track' : 'interests.half_track')) . '">'
+        . '<div class="lane"></div>' . $ticks
+        . '<span class="flag" aria-hidden="true"><svg viewBox="0 0 20 28"><path d="M3 27V2"/><path class="cloth" d="M3 3h14l-3 5 3 5H3z"/></svg></span>'
+        . '<span class="end-lbl start">' . e(t('interests.start')) . '</span><span class="end-lbl finish">' . e(t('interests.finish')) . ' · ' . number_format(21.1, 1, LANG === 'en' ? '.' : ',', '') . '</span>'
+        . '<div class="mover">' . runner_svg() . '</div></div>';
+}
+

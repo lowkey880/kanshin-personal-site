@@ -54,6 +54,10 @@ html.theme-switch *, html.theme-switch *::before, html.theme-switch *::after { t
   .preloader, .glow { display: none !important; }
   .blobs i { animation: none !important; }
   .role-line .caret { display: none; }
+  .runner, .tab-runner, .r-leg, .r-arm { animation: none !important; }
+  .race .mover { left: calc(100% - 56px) !important; }
+  .js .run-chart .dot, .js .run-chart .peak-lbl, .js .run-chart .run-area { opacity: 1 !important; transform: none !important; }
+  .js .race .pr-badges li { opacity: 1 !important; transform: none !important; }
   .card:hover, .btn:hover { transform: none; }
   @view-transition { navigation: none; }
 }

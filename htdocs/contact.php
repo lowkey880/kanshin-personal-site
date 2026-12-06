@@ -104,6 +104,20 @@ $old = $result && !$result[0] ? $_POST : [];
           <a class="btn small ghost" href="contact.php" data-mailto>mailto</a>
         </p>
       </div>
+      <?php $links = array_values(array_filter(content('social')['items'] ?? [], fn($l) => !has_todo($l['url']) && str_starts_with($l['url'], 'https://'))); ?>
+      <?php if ($links): ?>
+      <div class="card contact-links" style="margin-top:20px">
+        <h2 style="font-size:1.1rem"><?= e(t('footer.social')) ?></h2>
+        <ul class="social">
+          <?php foreach ($links as $sl): ?>
+          <li><a href="<?= e($sl['url']) ?>" target="_blank" rel="noopener noreferrer">
+            <?= $sl['id'] === 'github' ? github_icon() : icon($sl['id'] === 'strava' ? 'p-run' : $sl['id']) ?>
+            <span><?= e($sl['id'] === 'strava' ? t('interests.strava') : $sl['label']) ?></span><?php if ($sl['handle'] !== ''): ?> <span class="handle"><?= e($sl['handle']) ?></span><?php endif; ?>
+            <span class="sr-only">(<?= e(t('ui.opens_new')) ?>)</span></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php endif; ?>
     </aside>
   </div>
 </section>

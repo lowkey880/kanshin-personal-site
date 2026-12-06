@@ -9,7 +9,8 @@ check() { # state, cookie jar ("" = none), extra pages
   for l in en ru kk; do for u in $PAGES $3; do
     total=$((total+1))
     if [ -n "$2" ]; then out=$(curl -s -b "$2" "$B$u?lang=$l"); else out=$(curl -s "$B$u?lang=$l"); fi
-    n=$(printf '%s' "$out" | grep -c "Deprecated\|Warning\|Notice\|Fatal\|went wrong\|<b>")
+    # PHP prints "<b>Warning</b>:  …" (html_errors) or "PHP Warning:  …"; plus our own 500 page text
+    n=$(printf '%s' "$out" | grep -Ec "<b>(Warning|Notice|Deprecated|Fatal error|Parse error)</b>|PHP (Warning|Notice|Deprecated|Fatal error)|Something went wrong")
     if [ "$n" != 0 ]; then echo "FAIL $1 $l $u ($n lines)"; bad=1; fi
   done; done; }
 check anon ""

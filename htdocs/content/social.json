@@ -1,17 +1,27 @@
 {
-  "_note": "Public social links, owner decision 2026-12-06. LinkedIn is still not published.",
+  "_note": "Public links, owner decisions 2026-12-06. A url containing TODO_FILL is never rendered. footer:false = not shown in the footer (Strava: Interests > Sport and Contact only).",
   "items": [
     {
       "id": "github",
       "label": "GitHub",
       "handle": "lowkey880",
-      "url": "https://github.com/lowkey880"
+      "url": "https://github.com/lowkey880",
+      "footer": true
     },
     {
       "id": "telegram",
       "label": "Telegram",
       "handle": "@lowkey880",
-      "url": "https://t.me/lowkey880"
+      "url": "https://t.me/lowkey880",
+      "footer": true
+    },
+    {
+      "id": "strava",
+      "label": "Strava",
+      "handle": "",
+      "url": "TODO_FILL",
+      "footer": false,
+      "_privacy": "Owner states Strava map privacy zones are enabled (route start/end hidden)."
     }
   ]
 }

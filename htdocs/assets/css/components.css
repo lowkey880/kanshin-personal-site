@@ -345,3 +345,84 @@ a.next-card { display: flex; flex-direction: column; min-height: 220px; }
 .goal-link .go { display: inline-block; transition: transform var(--dur-2) var(--ease); }
 .goal-link:hover .go { transform: translateX(8px); }
 @media (max-width: 900px) { .mtn-grid { grid-template-columns: 1fr; } .mtn-photo { max-width: 460px; } }
+
+/* Running (Interests → Sport) */
+.run-block { margin-top: clamp(48px, 7vw, 88px); }
+.run-counters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px 0 clamp(32px, 5vw, 56px); }
+.run-chart { margin-bottom: clamp(32px, 5vw, 56px); }
+.chart-note { margin: 10px 0 0; color: var(--muted); font-size: .875rem; }
+.run-g1 { stop-color: var(--accent); stop-opacity: .32; }
+.run-g2 { stop-color: var(--glow); stop-opacity: 0; }
+.run-chart .x-lbl { font-size: 11px; }
+.run-chart .pt { outline: none; cursor: default; }
+.run-chart .hit { fill: transparent; }
+.run-chart .dot { transform-box: fill-box; transform-origin: center; }
+.run-chart .pt.peak .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.run-chart .peak-lbl { font-family: var(--font-mono) !important; font-weight: 500; font-size: 12px !important; fill: var(--accent-ink) !important; }
+.run-chart .tip { opacity: 0; pointer-events: none; transition: opacity var(--dur-1) var(--ease); }
+.run-chart .tip rect { fill: var(--ink); }
+.run-chart .tip text { fill: var(--bg) !important; font-size: 12px !important; }
+.run-chart .pt:hover .tip, .run-chart .pt:focus .tip { opacity: 1; }
+.run-chart .pt:hover .dot, .run-chart .pt:focus .dot { stroke-width: 3.5; }
+.run-chart .pt:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
+.js .run-chart .run-area { opacity: 0; transition: opacity 1200ms var(--ease) 500ms; }
+.js .run-chart.in .run-area { opacity: 1; }
+.js .run-chart .dot, .js .run-chart .peak-lbl { transform: scale(0); opacity: 0; transition: transform 500ms cubic-bezier(.3,1.6,.5,1), opacity 300ms var(--ease); transition-delay: calc(var(--i, 0) * 110ms + 700ms); }
+.js .run-chart .peak-lbl { transform-box: fill-box; transform-origin: 50% 100%; }
+.js .run-chart.in .dot, .js .run-chart.in .peak-lbl { transform: none; opacity: 1; }
+
+.race-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(16px, 2.4vw, 28px); align-items: stretch; }
+.race-meta { color: var(--muted); font-size: .9375rem; margin-bottom: 18px; }
+.race-stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-bottom: 8px; }
+.race-stats div { display: grid; }
+.race-stats strong { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -.04em; line-height: 1.05; color: var(--ink); }
+.race-stats small { font-size: .5em; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.race-stats span { font-family: var(--font-mono); font-weight: 500; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.goal-time { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.8rem); letter-spacing: -.03em; color: var(--ink); }
+.race-goal { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--surface-blue); }
+
+.track { position: relative; height: 108px; margin: 18px 4px 6px; }
+.track .lane { position: absolute; left: 0; right: 0; bottom: 30px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--glow), var(--accent)); }
+.track.goal .lane { background: none; border-top: 3px dashed color-mix(in srgb, var(--accent) 55%, transparent); height: 0; }
+.track .tick { position: absolute; left: var(--at); bottom: 12px; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; }
+.track .tick i { width: 2px; height: 12px; background: var(--line-strong); }
+.track .tick span { font: 500 .7rem var(--font-mono); color: var(--muted); }
+.track .end-lbl { position: absolute; bottom: 0; font: 500 .68rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.track .end-lbl.start { left: 0; } .track .end-lbl.finish { right: 0; color: var(--accent-ink); }
+.track .flag { position: absolute; right: -4px; bottom: 33px; width: 20px; height: 28px; }
+.track .flag svg { width: 100%; height: 100%; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.track .flag .cloth { fill: var(--accent); stroke: none; }
+.track.goal .flag .cloth { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.track .mover { position: absolute; left: 0; bottom: 33px; width: 42px; }
+.runner, .tab-runner { overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.runner .r-head, .tab-runner .r-head { fill: var(--ink); stroke: none; }
+.r-leg { transform-box: view-box; transform-origin: 18px 32px; }
+.r-arm { transform-box: view-box; transform-origin: 20.5px 17px; }
+.r-arm-b, .r-leg-b { opacity: .55; }
+/* 8-frame stride: steps(4) played alternately = 8 poses per cycle */
+@keyframes stride-f { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+@keyframes stride-b { from { transform: rotate(34deg); } to { transform: rotate(-34deg); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.race.run:not(.done) .r-leg-f, .race.run:not(.done) .r-arm-b { animation: stride-f .5s steps(4, jump-both) infinite alternate; }
+.race.run:not(.done) .r-leg-b, .race.run:not(.done) .r-arm-f { animation: stride-b .5s steps(4, jump-both) infinite alternate; }
+.race.run:not(.done) .runner { animation: bob .25s steps(2) infinite alternate; }
+.race.run .mover { left: calc(100% - 56px); transition: left 3400ms linear; }
+html:not(.js) .race .mover { left: calc(100% - 56px); }
+.race.done .runner { animation: none; }
+.race.done .r-arm-f { transform: rotate(-150deg); transition: transform 300ms var(--ease); }   /* arm up at the finish */
+.race-goal .runner { animation: bob 1.4s var(--ease) infinite alternate; }   /* waiting at the start */
+.pr-badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; min-height: 34px; }
+.pr-badges li { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 .78rem var(--font-mono); letter-spacing: .06em; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
+.js .race .pr-badges li { opacity: 0; transform: scale(.4); }
+.js .race.done .pr-badges li, html:not(.js) .race .pr-badges li { opacity: 1; transform: none; transition: transform 500ms cubic-bezier(.3,1.7,.5,1), opacity 250ms var(--ease); transition-delay: calc(var(--i, 0) * 160ms); }
+.strava-row { margin: clamp(28px, 4vw, 40px) 0 0; }
+.strava-row svg, .contact-links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sport tab: small runner that jogs on hover */
+.tab-runner { width: 14px; height: 20px; display: inline-block; vertical-align: -4px; margin-right: 8px; stroke: currentColor; stroke-width: 3.4; }
+.tab-runner .r-head { fill: currentColor; }
+.tabs [role="tab"]:hover .tab-runner .r-leg-f, .tabs [role="tab"]:hover .tab-runner .r-arm-b { animation: stride-f .45s steps(4, jump-both) infinite alternate; }
+.tabs [role="tab"]:hover .tab-runner .r-leg-b, .tabs [role="tab"]:hover .tab-runner .r-arm-f { animation: stride-b .45s steps(4, jump-both) infinite alternate; }
+
+@media (max-width: 900px) { .race-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .run-counters { grid-template-columns: 1fr; } }

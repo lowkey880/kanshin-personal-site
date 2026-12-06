@@ -5,8 +5,9 @@ import { initPalette } from './palette.js';
 import { initForm } from './form.js';
 import { initLightbox } from './lightbox.js';
 import { initFx } from './fx.js';
+import { initRunning } from './running.js';
 
 const cfg = JSON.parse(document.getElementById('app-config')?.textContent || '{}');
 const run = (fn) => { try { fn(cfg); } catch (e) { console.error(e); } };
 
-[initUI, initReveal, initTabs, initPalette, initForm, initLightbox, initFx].forEach(run);
+[initUI, initReveal, initTabs, initPalette, initForm, initLightbox, initFx, initRunning].forEach(run);
