@@ -105,6 +105,7 @@ no messenger IDs.
 | O-6 | Native-speaker review of Kazakh text | See `_todo_review` in `htdocs/i18n/kk.json` |
 | O-7 | Strava profile URL (`https://www.strava.com/athletes/…`) | Put it in `htdocs/content/social.json` (`strava.url`); the Sport button appears automatically. Owner confirms privacy zones are on before launch |
 | O-9 | Letterboxd profile URL (`https://letterboxd.com/<user>/`) | Put it in `htdocs/content/social.json` (`letterboxd.url`); the Movies button and the Contact link appear automatically |
+| O-10 | Source / licence of the KBTU building photo (`kbtu-building`, added 2026-12-06 from a downloaded file, not taken by the owner) | Confirm the source allows reuse and set `author` in `photos.json`, or replace it with an own photo via `tools/make_images.py <src> kbtu-building public` |
 | O-8 | Name and date of the next half marathon | `htdocs/content/running.json` → `goal.race`, `goal.date` |
 
 ## 7. Where private data lives

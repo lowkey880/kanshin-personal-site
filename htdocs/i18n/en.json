@@ -247,7 +247,10 @@
     "goal_kicker": "goal",
     "talgar_title": "Climb Talgar Peak (4979 m)",
     "talgar_text": "The highest point of the Trans-Ili Alatau and my next big mountain goal.",
-    "talgar_link": "Mountains and progress"
+    "talgar_link": "Mountains and progress",
+    "marathon_title": "Run the Almaty Marathon",
+    "marathon_text": "The full 42.2 km distance: the next step after the half marathon.",
+    "marathon_link": "Running and progress"
   },
   "contact": {
     "kicker": "contact",

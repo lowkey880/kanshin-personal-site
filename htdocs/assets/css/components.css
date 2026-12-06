@@ -564,14 +564,14 @@ html:not(.js) .race .mover { left: calc(100% - 56px); }
 .timeline.journey ol { list-style: none; margin: 0; padding: 0; }
 .timeline.journey li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 4px; }
 .timeline.journey li::before { top: 6px; }
-.timeline.journey li.has-photo { grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); align-items: start; column-gap: clamp(20px, 4vw, 48px); }
+.timeline.journey li.has-photo { grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); align-items: start; column-gap: clamp(20px, 4vw, 48px); }
 .timeline.journey .tl-text { max-width: 68ch; }
 .timeline.journey h3 { margin-top: .3em; }
 .more-link { font-weight: 600; text-decoration: none; }
 .more-link:hover { text-decoration: underline; }
 .tl-photo { margin: 0; }
 .tl-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 20px; }
-.tl-zoom img { display: block; width: 100%; height: auto; aspect-ratio: 1180 / 1600; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lift); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+.tl-zoom img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 1180 / 1600); object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lift); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .tl-zoom:hover img { transform: translateY(-3px); }
 .tl-photo figcaption { margin-top: 10px; font: 500 .78rem var(--font-mono); letter-spacing: .08em; color: var(--muted); text-align: center; }
 /* the photo slides in together with its node (node gets .in from reveal.js) */

@@ -31,6 +31,12 @@ include ROOT . '/partials/head.php';
         <span class="mono more"><?= e(t('plans.talgar_link')) ?> <span class="go" aria-hidden="true">→</span></span></span>
     </a>
     <?php endif; ?>
+    <a class="card goal-link" data-reveal href="interests.php#sport">
+      <span class="card-icon"><?= icon('p-run') ?></span>
+      <span class="goal-body"><strong class="goal-title"><?= e(t('plans.marathon_title')) ?></strong>
+        <span><?= e(t('plans.marathon_text')) ?></span>
+        <span class="mono more"><?= e(t('plans.marathon_link')) ?> <span class="go" aria-hidden="true">→</span></span></span>
+    </a>
   </div>
 </section>
 <?php endif; ?>

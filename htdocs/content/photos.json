@@ -266,6 +266,29 @@
         960
       ],
       "_used_on": "interests.php — Travel tab (globe card + gallery)"
+    },
+    {
+      "id": "kbtu-building",
+      "visibility": "public",
+      "file": "kbtu-building",
+      "width": 597,
+      "height": 335,
+      "caption": {
+        "en": "KBTU main building on Tole Bi Street",
+        "ru": "Главный корпус КБТУ на Толе би",
+        "kk": "ҚБТУ-дың Төле би көшесіндегі бас ғимараты"
+      },
+      "alt": {
+        "en": "KBTU main building in Almaty: a long sandstone facade with tall columns and the flag of Kazakhstan on the roof, flower beds in front",
+        "ru": "Главный корпус КБТУ в Алматы: длинный фасад с высокими колоннами и флагом Казахстана на крыше, перед зданием клумбы",
+        "kk": "Алматыдағы ҚБТУ бас ғимараты: биік бағаналары бар ұзын қасбет, төбесінде Қазақстан туы, алдында гүлзарлар"
+      },
+      "author": "TODO_VERIFY",
+      "permission_note": "TODO_VERIFY — image provided by the owner from a downloaded file (images-2.jpeg), not taken by the owner; confirm source/licence or replace with an own photo before launch. No people identifiable.",
+      "widths": [
+        480
+      ],
+      "_used_on": "about.php — Journey timeline, KBTU node (lightbox on click)"
     }
   ]
 }

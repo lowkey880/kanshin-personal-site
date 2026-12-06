@@ -56,7 +56,7 @@ include ROOT . '/partials/head.php';
             <?php endif; ?>
           </div>
           <?php if ($hasPhoto): $full = PUBLIC_IMG_URL . $ph['file'] . '-' . max($ph['widths']) . '.jpg'; ?>
-          <figure class="tl-photo">
+          <figure class="tl-photo" style="--ar: <?= (int) $ph['width'] ?> / <?= (int) $ph['height'] ?>">
             <button type="button" class="tl-zoom" data-lightbox data-full="<?= e($full) ?>" data-alt="<?= e(L($ph['alt'])) ?>" data-caption="<?= e(L($ph['caption'])) ?>"
                     aria-label="<?= e(t('ui.zoom')) ?>: <?= e(L($ph['caption'])) ?>">
               <?= picture($it['photo'], '(max-width: 700px) 70vw, 280px') ?>

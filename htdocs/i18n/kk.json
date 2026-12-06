@@ -14,7 +14,10 @@
     "projects.*, learn.*, activities.* and content/projects.json (2026-12-06 Projects & Activities merge) — technical wording (TODO_REVIEW)",
     "about.title, about.p2, journey.*, content/timeline.json, photos.json portrait-main caption '11-сыныпта' (2026-12-06 About & Journey merge) (TODO_REVIEW)",
     "interests.tab_travel, travel.*, content/travel.json, travel photo captions/alt in photos.json (2026-12-06 Travel tab) (TODO_REVIEW)",
-    "interests.letterboxd, interests.on_letterboxd (2026-12-06 Movies posters) (TODO_REVIEW)"
+    "interests.letterboxd, interests.on_letterboxd (2026-12-06 Movies posters) (TODO_REVIEW)",
+    "plans.marathon_title",
+    "plans.marathon_text",
+    "plans.marathon_link"
   ],
   "site": {
     "name": "Арсений Каньшин",
@@ -264,7 +267,10 @@
     "goal_kicker": "мақсат",
     "talgar_title": "Талғар шыңына шығу (4979 м)",
     "talgar_text": "Іле Алатауының ең биік нүктесі және таудағы келесі үлкен мақсатым.",
-    "talgar_link": "Таулар және жетістік"
+    "talgar_link": "Таулар және жетістік",
+    "marathon_title": "Алматы марафонын жүгіріп өту",
+    "marathon_text": "42,2 км толық қашықтық — жартылай марафоннан кейінгі келесі қадам.",
+    "marathon_link": "Жүгіру және прогресс"
   },
   "contact": {
     "kicker": "байланыс",
