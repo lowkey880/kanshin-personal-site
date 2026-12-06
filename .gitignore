@@ -12,3 +12,6 @@ photos-incoming/*
 *.sqlite
 .DS_Store
 release/
+
+# Submission files (PDFs, demo copy with the final hash) are e-mailed, not committed
+submission/

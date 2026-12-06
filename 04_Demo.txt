@@ -1,18 +1,26 @@
 Software Engineering - TSIS #01 - Kanshin Arseniy
 
-Public HTTPS URL : TODO_FILL — Render URL, https://<name>.onrender.com (primary)
-Secondary URL    : https://arseniykanshin.free.je (InfinityFree, course host)
-Final commit     : tag v1.0 (git rev-list -n 1 v1.0)
+Public HTTPS URL : https://arseniykanshin.free.je   (InfinityFree free subdomain, as required)
+Final commit     : the commit tagged v1.0 (git rev-list -n 1 v1.0); the hash is in the submitted copy
 Launch date      : 2026-12-06
 Repository       : https://github.com/lowkey880/kanshin-personal-site
 Vibe-coding tool : Claude Code (VS Code extension), models Claude Opus 5.5 / Sonnet 5.5
 
-Login / test credentials: none needed — the site has no login (authentication descoped 2026-12-06).
+Test credentials : none needed - the site has no login (authentication descoped 2026-12-06).
 
 Known limitations:
- - Free InfinityFree hosting: no outgoing e-mail, so the contact form opens the visitor's own email app
-   (mailto:) and nothing is stored on the server; anti-bot JavaScript page may appear for non-browser clients, occasional downtime.
- - Render free plan: the service sleeps after ~15 min idle; the first request can take up to ~1 min.
+ - InfinityFree free hosting is located in the UK; from some networks the connection can be slow
+   or time out. The first request may show InfinityFree's anti-bot JavaScript check page.
+ - DNS of a new free subdomain may take time to propagate; if the URL does not open yet, retry later
+   or use the optional backup mirror below.
+ - No login is needed: authentication was removed on purpose (optional in the brief, no private
+   content left). Old URLs /login.php, /private.php answer 404.
+ - No outgoing e-mail on the free plan: the contact form validates input and opens the visitor's
+   own email app with a pre-filled message (mailto:); nothing is stored on the server.
  - Kazakh translation awaiting native-speaker review (see htdocs/i18n/kk.json -> _todo_review).
  - Skills radar and weekly donut contain the owner's draft self-assessment values.
- - Running chart intentionally hidden until the owner supplies data.
+ - Running chart, Strava / Letterboxd links and hackathon names hidden until the owner supplies them.
+
+Notes:
+ - Optional backup mirror (same code, Docker image from the repo's Dockerfile on Render's free plan):
+   TODO_FILL https://<name>.onrender.com - may sleep after ~15 min idle (first request up to ~1 min).

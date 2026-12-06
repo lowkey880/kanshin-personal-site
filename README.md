@@ -32,9 +32,28 @@ python3 tools/check_links.py    # local links, assets, modules
 tools/sweep_pages.sh [http://localhost:8000]   # every page × 3 langs, no PHP notices, removed auth URLs 404 (must exit 0)
 ```
 
-## Deploy on Render (Docker, free)
-InfinityFree is the course host, but its DNS / availability is unreliable from some networks, so the same
-site also runs as a Docker image on Render's free plan (primary URL in `04_Demo.txt`).
+## Deploy to InfinityFree (free hosting, free HTTPS subdomain — do not buy anything)
+1. Sign up at https://infinityfree.com → **Create Account** → choose a free subdomain
+   (e.g. `yourname.free.nf` / `yourname.freedev.app`) and finish creating the hosting account.
+2. Copy `htdocs/config.example.php` to `config.php` on your computer and set `site_url` to your https URL
+   (`env` stays `production`). No database and no secrets are needed.
+3. **SSL Certificates** (dash) → request a free certificate for the subdomain; wait until active.
+4. **File Manager** (or FTP) → open `htdocs` on the server (delete the default `index2.html`) → upload the
+   **contents** of local `htdocs/` (including hidden `.htaccess` files and `config.php`).
+   Tip: *Upload & Unzip* a zip of the folder. That is the whole deployment — just files.
+5. Visit `https://yourname.free.nf/` → check each language, every page, the contact form (opens your email
+   app) and that `/login.php` answers 404. The first request may show InfinityFree's anti-bot JavaScript page:
+   this is normal in a browser.
+6. Tag the release: `git tag v1.0`; fill `04_Demo.txt`.
+
+Known free-plan limits: no outgoing e-mail (hence the `mailto:` form), anti-bot page for non-browsers,
+occasional downtime.
+
+## Optional backup: deploy on Render (Docker, free)
+**The primary, graded URL is the InfinityFree one** (`https://arseniykanshin.free.je`, required by the
+assignment; see "Deploy to InfinityFree" above). Because InfinityFree can be slow or unreachable from some
+networks, the same code can additionally run as an *optional backup mirror* from the `Dockerfile` on
+Render's free plan.
 
 The `Dockerfile` (repo root) uses `php:8.3-apache`, enables `mod_rewrite`, `mod_headers`, `mod_expires`,
 sets `AllowOverride All` so every `.htaccess` applies (HTTPS redirect, denies for `lib/`, `partials/`,
@@ -63,23 +82,6 @@ SWEEP_HTTPS=1 tools/sweep_pages.sh http://localhost:10000                # 66 re
 Configuration (any host): environment variables `SITE_URL` and `APP_ENV` win over the optional, git-ignored
 `htdocs/config.php` (see `config.example.php`); without either, `site_url` is empty (canonical links omitted)
 and `env` is `production`.
-
-## Deploy to InfinityFree (free hosting, free HTTPS subdomain — do not buy anything)
-1. Sign up at https://infinityfree.com → **Create Account** → choose a free subdomain
-   (e.g. `yourname.free.nf` / `yourname.freedev.app`) and finish creating the hosting account.
-2. Copy `htdocs/config.example.php` to `config.php` on your computer and set `site_url` to your https URL
-   (`env` stays `production`). No database and no secrets are needed.
-3. **SSL Certificates** (dash) → request a free certificate for the subdomain; wait until active.
-4. **File Manager** (or FTP) → open `htdocs` on the server (delete the default `index2.html`) → upload the
-   **contents** of local `htdocs/` (including hidden `.htaccess` files and `config.php`).
-   Tip: *Upload & Unzip* a zip of the folder. That is the whole deployment — just files.
-5. Visit `https://yourname.free.nf/` → check each language, every page, the contact form (opens your email
-   app) and that `/login.php` answers 404. The first request may show InfinityFree's anti-bot JavaScript page:
-   this is normal in a browser.
-6. Tag the release: `git tag v1.0`; fill `04_Demo.txt`.
-
-Known free-plan limits: no outgoing e-mail (hence the `mailto:` form), anti-bot page for non-browsers,
-occasional downtime.
 
 ## Docs
 `docs/requirements.md` · `content-privacy.md` · `design.md` · `diagrams/*.mmd` · `security.md` · `tests.md` ·
