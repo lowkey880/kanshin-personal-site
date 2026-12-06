@@ -204,7 +204,8 @@ def md(text):
     conv = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
     conv.preprocessors.deregister("html_block")  # show any HTML in the text as text
     conv.inlinePatterns.deregister("html")
-    text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", conv.convert(text))
+    text = "".join(s if s.startswith("<pre") else re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)
+                   for s in re.split(r"(<pre.*?</pre>)", conv.convert(text), flags=re.S))
     for n in range(4, 0, -1):
         text = text.replace(f"<h{n}>", f"<h{n + 2}>").replace(f"</h{n}>", f"</h{n + 2}>")
     return text

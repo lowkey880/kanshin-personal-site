@@ -33,7 +33,12 @@ def md(text: str) -> str:
 
     text = re.sub(r"```mermaid\n(.*?)```", merm, text, flags=re.S)
     out = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-    out = re.sub(r"~~(.+?)~~", r"<del>\1</del>", out)
+    # ~~strike~~ (not in python-markdown), outside <pre> blocks only - wireframes use "~~" as ornament.
+    out = "".join(s if s.startswith("<pre") else re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)
+                  for s in re.split(r"(<pre.*?</pre>)", out, flags=re.S))
+    # Short ID cells (FR-01, NFR-09, T-22, AC-18…) must not break at the hyphen.
+    out = re.sub(r"<tr>(\s*)<td>((?:<[^>]+>)*[A-Z]{1,4}-[A-Z0-9.]{1,6}(?:</[^>]+>)*)</td>",
+                 r'<tr>\1<td class="id">\2</td>', out)
     # Shift headings one level down (each doc's H1 becomes a section H2 in the report).
     for n in range(5, 0, -1):
         out = out.replace(f"<h{n}>", f"<h{n + 1}>").replace(f"</h{n}>", f"</h{n + 1}>")
@@ -157,7 +162,7 @@ h2 {{ font-size: 15pt; color: #1f4f86; margin-top: 1.4em; }} h3 {{ font-size: 12
 table {{ border-collapse: collapse; width: 100%; margin: .6em 0; font-size: 8.4pt; page-break-inside: auto; }}
 th, td {{ border: 1px solid #c9d6e6; padding: 3px 5px; vertical-align: top; text-align: left; word-break: break-word; }}
 th {{ background: #eef5fc; }} tr {{ page-break-inside: avoid; }}
-td:first-child {{ white-space: nowrap; word-break: normal; }} del {{ color: #7a8699; }}
+td.id {{ white-space: nowrap; word-break: normal; }} del {{ color: #7a8699; }}
 pre {{ background: #f5f9fd; border: 1px solid #dce7f3; padding: 6px 8px; font-size: 7.6pt; white-space: pre-wrap; word-break: break-word; }}
 code {{ font-size: .9em; background: #f0f4f9; padding: 0 2px; }}
 .mm {{ font-size: 8.5pt; color: #4a5b70; margin-bottom: 0; }}
