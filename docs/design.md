@@ -368,8 +368,13 @@ Mobile (≤ 700 px): one column, the photo goes under the school text (max 260 p
 ### D-13 Interests → Travel: globe (2026-12-06)
 Fifth tab "Travel / Путешествия / Саяхат". Layout: heading + count chips ("7 places · 5 countries ·
 3 continents", recomputed from `content/travel.json` with real plural forms); globe (left, 7/12) and a
-destination card (right, 5/12; below the globe ≤ 900 px) with prev/next; a row of destination buttons;
-a photo gallery (all travel photos, lightbox).
+destination card (right, 5/12; below the globe ≤ 900 px) with prev/next; the city chips sit above the
+globe (one row that scrolls horizontally ≤ 700 px). Revision 2026-12-06 (owner): the "All travel photos" grid
+was removed — instead ONE card shows the selected city: large photo (full colour, radius 20 px, caption),
+city/country and 2–3 lines of text; San Francisco (Twin Peaks + Golden Gate) and Altai (hills + sculpture)
+have a small 2-photo switcher (`aria-pressed` thumbnails). Cards and photos are stacked in one grid cell and
+cross-fade + slide (`.active` / `.on`; inactive cards are `inert`); New York is selected on load. Arrow keys on
+a chip switch cities and move focus; the globe rotates to the city and the plane flies there.
 * **Globe:** canvas, `d3.geoOrthographic`, Natural Earth 110m land, graticule, soft edge glow; colours from
   tokens (`--globe-ocean #EEF5FC`, `--globe-land #CFE0F3`, dark variants), re-read on theme change.
   Almaty pulses; great-circle arcs (`d3.geoInterpolate`) draw one by one while an original SVG plane flies

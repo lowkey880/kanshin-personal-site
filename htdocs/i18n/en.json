@@ -347,9 +347,10 @@
     "prev": "Previous place",
     "next": "Next place",
     "to_sport": "See the half marathon",
-    "gallery": "All travel photos",
     "globe_alt": "Decorative globe with flight arcs from Almaty to each place; the same places are listed as buttons.",
-    "from": "from Almaty"
+    "from": "from Almaty",
+    "keys_hint": "Use the Left and Right arrow keys on a city button to switch cities.",
+    "photos_of": "Photos of {city}"
   },
   "plural": {
     "places": "place|places",

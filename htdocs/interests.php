@@ -181,6 +181,12 @@ include ROOT . '/partials/head.php';
           <li><?= e(plural($nCountries, 'countries')) ?></li>
           <li><?= e(plural($nContinents, 'continents')) ?></li>
         </ul>
+        <ul class="dest-list" aria-label="<?= e(t('travel.list_label')) ?>">
+          <?php foreach ($dests as $i => $d): ?>
+          <li><button type="button" class="dest-btn" data-go="<?= $i ?>" aria-pressed="<?= $i ? 'false' : 'true' ?>" aria-controls="dest-cards"><span class="dot" aria-hidden="true"></span><?= e(L($d['city'])) ?><span class="sr-only">, <?= e(L($d['country'])) ?></span></button></li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="sr-only"><?= e(t('travel.keys_hint')) ?></p>
         <div class="travel-grid">
           <div class="globe-wrap" aria-hidden="true">
             <canvas class="globe" width="560" height="560" title="<?= e(t('travel.globe_alt')) ?>"></canvas>
@@ -188,14 +194,31 @@ include ROOT . '/partials/head.php';
             <script type="application/json" class="globe-data"><?= json_encode($globeData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
           </div>
           <div class="dest-side">
-            <div class="dest-cards" aria-live="polite">
-              <?php foreach ($dests as $i => $d): $p0 = photo($d['photos'][0]); ?>
-              <article class="card dest-card" data-dest="<?= $i ?>"<?= $i ? ' hidden' : '' ?>>
-                <div class="dest-photo"><?= picture($d['photos'][0], '(max-width: 900px) 92vw, 420px') ?></div>
-                <p class="mono"><?= e(L($d['country'])) ?> · <?= e(t('travel.from')) ?></p>
-                <h3><?= e(L($d['city'])) ?></h3>
-                <p><?= e($p0 ? L($p0['caption']) : '') ?><?php if (!empty($d['note'])): ?> <?= e(L($d['note'])) ?><?php endif; ?></p>
-                <?php if (($d['link'] ?? '') === 'sport'): ?><p><a class="more-link" href="#sport" data-go-tab="sport"><?= e(t('travel.to_sport')) ?> →</a></p><?php endif; ?>
+            <div class="dest-cards" id="dest-cards" aria-live="polite">
+              <?php foreach ($dests as $i => $d):
+                $phs = array_values(array_filter(array_map('photo', $d['photos']), fn($p) => $p && ($p['visibility'] ?? '') === 'public')); ?>
+              <article class="card dest-card<?= $i ? '' : ' active' ?>" data-dest="<?= $i ?>"<?= $i ? ' hidden' : '' ?> aria-label="<?= e(L($d['city'])) ?>">
+                <div class="dest-photos">
+                  <?php foreach ($phs as $k => $ph): ?>
+                  <figure class="dest-photo<?= $k ? '' : ' on' ?>"<?= $k ? ' hidden' : '' ?>>
+                    <?= picture($ph['id'], '(max-width: 900px) 92vw, 460px') ?>
+                    <figcaption><?= e(L($ph['caption'])) ?></figcaption>
+                  </figure>
+                  <?php endforeach; ?>
+                </div>
+                <?php if (count($phs) > 1): ?>
+                <div class="photo-switch" role="group" aria-label="<?= e(t('travel.photos_of', ['city' => L($d['city'])])) ?>">
+                  <?php foreach ($phs as $k => $ph): ?>
+                  <button type="button" data-photo="<?= $k ?>" aria-pressed="<?= $k ? 'false' : 'true' ?>" aria-label="<?= e(L($ph['caption'])) ?>"><?= picture($ph['id'], '80px') ?></button>
+                  <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <div class="dest-body">
+                  <p class="mono"><?= e(L($d['country'])) ?> · <?= e(t('travel.from')) ?></p>
+                  <h3><?= e(L($d['city'])) ?></h3>
+                  <p><?= e(L($d['text'])) ?></p>
+                  <?php if (($d['link'] ?? '') === 'sport'): ?><p><a class="more-link" href="#sport" data-go-tab="sport"><?= e(t('travel.to_sport')) ?> →</a></p><?php endif; ?>
+                </div>
               </article>
               <?php endforeach; ?>
             </div>
@@ -206,22 +229,8 @@ include ROOT . '/partials/head.php';
             </div>
           </div>
         </div>
-        <ul class="dest-list" aria-label="<?= e(t('travel.list_label')) ?>">
-          <?php foreach ($dests as $i => $d): ?>
-          <li><button type="button" class="dest-btn" data-go="<?= $i ?>" aria-pressed="<?= $i ? 'false' : 'true' ?>"><span class="dot" aria-hidden="true"></span><?= e(L($d['city'])) ?><span class="sr-only">, <?= e(L($d['country'])) ?></span></button></li>
-          <?php endforeach; ?>
-        </ul>
-        <h3 class="gallery-title"><?= e(t('travel.gallery')) ?></h3>
-        <ul class="travel-strip">
-          <?php foreach ($dests as $d): foreach ($d['photos'] as $pid): $ph = photo($pid); if (!$ph || ($ph['visibility'] ?? '') !== 'public') { continue; }
-            $full = PUBLIC_IMG_URL . $ph['file'] . '-' . max($ph['widths']) . '.jpg'; ?>
-          <li><button type="button" data-lightbox data-full="<?= e($full) ?>" data-alt="<?= e(L($ph['alt'])) ?>" data-caption="<?= e(L($d['city']) . ' — ' . L($ph['caption'])) ?>" aria-label="<?= e(t('ui.zoom')) ?>: <?= e(L($d['city']) . ' — ' . L($ph['caption'])) ?>">
-            <?= picture($pid, '(max-width: 700px) 45vw, 220px') ?></button></li>
-          <?php endforeach; endforeach; ?>
-        </ul>
       </div>
     </div>
   </div>
 </section>
-<?php include ROOT . '/partials/lightbox.php'; ?>
 <?php include ROOT . '/partials/footer.php'; ?>

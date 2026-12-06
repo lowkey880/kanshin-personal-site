@@ -34,14 +34,36 @@ export function initTravel() {
   let cur = 0;
   let globe = null;               // set once the libraries are ready
 
+  // Cards (and the photos inside a card) are stacked in one grid cell and cross-fade via the
+  // .active / .on classes; the server's `hidden` attributes are only the no-JS fallback.
+  root.classList.add('js-cards');
+  cards.forEach((c) => { c.hidden = false; c.inert = !c.classList.contains('active'); });
   const show = (i, fly = true) => {
     cur = (i + n) % n;
-    cards.forEach((c, k) => { c.hidden = k !== cur; });
+    cards.forEach((c, k) => { const on = k === cur; c.classList.toggle('active', on); c.inert = !on; });
     btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+    btns[cur]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: RM ? 'auto' : 'smooth' });
     if (count) count.textContent = `${cur + 1} / ${n}`;
     globe?.select(cur, fly);
   };
-  btns.forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
+  btns.forEach((b, k) => {
+    b.addEventListener('click', () => show(k));
+    // arrow keys on a city chip switch cities (and move focus with the selection)
+    b.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault(); show(k + step); btns[cur].focus();
+    });
+  });
+  // two-photo switcher inside a card (San Francisco, Altai)
+  cards.forEach((c) => {
+    const figs = [...c.querySelectorAll('.dest-photo')];
+    figs.forEach((f) => { f.hidden = false; });
+    c.querySelectorAll('[data-photo]').forEach((b, k, all) => b.addEventListener('click', () => {
+      figs.forEach((f, j) => f.classList.toggle('on', j === k));
+      all.forEach((x, j) => x.setAttribute('aria-pressed', String(j === k)));
+    }));
+  });
   root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
   // "See the half marathon" → switch to the Sport tab
   root.querySelectorAll('[data-go-tab]').forEach((a) => a.addEventListener('click', (e) => {

@@ -28,7 +28,12 @@
       "lon": -74.01,
       "photos": [
         "travel-new-york"
-      ]
+      ],
+      "text": {
+        "en": "Night view over Manhattan from a glass-walled observation deck, with the Empire State Building lit up in the distance.",
+        "ru": "Ночной Манхэттен со смотровой площадки со стеклянным ограждением; вдали светится Эмпайр-стейт-билдинг.",
+        "kk": "Шыны қоршаулы шолу алаңынан түнгі Манхэттен; алыста Эмпайр-стейт-билдинг жарқырап тұр."
+      }
     },
     {
       "id": "san-francisco",
@@ -49,7 +54,12 @@
       "photos": [
         "travel-san-francisco-twin-peaks",
         "san-francisco-golden-gate"
-      ]
+      ],
+      "text": {
+        "en": "Twin Peaks at sunset with the whole city below, and the Golden Gate Bridge — the photo from my home page.",
+        "ru": "Твин-Пикс на закате и весь город внизу, а ещё мост Золотые Ворота — это фото с главной страницы.",
+        "kk": "Күн батқандағы Твин-Пикс және төменде бүкіл қала, сондай-ақ Алтын Қақпа көпірі — басты беттегі фото."
+      }
     },
     {
       "id": "los-angeles",
@@ -69,7 +79,12 @@
       "lon": -118.24,
       "photos": [
         "travel-los-angeles"
-      ]
+      ],
+      "text": {
+        "en": "Los Angeles at dusk from a viewpoint above the city: the lights stretch all the way to the horizon.",
+        "ru": "Лос-Анджелес в сумерках со смотровой площадки над городом: огни тянутся до самого горизонта.",
+        "kk": "Қала үстіндегі шолу алаңынан ымырттағы Лос-Анджелес: шамдар көкжиекке дейін созылады."
+      }
     },
     {
       "id": "toronto",
@@ -89,7 +104,12 @@
       "lon": -79.38,
       "photos": [
         "travel-toronto"
-      ]
+      ],
+      "text": {
+        "en": "The downtown skyline and the CN Tower seen from the water on a sunny day.",
+        "ru": "Небоскрёбы центра и телебашня Си-Эн Тауэр с воды в солнечный день.",
+        "kk": "Шуақты күні судан көрінетін орталықтағы зәулім ғимараттар мен Си-Эн Тауэр мұнарасы."
+      }
     },
     {
       "id": "istanbul",
@@ -110,7 +130,12 @@
       "photos": [
         "travel-istanbul"
       ],
-      "_continent": "Blue Mosque is on the European side"
+      "_continent": "Blue Mosque is on the European side",
+      "text": {
+        "en": "In front of the Blue Mosque on a sunny day. The faces of passers-by in the photo are blurred.",
+        "ru": "У Голубой мечети в солнечный день. Лица прохожих на фото размыты.",
+        "kk": "Шуақты күні Көк мешіттің алдында. Фотодағы өтіп бара жатқандардың беттері бұлдыратылған."
+      }
     },
     {
       "id": "da-nang",
@@ -132,10 +157,10 @@
         "travel-da-nang"
       ],
       "link": "sport",
-      "note": {
-        "en": "I also ran my half marathon here.",
-        "ru": "Здесь же я пробежал свой полумарафон.",
-        "kk": "Жартылай марафонымды да осында жүгірдім."
+      "text": {
+        "en": "Green mountains, yellow cable cars and the coast far below. Da Nang is also where I ran my half marathon: 21.2 km in 2:11:34.",
+        "ru": "Зелёные горы, жёлтые кабинки канатной дороги и побережье далеко внизу. В Дананге я пробежал свой полумарафон: 21,2 км за 2:11:34.",
+        "kk": "Жасыл таулар, сары аспалы жол кабиналары және төменде жағалау. Дананда жартылай марафонымды жүгірдім: 21,2 км, 2:11:34."
       }
     },
     {
@@ -157,7 +182,12 @@
       "photos": [
         "travel-altai",
         "travel-altai-sculpture"
-      ]
+      ],
+      "text": {
+        "en": "Forested hills near Ust-Kamenogorsk in East Kazakhstan, and a mirror-ball sculpture in the mountains.",
+        "ru": "Лесистые холмы под Усть-Каменогорском в Восточном Казахстане и скульптура из зеркальных шаров в горах.",
+        "kk": "Шығыс Қазақстандағы Өскемен маңындағы орманды төбелер және таулардағы айна шарлардан жасалған мүсін."
+      }
     }
   ]
 }
